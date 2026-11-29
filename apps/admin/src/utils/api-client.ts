@@ -193,6 +193,8 @@ apiClient.interceptors.response.use(
       url.includes("/auth/reset-password") ||
       // Night prayer not configured yet: the page shows an empty form instead.
       (status === 404 && /\/night-prayer$/.test(url)) ||
+      // No message history yet: the Messages tab shows an empty state instead.
+      (status === 404 && /\/people\/[^/]+\/messages$/.test(url)) ||
       (status === 401 && !url.includes("/auth/change-password"));
 
     if (isSilent) {

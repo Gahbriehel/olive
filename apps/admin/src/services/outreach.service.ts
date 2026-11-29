@@ -1,3 +1,4 @@
+import axios from "axios";
 import { apiClient } from "@/utils/api-client";
 import { IBaseResponse, extractData, extractMeta } from "@/models/base";
 import {
@@ -66,15 +67,24 @@ export const outreachService = {
     items: PersonMessageTimelineItem[];
     meta?: IBaseResponse["meta"] & { total?: number };
   }> {
-    const res = await apiClient.get<IBaseResponse<unknown>>(
-      `/people/${personId}/messages`,
-      { params },
-    );
-    const items = extractData<PersonMessageTimelineItem[]>(res.data.data) || [];
-    const meta = extractMeta(res.data);
-    return {
-      items: Array.isArray(items) ? items : [],
-      meta,
-    };
+    try {
+      const res = await apiClient.get<IBaseResponse<unknown>>(
+        `/people/${personId}/messages`,
+        { params },
+      );
+      const items =
+        extractData<PersonMessageTimelineItem[]>(res.data?.data) || [];
+      const meta = extractMeta(res.data);
+      return {
+        items: Array.isArray(items) ? items : [],
+        meta,
+      };
+    } catch (error) {
+      // A person with no message history may come back as a 404: treat as empty.
+      if (axios.isAxiosError(error) && error.response?.status === 404) {
+        return { items: [] };
+      }
+      throw error;
+    }
   },
 };
