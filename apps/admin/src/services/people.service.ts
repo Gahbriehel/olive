@@ -37,7 +37,12 @@ export const peopleService = {
     const res = await apiClient.get<
       IBaseResponse<IPersonResponse> | IPersonResponse
     >(`/people/${id}`);
-    return extractData<IPersonResponse>(res.data);
+    // Only strip the { data } envelope. extractData would also unwrap the
+    // person's own `registrations` array and return that instead of the person.
+    const body = res.data as IBaseResponse<IPersonResponse> | IPersonResponse;
+    return (
+      "data" in body && body.data ? body.data : body
+    ) as IPersonResponse;
   },
 
   async createPerson(payload: IPersonPayload): Promise<IPersonResponse> {
