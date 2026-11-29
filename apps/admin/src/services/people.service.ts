@@ -17,6 +17,17 @@ import {
   extractStats,
 } from "@/models/base";
 
+/**
+ * Strip only the { data } envelope from a single-person response.
+ * extractData would also unwrap the person's own `registrations` array and
+ * return that instead of the person.
+ */
+function unwrapPerson(
+  body: IBaseResponse<IPersonResponse> | IPersonResponse,
+): IPersonResponse {
+  return ("data" in body && body.data ? body.data : body) as IPersonResponse;
+}
+
 export const peopleService = {
   async getPeople(params?: IQueryParams): Promise<{
     people: IPersonResponse[];
@@ -37,19 +48,14 @@ export const peopleService = {
     const res = await apiClient.get<
       IBaseResponse<IPersonResponse> | IPersonResponse
     >(`/people/${id}`);
-    // Only strip the { data } envelope. extractData would also unwrap the
-    // person's own `registrations` array and return that instead of the person.
-    const body = res.data as IBaseResponse<IPersonResponse> | IPersonResponse;
-    return (
-      "data" in body && body.data ? body.data : body
-    ) as IPersonResponse;
+    return unwrapPerson(res.data);
   },
 
   async createPerson(payload: IPersonPayload): Promise<IPersonResponse> {
     const res = await apiClient.post<
       IBaseResponse<IPersonResponse> | IPersonResponse
     >("/people", payload);
-    return extractData<IPersonResponse>(res.data);
+    return unwrapPerson(res.data);
   },
 
   async updatePerson(
@@ -59,7 +65,7 @@ export const peopleService = {
     const res = await apiClient.patch<
       IBaseResponse<IPersonResponse> | IPersonResponse
     >(`/people/${id}`, payload);
-    return extractData<IPersonResponse>(res.data);
+    return unwrapPerson(res.data);
   },
 
   async promotePerson(
@@ -69,7 +75,7 @@ export const peopleService = {
     const res = await apiClient.post<
       IBaseResponse<IPersonResponse> | IPersonResponse
     >(`/people/${id}/promote`, payload);
-    return extractData<IPersonResponse>(res.data);
+    return unwrapPerson(res.data);
   },
 
   async getRelatives(id: string): Promise<IRelative[]> {
