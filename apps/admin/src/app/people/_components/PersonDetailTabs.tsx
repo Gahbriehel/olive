@@ -393,9 +393,13 @@ export function PersonMessagesTab({ person }: { person: IPerson }) {
       </div>
 
       {messages.map((msg, idx) => {
+        const status = msg.status ?? "";
+        const byName =
+          typeof msg.by === "string" ? msg.by : (msg.by?.name ?? "");
         const isWhatsApp = msg.type === "WHATSAPP";
-        const isOpened = msg.status === "OPENED";
-        const isSent = msg.status === "CONFIRMED_SENT";
+        const isOpened = status === "OPENED";
+        const isSent = status === "CONFIRMED_SENT";
+        const sentAt = msg.at ? new Date(msg.at) : null;
         const isConfirming = confirmingRefId === msg.refId;
 
         const purposeLabel = msg.purpose
@@ -426,19 +430,23 @@ export function PersonMessagesTab({ person }: { person: IPerson }) {
                   <span className="font-semibold text-fg capitalize">
                     {purposeLabel}
                   </span>
-                  <span className="text-2xs text-fg-muted ml-2">
-                    by {msg.by}
-                  </span>
+                  {byName && (
+                    <span className="text-2xs text-fg-muted ml-2">
+                      by {byName}
+                    </span>
+                  )}
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
                 <span className="text-2xs text-fg-muted font-mono">
-                  {new Date(msg.at).toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric",
-                  })}
+                  {sentAt && !Number.isNaN(sentAt.getTime())
+                    ? sentAt.toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })
+                    : "—"}
                 </span>
                 {isSent ? (
                   <Badge variant="emerald" size="sm">
@@ -450,7 +458,7 @@ export function PersonMessagesTab({ person }: { person: IPerson }) {
                   </Badge>
                 ) : (
                   <Badge variant="slate" size="sm">
-                    {msg.status.toLowerCase().replace(/_/g, " ")}
+                    {status.toLowerCase().replace(/_/g, " ") || "unknown"}
                   </Badge>
                 )}
               </div>

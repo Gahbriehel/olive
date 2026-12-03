@@ -147,7 +147,7 @@ export interface PersonMessageTimelineItem {
   type: "EMAIL" | "BIRTHDAY_EMAIL" | "WHATSAPP";
   purpose: OutreachPurpose | string;
   at: string;
-  by: string;
+  by: string | { id?: string; name?: string } | null;
   status: string;
   preview: string;
   refId: string;
