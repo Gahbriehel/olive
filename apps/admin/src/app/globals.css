@@ -209,6 +209,14 @@ body {
   min-height: 100vh;
 }
 
+/* Scrollable rows that show their own overflow cue (e.g. ui/Tabs). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
