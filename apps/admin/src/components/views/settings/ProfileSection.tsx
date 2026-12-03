@@ -107,9 +107,9 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                 setProfileData({ ...profileData, displayName: e.target.value })
               }
             />
-            <p className="mt-1.5 text-2xs text-muted-foreground">
+            <p className="mt-1.5 text-2xs text-fg-muted">
               Messages will say: &quot;I&apos;m{" "}
-              <strong className="text-foreground">
+              <strong className="text-fg">
                 {profileData.displayName?.trim() ||
                   profileData.firstName?.trim() ||
                   "your name"}

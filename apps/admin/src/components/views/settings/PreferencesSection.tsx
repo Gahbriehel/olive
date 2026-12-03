@@ -12,6 +12,7 @@ import {
   type WhatsAppTarget,
 } from "@/utils/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons/WhatsAppIcon";
+import { Select } from "@/components/FormElements/Select";
 import { SettingsSectionProps } from "./types";
 
 export const PreferencesSection: React.FC<SettingsSectionProps> = ({
@@ -42,7 +43,9 @@ export const PreferencesSection: React.FC<SettingsSectionProps> = ({
           <div className="flex items-center gap-2">
             <WhatsAppIcon className="w-4 h-4 text-success-text" />
             <div>
-              <p className="font-semibold text-fg">Open WhatsApp in</p>
+              <p id="wa-target-label" className="font-semibold text-fg">
+                Open WhatsApp in
+              </p>
               <p className="text-2xs text-fg-muted">
                 Choose how WhatsApp links open from this specific
                 browser/device.
@@ -50,18 +53,19 @@ export const PreferencesSection: React.FC<SettingsSectionProps> = ({
             </div>
           </div>
           <div className="pt-1">
-            <select
+            <Select
+              aria-labelledby="wa-target-label"
               value={waPref}
               onChange={(e) =>
                 handleWaPrefChange(e.target.value as "auto" | WhatsAppTarget)
               }
-              className="w-full sm:w-72 text-xs rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+              containerClassName="sm:w-72"
             >
               <option value="auto">Automatic (recommended)</option>
               <option value="web">WhatsApp Web</option>
               <option value="android-business">WhatsApp Business app</option>
               <option value="universal">Phone WhatsApp</option>
-            </select>
+            </Select>
           </div>
         </div>
 

@@ -255,7 +255,7 @@ export function PersonNotesTab({ person }: { person: IPerson }) {
                   return (
                     <div
                       key={idx}
-                      className="p-3 rounded-lg bg-card border border-border space-y-1"
+                      className="p-3 rounded-lg bg-surface border border-border space-y-1"
                     >
                       <div className="flex items-center gap-1.5 text-2xs font-mono font-semibold text-primary-text">
                         <Calendar className="w-3 h-3" />
@@ -270,7 +270,7 @@ export function PersonNotesTab({ person }: { person: IPerson }) {
                 return (
                   <div
                     key={idx}
-                    className="p-3 rounded-lg bg-card border border-border text-fg font-medium whitespace-pre-wrap"
+                    className="p-3 rounded-lg bg-surface border border-border text-fg font-medium whitespace-pre-wrap"
                   >
                     {line}
                   </div>
@@ -291,7 +291,7 @@ export function PersonNotesTab({ person }: { person: IPerson }) {
           {isVisitor ? "General Notes" : "Member Notes"}
         </p>
         {person.notes ? (
-          <div className="p-3.5 rounded-lg bg-card border border-border text-fg font-medium whitespace-pre-wrap">
+          <div className="p-3.5 rounded-lg bg-surface border border-border text-fg font-medium whitespace-pre-wrap">
             {person.notes}
           </div>
         ) : (

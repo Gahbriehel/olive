@@ -153,14 +153,14 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
         {/* 1. Birthdays today */}
         {birthdays?.items && birthdays.items.length > 0 && (
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between text-xs font-semibold text-foreground">
+            <div className="flex items-center justify-between text-xs font-semibold text-fg">
               <span className="flex items-center gap-1.5">
                 <Cake className="w-3.5 h-3.5 text-primary" />
                 Birthdays Today ({birthdays.total})
               </span>
               <Link
                 href="/reports/birthdays"
-                className="text-2xs text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5"
+                className="text-2xs text-fg-muted hover:text-fg inline-flex items-center gap-0.5"
               >
                 View all <ChevronRight className="w-3 h-3" />
               </Link>
@@ -176,7 +176,7 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
                     className="flex items-center justify-between p-2.5 rounded-lg border border-border bg-subtle text-xs"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-semibold text-foreground truncate">
+                      <span className="font-semibold text-fg truncate">
                         {fullName}
                       </span>
                       {person.emailGreeted && (
@@ -207,14 +207,14 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
         {/* 2. Check-ins due */}
         {checkIns?.items && checkIns.items.length > 0 && (
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between text-xs font-semibold text-foreground">
+            <div className="flex items-center justify-between text-xs font-semibold text-fg">
               <span className="flex items-center gap-1.5">
                 <HeartHandshake className="w-3.5 h-3.5 text-danger-text" />
                 Check-ins Due ({checkIns.total})
               </span>
               <Link
                 href="/people?hasPendingCheckIn=true"
-                className="text-2xs text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5"
+                className="text-2xs text-fg-muted hover:text-fg inline-flex items-center gap-0.5"
               >
                 View all <ChevronRight className="w-3 h-3" />
               </Link>
@@ -231,7 +231,7 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
                     className="flex items-center justify-between p-2.5 rounded-lg border border-border bg-subtle text-xs"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-semibold text-foreground truncate">
+                      <span className="font-semibold text-fg truncate">
                         {personName}
                       </span>
                       <CheckInReasonBadge reason={task.reason} size="sm" />
@@ -254,14 +254,14 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
         {/* 3. Visitors to follow up */}
         {visitorFollowUps?.items && visitorFollowUps.items.length > 0 && (
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between text-xs font-semibold text-foreground">
+            <div className="flex items-center justify-between text-xs font-semibold text-fg">
               <span className="flex items-center gap-1.5">
                 <UserCheck className="w-3.5 h-3.5 text-warning-text" />
                 Visitors to Follow Up ({visitorFollowUps.total})
               </span>
               <Link
                 href="/people?membershipStatus=VISITOR&followUpStatus=PENDING"
-                className="text-2xs text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5"
+                className="text-2xs text-fg-muted hover:text-fg inline-flex items-center gap-0.5"
               >
                 View all <ChevronRight className="w-3 h-3" />
               </Link>
@@ -279,12 +279,10 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
                     className="flex items-center justify-between p-2.5 rounded-lg border border-border bg-subtle text-xs"
                   >
                     <div className="flex flex-col min-w-0">
-                      <span className="font-semibold text-foreground truncate">
+                      <span className="font-semibold text-fg truncate">
                         {fullName}
                       </span>
-                      <span className="text-2xs text-muted-foreground">
-                        {subtitle}
-                      </span>
+                      <span className="text-2xs text-fg-muted">{subtitle}</span>
                     </div>
 
                     <WhatsAppButton
@@ -310,7 +308,7 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
               </span>
               <Link
                 href="/messaging-center?tab=whatsapp"
-                className="text-2xs text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5"
+                className="text-2xs text-fg-muted hover:text-fg inline-flex items-center gap-0.5"
               >
                 View log <ChevronRight className="w-3 h-3" />
               </Link>
@@ -350,7 +348,7 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
                         onClick={() =>
                           handleConfirmUnconfirmed(msg.id, msg.personId, false)
                         }
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-2xs font-medium border border-border bg-background hover:bg-muted text-foreground disabled:opacity-50"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-2xs font-medium border border-border bg-surface hover:bg-muted text-fg disabled:opacity-50"
                       >
                         <X className="w-3 h-3" /> No
                       </button>

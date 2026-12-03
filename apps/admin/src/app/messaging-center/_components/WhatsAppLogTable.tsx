@@ -140,7 +140,7 @@ export function WhatsAppLogTable() {
             id: "sn",
             header: "S/N",
             cell: (info) => (
-              <span className="font-mono text-2xs text-muted-foreground">
+              <span className="font-mono text-2xs text-fg-muted">
                 {padNumberWithZeros(info.getValue())}
               </span>
             ),
@@ -161,10 +161,8 @@ export function WhatsAppLogTable() {
                 : "Recipient";
               return (
                 <div>
-                  <p className="font-semibold text-foreground text-xs">
-                    {name}
-                  </p>
-                  <p className="text-2xs text-muted-foreground font-mono">
+                  <p className="font-semibold text-fg text-xs">{name}</p>
+                  <p className="text-2xs text-fg-muted font-mono">
                     {item.toPhone || "No phone"}
                   </p>
                 </div>
@@ -248,9 +246,7 @@ export function WhatsAppLogTable() {
           id: "sentBy",
           header: "Staff",
           cell: (info) => (
-            <span className="text-xs text-muted-foreground">
-              {info.getValue()}
-            </span>
+            <span className="text-xs text-fg-muted">{info.getValue()}</span>
           ),
         }),
         columnHelper.accessor("openedAt", {
@@ -259,10 +255,10 @@ export function WhatsAppLogTable() {
             const val = getValue();
             return (
               <div className="space-y-0.5 whitespace-nowrap">
-                <p className="text-xs font-medium text-foreground">
+                <p className="text-xs font-medium text-fg">
                   {dayjs(val).format("MMM D, YYYY")}
                 </p>
-                <p className="text-2xs text-muted-foreground">
+                <p className="text-2xs text-fg-muted">
                   {dayjs(val).format("h:mm A")}
                 </p>
               </div>
@@ -274,9 +270,7 @@ export function WhatsAppLogTable() {
           cell: ({ getValue }) => {
             const text = getValue() || "";
             return (
-              <p className="text-xs text-muted-foreground max-w-xs truncate">
-                {text}
-              </p>
+              <p className="text-xs text-fg-muted max-w-xs truncate">{text}</p>
             );
           },
         }),
@@ -397,20 +391,20 @@ export function WhatsAppLogTable() {
           <div className="space-y-4 text-xs">
             <div className="p-3.5 rounded-lg bg-subtle border border-border grid grid-cols-2 gap-3">
               <div>
-                <p className="text-2xs uppercase text-muted-foreground font-semibold">
+                <p className="text-2xs uppercase text-fg-muted font-semibold">
                   Recipient
                 </p>
-                <p className="font-semibold text-foreground mt-0.5">
+                <p className="font-semibold text-fg mt-0.5">
                   {selectedMessage.person
                     ? `${selectedMessage.person.firstName} ${selectedMessage.person.lastName}`
                     : "Recipient"}
                 </p>
-                <p className="text-2xs text-muted-foreground font-mono">
+                <p className="text-2xs text-fg-muted font-mono">
                   {selectedMessage.toPhone}
                 </p>
               </div>
               <div>
-                <p className="text-2xs uppercase text-muted-foreground font-semibold">
+                <p className="text-2xs uppercase text-fg-muted font-semibold">
                   Purpose & Status
                 </p>
                 <div className="flex items-center gap-2 mt-1">
@@ -432,30 +426,30 @@ export function WhatsAppLogTable() {
                 </div>
               </div>
               <div>
-                <p className="text-2xs uppercase text-muted-foreground font-semibold">
+                <p className="text-2xs uppercase text-fg-muted font-semibold">
                   Opened At
                 </p>
-                <p className="text-foreground mt-0.5">
+                <p className="text-fg mt-0.5">
                   {dayjs(selectedMessage.openedAt).format(
                     "MMMM D, YYYY [at] h:mm A",
                   )}
                 </p>
               </div>
               <div>
-                <p className="text-2xs uppercase text-muted-foreground font-semibold">
+                <p className="text-2xs uppercase text-fg-muted font-semibold">
                   Staff Member
                 </p>
-                <p className="text-foreground mt-0.5">
+                <p className="text-fg mt-0.5">
                   {selectedMessage.sentBy?.name || "Staff"}
                 </p>
               </div>
             </div>
 
             <div>
-              <p className="text-2xs uppercase text-muted-foreground font-semibold tracking-wider mb-1.5">
+              <p className="text-2xs uppercase text-fg-muted font-semibold tracking-wider mb-1.5">
                 Message Body
               </p>
-              <div className="p-3.5 rounded-lg border border-border bg-card text-foreground whitespace-pre-wrap leading-relaxed">
+              <div className="p-3.5 rounded-lg border border-border bg-surface text-fg whitespace-pre-wrap leading-relaxed">
                 {selectedMessage.body}
               </div>
             </div>

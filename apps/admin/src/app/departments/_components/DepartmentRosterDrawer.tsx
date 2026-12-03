@@ -103,7 +103,7 @@ export const DepartmentRosterDrawer: React.FC<DepartmentRosterDrawerProps> = ({
 
             {/* Roster Section Header */}
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-semibold text-fg uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-sm font-semibold text-fg flex items-center gap-1.5">
                 <Users className="w-4 h-4 text-primary" />
                 Active Roster ({members.length})
               </h4>

@@ -53,14 +53,14 @@ export const RefreshButton: React.FC<RefreshButtonProps> = ({
       onClick={handleClick}
       disabled={isRefreshing}
       className={cn(
-        "inline-flex h-9 items-center justify-center rounded-lg border border-border-control bg-surface-raised/80 text-fg-secondary transition-all hover:bg-subtle hover:text-fg cursor-pointer shadow-xs disabled:opacity-50 disabled:cursor-not-allowed",
-        showText ? "px-3 gap-1.5 text-xs font-semibold" : "w-9 p-0",
+        "inline-flex h-10 shrink-0 items-center justify-center rounded-lg border border-border-control bg-surface text-fg-secondary transition-colors hover:bg-subtle hover:text-fg cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-50 disabled:cursor-not-allowed",
+        showText ? "px-4 gap-2 text-sm font-medium" : "w-10 p-0",
         className,
       )}
       title={isRefreshing ? "Refreshing data..." : "Refresh Data"}
     >
       {justRefreshed ? (
-        <Check className="w-4 h-4 text-success-text transition-transform scale-110 shrink-0" />
+        <Check className="w-4 h-4 text-success-text shrink-0" />
       ) : (
         <RefreshCw
           className={`w-4 h-4 shrink-0 transition-transform ${

@@ -77,6 +77,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --app: #f8fafc; /* slate-50 */
     --surface: #ffffff;
     --surface-raised: #ffffff;
@@ -132,6 +133,8 @@
   }
 
   .dark {
+    /* Native controls (date pickers, select menus, scrollbars) follow the theme. */
+    color-scheme: dark;
     --app: #09090b; /* zinc-950 */
     --surface: #18181b; /* zinc-900 */
     --surface-raised: #27272a; /* zinc-800 */

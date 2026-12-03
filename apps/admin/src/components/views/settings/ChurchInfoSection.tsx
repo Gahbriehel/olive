@@ -56,7 +56,7 @@ export const ChurchInfoSection: React.FC<SettingsSectionProps> = ({
           />
           {(formData.whatsappNumber || "").replace(/\D/g, "").length >= 7 && (
             <div className="mt-1 flex items-center gap-2">
-              <span className="text-2xs text-muted-foreground font-mono">
+              <span className="text-2xs text-fg-muted font-mono">
                 Digits: +{(formData.whatsappNumber || "").replace(/\D/g, "")}
               </span>
               <a

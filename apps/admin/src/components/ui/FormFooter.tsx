@@ -21,14 +21,23 @@ export function FormFooter({
   className,
 }: FormFooterProps) {
   return (
-    <div
-      className={cn(
-        "sticky bottom-0 z-10 -mx-6 -mb-4 mt-6 flex items-center gap-3 border-t border-border-subtle bg-surface px-6 py-4",
-        className,
-      )}
-    >
-      {destructive && <div className="shrink-0">{destructive}</div>}
-      <div className="flex flex-1 items-center gap-3 *:flex-1">{children}</div>
-    </div>
+    <>
+      {/* Pushes the footer to the bottom of a short form inside an overlay
+          (the overlay makes its direct <form> a full-height flex column).
+          Empty, so in normal block layout it takes no space. */}
+      <div aria-hidden="true" className="mb-0! flex-1" />
+      <div
+        data-form-footer=""
+        className={cn(
+          "sticky bottom-0 z-10 -mx-6 mt-6 flex items-center gap-3 border-t border-border-subtle bg-surface px-6 py-4",
+          className,
+        )}
+      >
+        {destructive && <div className="shrink-0">{destructive}</div>}
+        <div className="flex flex-1 items-center gap-3 *:flex-1">
+          {children}
+        </div>
+      </div>
+    </>
   );
 }

@@ -6,6 +6,7 @@ import { Table } from "@/components/ui/Table";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { RefreshButton } from "@/components/ui/RefreshButton";
 import { ListToolbar } from "@/components/ui/ListToolbar";
+import { Select } from "@/components/FormElements/Select";
 import { SendBirthdayEmailModal } from "@/components/dashboard/SendBirthdayEmailModal";
 import { ViewBirthdayGreetingModal } from "@/components/modals/ViewBirthdayGreetingModal";
 import { BirthdayStatusFilter, BirthdayGreetedFilter } from "@/models/birthday";
@@ -108,21 +109,27 @@ export default function BirthdayReportsPage() {
             onClearMonth={() => report.setMonthFilter(null)}
           />
           <div className="flex items-center gap-2 self-start sm:self-auto shrink-0 pb-2 sm:pb-0">
-            <span className="text-xs font-medium text-muted-foreground">
-              Channel:
+            <span
+              id="birthday-channel-label"
+              className="text-xs font-medium text-fg-muted"
+            >
+              Channel
             </span>
-            <select
+            {/* 36px: matches the status tabs in this row. */}
+            <Select
+              aria-labelledby="birthday-channel-label"
               value={report.greetedFilter}
               onChange={(e) =>
                 report.changeGreeted(e.target.value as BirthdayGreetedFilter)
               }
-              className="text-xs rounded-lg border border-border bg-background px-2.5 py-1 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+              containerClassName="w-auto"
+              className="h-9 min-h-9 py-0"
             >
-              <option value="any">Any Channel</option>
+              <option value="any">Any channel</option>
               <option value="email">Email</option>
               <option value="whatsapp">WhatsApp</option>
               <option value="none">None</option>
-            </select>
+            </Select>
           </div>
         </div>
 

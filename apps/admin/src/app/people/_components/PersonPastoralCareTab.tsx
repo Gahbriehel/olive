@@ -193,7 +193,7 @@ export const PersonPastoralCareTab: React.FC<PersonPastoralCareTabProps> = ({
             {completedHistory.map((item) => (
               <div
                 key={item.id}
-                className="p-3.5 rounded-lg bg-card border border-border space-y-2.5 shadow-xs"
+                className="p-3.5 rounded-lg bg-surface border border-border space-y-2.5 shadow-xs"
               >
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">

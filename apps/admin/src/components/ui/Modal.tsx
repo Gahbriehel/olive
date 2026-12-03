@@ -70,7 +70,9 @@ export const Modal: React.FC<ModalProps> = ({
               onClose={requestClose}
               className="p-5"
             />
-            <div className="flex-1 overflow-y-auto p-5">{children}</div>
+            <div className="flex-1 overflow-y-auto p-5 has-[[data-form-footer]]:pb-0">
+              {children}
+            </div>
             {(footer || footerStart) && (
               <OverlayFooter
                 className="px-5 py-4"

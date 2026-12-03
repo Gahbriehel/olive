@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
+import { Select } from "@/components/FormElements/Select";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { WhatsAppIcon } from "@/components/ui/icons/WhatsAppIcon";
 import {
@@ -542,31 +543,23 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
               {/* Template Picker */}
               {(preview?.template ||
                 (preview?.alternatives && preview.alternatives.length > 0)) && (
-                <div>
-                  <label
-                    htmlFor="template-select"
-                    className="block text-2xs font-semibold uppercase tracking-wider text-fg-secondary mb-1.5"
-                  >
-                    Template
-                  </label>
-                  <select
-                    id="template-select"
-                    value={selectedTemplateId || preview?.template?.id || ""}
-                    onChange={(e) => handleSelectTemplate(e.target.value)}
-                    className="w-full text-xs rounded-lg border border-border-control bg-surface px-3 py-2 text-fg focus:outline-none focus:ring-2 focus:ring-primary/50"
-                  >
-                    {preview?.template && (
-                      <option value={preview.template.id}>
-                        {preview.template.name} (Recommended)
-                      </option>
-                    )}
-                    {preview?.alternatives?.map((alt) => (
-                      <option key={alt.id} value={alt.id}>
-                        {alt.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <Select
+                  id="template-select"
+                  label="Template"
+                  value={selectedTemplateId || preview?.template?.id || ""}
+                  onChange={(e) => handleSelectTemplate(e.target.value)}
+                >
+                  {preview?.template && (
+                    <option value={preview.template.id}>
+                      {preview.template.name} (Recommended)
+                    </option>
+                  )}
+                  {preview?.alternatives?.map((alt) => (
+                    <option key={alt.id} value={alt.id}>
+                      {alt.name}
+                    </option>
+                  ))}
+                </Select>
               )}
 
               {/* Replace edits confirmation prompt */}

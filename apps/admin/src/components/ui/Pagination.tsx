@@ -6,8 +6,10 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from "lucide-react";
+import { useId } from "react";
 import { cn } from "@/helpers/cn";
 import { Button } from "@/components/ui/Button";
+import { Select } from "@/components/FormElements/Select";
 
 export interface PaginationProps {
   /** 1-based current page. */
@@ -33,6 +35,7 @@ export function Pagination({
   pageSizeOptions = [5, 10, 20, 50],
   className,
 }: PaginationProps) {
+  const rowsLabelId = useId();
   const pages = Math.max(totalPages, 1);
   const start = totalItems === 0 ? 0 : (page - 1) * pageSize + 1;
   const end = Math.min(page * pageSize, totalItems);
@@ -65,20 +68,23 @@ export function Pagination({
           <span className="font-semibold text-fg">{totalItems}</span> results
         </span>
         {onPageSizeChange && (
-          <label className="flex items-center gap-1.5">
-            <span>Rows</span>
-            <select
+          <div className="flex items-center gap-1.5">
+            <span id={rowsLabelId}>Rows</span>
+            {/* Compact: matches the 32px page buttons beside it. */}
+            <Select
+              aria-labelledby={rowsLabelId}
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
-              className="cursor-pointer rounded-lg border border-border-control bg-surface-raised px-2 py-1 text-base text-fg outline-none focus:ring-2 focus:ring-primary/30 sm:text-xs"
+              containerClassName="w-auto"
+              className="h-8 min-h-8 py-0 pl-2.5 pr-8 sm:text-xs"
             >
               {pageSizeOptions.map((size) => (
                 <option key={size} value={size}>
                   {size}
                 </option>
               ))}
-            </select>
-          </label>
+            </Select>
+          </div>
         )}
       </div>
 

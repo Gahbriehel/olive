@@ -201,7 +201,7 @@ function RemediateBounceForm({
         </span>
       </div>
 
-      <FormFooter className="-mx-5 -mb-5 px-5">
+      <FormFooter className="-mx-5 px-5">
         <Button
           type="button"
           variant="outline"

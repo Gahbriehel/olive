@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Input } from "@/components/FormElements/Input";
+import { Select } from "@/components/FormElements/Select";
 import { Button } from "@/components/ui/Button";
 import {
   Card,
@@ -91,24 +92,19 @@ const Form: React.FC<{
         )}
         {slots.map((s, i) => (
           <div key={i} className="flex flex-wrap items-start gap-2">
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor={`slot-day-${i}`}
-                className="sr-only"
-              >{`Slot ${i + 1} day`}</label>
-              <select
-                id={`slot-day-${i}`}
-                value={s.day}
-                onChange={(e) => patch(i, { day: Number(e.target.value) })}
-                className="h-10 rounded-lg border border-border-control bg-surface px-3 text-sm text-fg"
-              >
-                {DAY_LABELS.map((d, n) => (
-                  <option key={d} value={n}>
-                    {d}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <Select
+              id={`slot-day-${i}`}
+              aria-label={`Slot ${i + 1} day`}
+              value={s.day}
+              onChange={(e) => patch(i, { day: Number(e.target.value) })}
+              containerClassName="w-auto"
+            >
+              {DAY_LABELS.map((d, n) => (
+                <option key={d} value={n}>
+                  {d}
+                </option>
+              ))}
+            </Select>
             <Input
               type="time"
               aria-label={`Slot ${i + 1} time`}

@@ -151,7 +151,7 @@ export const PromotePersonModal: React.FC<PromotePersonModalProps> = ({
                       className={`w-full p-3 rounded-lg border text-left flex items-center justify-between transition-all cursor-pointer ${
                         isSelected
                           ? "border-primary bg-primary-soft text-primary-text font-semibold shadow-xs ring-1 ring-primary"
-                          : "border-border bg-card hover:bg-subtle text-fg"
+                          : "border-border bg-surface hover:bg-subtle text-fg"
                       }`}
                     >
                       <div className="flex items-center gap-2.5">

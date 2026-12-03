@@ -157,6 +157,14 @@ export type StatsCardGroupProps = React.HTMLAttributes<HTMLDivElement>;
  * partially visible last card signals that the row can be swiped.
  * From lg: an even grid that fills the row.
  */
+/** Desktop columns: up to 5 cards share one row; larger sets split into even rows (no lone card). */
+function desktopColumns(count: number): string {
+  if (count === 6) return "lg:grid-cols-3 2xl:grid-cols-6";
+  if (count > 5 && count % 4 === 0) return "lg:grid-cols-4";
+  if (count > 5 && count % 3 === 0) return "lg:grid-cols-3";
+  return "lg:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]";
+}
+
 export const StatsCardGroup: React.FC<StatsCardGroupProps> = ({
   className,
   children,
@@ -166,7 +174,8 @@ export const StatsCardGroup: React.FC<StatsCardGroupProps> = ({
     className={cn(
       "-mx-1 flex snap-x gap-3 overflow-x-auto overscroll-x-contain px-1 pb-2",
       "[&>*]:w-56 [&>*]:shrink-0 [&>*]:snap-start",
-      "lg:mx-0 lg:grid lg:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0 lg:[&>*]:w-auto",
+      "lg:mx-0 lg:grid lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0 lg:[&>*]:w-auto",
+      desktopColumns(React.Children.toArray(children).length),
       className,
     )}
     {...props}

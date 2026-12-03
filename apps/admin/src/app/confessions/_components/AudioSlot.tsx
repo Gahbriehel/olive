@@ -58,9 +58,7 @@ export const AudioSlot: React.FC<Props> = ({
   return (
     <div className="rounded-lg border border-border bg-surface p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h4 className="text-xs font-semibold uppercase tracking-wide text-fg-secondary">
-          {label} voice
-        </h4>
+        <h4 className="text-sm font-semibold text-fg">{label} voice</h4>
         {audio && stale && (
           <Badge size="sm" variant="amber">
             <AlertTriangle className="h-3 w-3" aria-hidden /> Audio Out of Date

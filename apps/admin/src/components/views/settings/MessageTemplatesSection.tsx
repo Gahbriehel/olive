@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/FormElements/Input";
+import { Select } from "@/components/FormElements/Select";
 import { ConfirmActionModal } from "@/components/modals/ConfirmActionModal";
 import { MessageTemplate, OutreachPurpose } from "@/models/outreach";
 import {
@@ -221,7 +222,7 @@ export const MessageTemplatesSection: React.FC<
 
       <CardContent className="space-y-6 text-xs">
         {/* Guidance Notice */}
-        <div className="p-3.5 rounded-lg bg-primary-soft/50 border border-primary-border text-foreground flex items-start gap-2.5">
+        <div className="p-3.5 rounded-lg bg-primary-soft/50 border border-primary-border text-fg flex items-start gap-2.5">
           <Info className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             Keep two or three versions for each purpose. Dove rotates them so
@@ -237,7 +238,7 @@ export const MessageTemplatesSection: React.FC<
           return (
             <div key={p.id} className="space-y-3">
               <div className="flex items-center justify-between pb-1 border-b border-border">
-                <h4 className="font-semibold text-sm text-foreground flex items-center gap-2">
+                <h4 className="font-semibold text-sm text-fg flex items-center gap-2">
                   <span>{p.label}</span>
                   <Badge variant="slate" size="sm">
                     {purposeTemplates.length}
@@ -246,7 +247,7 @@ export const MessageTemplatesSection: React.FC<
               </div>
 
               {purposeTemplates.length === 0 ? (
-                <div className="p-4 rounded-lg border border-dashed border-border text-center text-muted-foreground">
+                <div className="p-4 rounded-lg border border-dashed border-border text-center text-fg-muted">
                   No templates configured for {p.label.toLowerCase()}.
                 </div>
               ) : p.id === "PASTORAL_CHECK_IN" ? (
@@ -254,7 +255,7 @@ export const MessageTemplatesSection: React.FC<
                 <div className="space-y-4">
                   {/* General / Any Reason */}
                   <div className="space-y-2">
-                    <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    <p className="text-2xs font-semibold uppercase tracking-wider text-fg-muted">
                       Any Reason (General)
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -283,7 +284,7 @@ export const MessageTemplatesSection: React.FC<
 
                       return (
                         <div key={reasonKey} className="space-y-2">
-                          <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          <p className="text-2xs font-semibold uppercase tracking-wider text-fg-muted">
                             {CHECK_IN_REASONS[reasonKey].label}
                           </p>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -362,52 +363,42 @@ export const MessageTemplatesSection: React.FC<
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-2xs font-medium text-foreground mb-1">
-                  Outreach Purpose
-                </label>
-                <select
-                  value={formPurpose}
-                  disabled={Boolean(editingTemplate)}
-                  onChange={(e) =>
-                    setFormPurpose(e.target.value as OutreachPurpose)
-                  }
-                  className="w-full text-xs rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-60"
-                >
-                  {PURPOSES.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <Select
+                label="Outreach Purpose"
+                value={formPurpose}
+                disabled={Boolean(editingTemplate)}
+                onChange={(e) =>
+                  setFormPurpose(e.target.value as OutreachPurpose)
+                }
+              >
+                {PURPOSES.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.label}
+                  </option>
+                ))}
+              </Select>
 
               {formPurpose === "PASTORAL_CHECK_IN" && (
-                <div>
-                  <label className="block text-2xs font-medium text-foreground mb-1">
-                    Check-in Reason
-                  </label>
-                  <select
-                    value={formReason}
-                    onChange={(e) => setFormReason(e.target.value)}
-                    className="w-full text-xs rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                  >
-                    <option value="">Any reason (General)</option>
-                    {(Object.keys(CHECK_IN_REASONS) as CheckInReason[]).map(
-                      (key) => (
-                        <option key={key} value={key}>
-                          {CHECK_IN_REASONS[key].label}
-                        </option>
-                      ),
-                    )}
-                  </select>
-                </div>
+                <Select
+                  label="Check-in Reason"
+                  value={formReason}
+                  onChange={(e) => setFormReason(e.target.value)}
+                >
+                  <option value="">Any reason (General)</option>
+                  {(Object.keys(CHECK_IN_REASONS) as CheckInReason[]).map(
+                    (key) => (
+                      <option key={key} value={key}>
+                        {CHECK_IN_REASONS[key].label}
+                      </option>
+                    ),
+                  )}
+                </Select>
               )}
             </div>
 
             {/* Placeholder chips */}
             <div>
-              <label className="block text-2xs font-medium text-foreground mb-1.5">
+              <label className="block text-2xs font-medium text-fg mb-1.5">
                 Insert Personalized Field
               </label>
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -428,7 +419,7 @@ export const MessageTemplatesSection: React.FC<
             {/* Message Body */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-2xs font-medium text-foreground">
+                <label className="block text-2xs font-medium text-fg">
                   Template Body
                 </label>
                 <span
@@ -449,7 +440,7 @@ export const MessageTemplatesSection: React.FC<
                 maxLength={1100}
                 placeholder="Write your template text. Insert placeholders like {{firstName}}..."
                 onChange={(e) => setFormBody(e.target.value)}
-                className="w-full text-xs font-sans rounded-lg border border-border bg-background p-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary leading-relaxed resize-y"
+                className="w-full text-xs font-sans rounded-lg border border-border bg-surface p-3 text-fg focus:outline-none focus:ring-2 focus:ring-primary leading-relaxed resize-y"
               />
             </div>
 
@@ -478,11 +469,11 @@ export const MessageTemplatesSection: React.FC<
             {/* Live Sample Preview */}
             {previewMutation.data?.body && (
               <div className="p-3.5 rounded-lg bg-subtle border border-border space-y-1.5">
-                <div className="flex items-center gap-1.5 text-2xs font-semibold text-muted-foreground uppercase tracking-wider">
+                <div className="flex items-center gap-1.5 text-2xs font-semibold text-fg-muted uppercase tracking-wider">
                   <Sparkles className="w-3.5 h-3.5 text-primary" />
                   Live Render Preview
                 </div>
-                <p className="text-xs text-foreground whitespace-pre-wrap leading-relaxed">
+                <p className="text-xs text-fg whitespace-pre-wrap leading-relaxed">
                   {previewMutation.data.body}
                 </p>
               </div>
@@ -525,14 +516,14 @@ function TemplateCard({
   const previewLines = template.body.split("\n").slice(0, 2).join(" ");
 
   return (
-    <div className="p-3.5 rounded-lg border border-border bg-card space-y-2 hover:border-border-control transition-all">
+    <div className="p-3.5 rounded-lg border border-border bg-surface space-y-2 hover:border-border-control transition-all">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="font-semibold text-xs text-foreground truncate">
+          <p className="font-semibold text-xs text-fg truncate">
             {template.name}
           </p>
           {template.checkInReason && (
-            <span className="text-2xs text-muted-foreground">
+            <span className="text-2xs text-fg-muted">
               {CHECK_IN_REASONS[template.checkInReason]?.label ||
                 template.checkInReason}
             </span>
@@ -566,7 +557,7 @@ function TemplateCard({
               <button
                 type="button"
                 onClick={onEdit}
-                className="p-1 rounded text-muted-foreground hover:text-foreground"
+                className="p-1 rounded text-fg-muted hover:text-fg"
                 title="Edit template"
               >
                 <Edit2 className="w-3.5 h-3.5" />
@@ -574,7 +565,7 @@ function TemplateCard({
               <button
                 type="button"
                 onClick={onDelete}
-                className="p-1 rounded text-muted-foreground hover:text-danger-text"
+                className="p-1 rounded text-fg-muted hover:text-danger-text"
                 title="Delete template"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -584,7 +575,7 @@ function TemplateCard({
         </div>
       </div>
 
-      <p className="text-2xs text-muted-foreground line-clamp-2 leading-relaxed">
+      <p className="text-2xs text-fg-muted line-clamp-2 leading-relaxed">
         {previewLines}
       </p>
     </div>

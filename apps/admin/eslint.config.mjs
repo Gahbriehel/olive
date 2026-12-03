@@ -17,6 +17,13 @@ const LARGE_RADIUS = "(^|\\s|:)rounded(-[a-z]{1,2})?-(2xl|3xl)(\\s|$)";
 const scaleMessage =
   "Use font-semibold at most and rounded-xl at most (cards) or rounded-lg (controls). See docs/architecture.md §6.1.";
 
+// Class names from other UI kits (shadcn) that this theme doesn't define, so
+// they silently render nothing. Use the §6.1 tokens instead.
+const FOREIGN_TOKEN =
+  "(^|\\s|:)(bg|text|border|ring)-(muted-foreground|foreground|background|card|popover|accent|destructive|input)([^a-z-]|$)";
+const foreignMessage =
+  "This class isn't defined in the theme and renders nothing. Use text-fg / text-fg-muted / bg-surface / border-border (docs/architecture.md §6.1).";
+
 const restrict = (pattern, message) => [
   { selector: `Literal[value=/${pattern}/]`, message },
   { selector: `TemplateElement[value.raw=/${pattern}/]`, message },
@@ -34,6 +41,7 @@ const eslintConfig = defineConfig([
         ...restrict(ARBITRARY_TEXT, tokenMessage),
         ...restrict(HEAVY_WEIGHT, scaleMessage),
         ...restrict(LARGE_RADIUS, scaleMessage),
+        ...restrict(FOREIGN_TOKEN, foreignMessage),
       ],
     },
   },

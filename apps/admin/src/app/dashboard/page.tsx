@@ -86,7 +86,6 @@ export default function DashboardPage() {
             <RefreshButton onRefetch={refetch} />
             <Button
               variant="outline"
-              size="sm"
               onClick={() => exportToCsv()}
               leftIcon={<Download className="w-4 h-4" />}
             >
