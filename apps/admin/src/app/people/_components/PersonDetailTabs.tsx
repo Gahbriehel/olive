@@ -24,7 +24,7 @@ function InfoTile({
 }) {
   return (
     <div className={className}>
-      <p className="text-2xs text-fg-muted font-bold uppercase">{label}</p>
+      <p className="text-2xs text-fg-muted font-semibold uppercase">{label}</p>
       {children}
     </div>
   );
@@ -122,7 +122,7 @@ export function PersonInfoTab({ person }: { person: IPerson }) {
       <PersonFamilySection person={person} />
 
       <div className="p-3.5 rounded-lg border border-border space-y-2">
-        <p className="font-bold text-fg flex items-center gap-1.5">
+        <p className="font-semibold text-fg flex items-center gap-1.5">
           <History className="w-4 h-4 text-primary-text" />
           Registration History ({person.registrationHistoryCount || 0} Events)
         </p>
@@ -168,7 +168,7 @@ export function PersonDepartmentsTab({ person }: { person: IPerson }) {
             className="p-3.5 rounded-lg bg-subtle border border-border space-y-1"
           >
             <div className="flex items-center justify-between">
-              <span className="font-bold text-fg">{dept.name}</span>
+              <span className="font-semibold text-fg">{dept.name}</span>
               <StatusBadge status={dept.role || "Member"} size="sm" />
             </div>
             {dept.description && (
@@ -202,7 +202,7 @@ export function PersonAttendanceTab({ person }: { person: IPerson }) {
             className="p-3 rounded-lg bg-subtle flex items-center justify-between"
           >
             <div>
-              <p className="font-bold text-fg">{hist.eventName}</p>
+              <p className="font-semibold text-fg">{hist.eventName}</p>
               <p className="text-2xs text-fg-muted">{hist.date}</p>
             </div>
             <StatusBadge
@@ -234,7 +234,7 @@ export function PersonNotesTab({ person }: { person: IPerson }) {
       {isVisitor && (
         <div className="p-3.5 rounded-lg bg-subtle border border-border space-y-2.5">
           <div className="flex items-center justify-between">
-            <p className="text-2xs text-fg-muted uppercase font-bold tracking-wider">
+            <p className="text-2xs text-fg-muted uppercase font-semibold tracking-wider">
               Visitor Outreach & Follow-up
             </p>
             <FollowUpStatusBadge
@@ -287,7 +287,7 @@ export function PersonNotesTab({ person }: { person: IPerson }) {
 
       {/* Member Notes / General Notes */}
       <div className="space-y-2">
-        <p className="text-fg-muted text-2xs uppercase font-bold tracking-wider">
+        <p className="text-fg-muted text-2xs uppercase font-semibold tracking-wider">
           {isVisitor ? "General Notes" : "Member Notes"}
         </p>
         {person.notes ? (

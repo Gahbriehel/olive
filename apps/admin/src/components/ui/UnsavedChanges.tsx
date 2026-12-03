@@ -117,7 +117,7 @@ function DiscardChangesDialog({
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-warning-soft text-warning-text">
             <AlertTriangle className="h-6 w-6" aria-hidden="true" />
           </div>
-          <DialogTitle className="text-base font-bold text-fg">
+          <DialogTitle className="text-base font-semibold text-fg">
             Discard unsaved changes?
           </DialogTitle>
           <p className="mt-1.5 text-xs text-fg-muted">

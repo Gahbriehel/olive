@@ -22,7 +22,7 @@ export function FiltersButton({
     >
       {label}
       {activeCount > 0 && (
-        <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-primary-soft text-primary-text text-2xs font-bold">
+        <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-primary-soft text-primary-text text-2xs font-semibold">
           {activeCount}
         </span>
       )}

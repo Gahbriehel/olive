@@ -26,12 +26,6 @@ export const settingsService = {
         website: (data.websiteUrl as string) || (data.website as string) || "",
         websiteUrl:
           (data.websiteUrl as string) || (data.website as string) || "",
-        branding: {
-          primaryColor:
-            (data.branding as Record<string, string>)?.primaryColor ||
-            "#6366f1",
-          logoText: (data.branding as Record<string, string>)?.logoText || "",
-        },
         emailConfig: {
           fromName: "",
           fromEmail: "",
@@ -56,10 +50,6 @@ export const settingsService = {
         phone: "",
         email: "",
         website: "",
-        branding: {
-          primaryColor: "#6366f1",
-          logoText: "",
-        },
       };
     }
   },

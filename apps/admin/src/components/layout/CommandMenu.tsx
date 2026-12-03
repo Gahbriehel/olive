@@ -139,7 +139,7 @@ export const CommandMenu: React.FC = () => {
             {
               id: "action:church-settings",
               group: "Actions" as const,
-              label: "Church settings & branding",
+              label: "Church settings",
               icon: Settings,
               run: () => router.push("/settings?tab=church-info"),
             },
@@ -224,7 +224,7 @@ export const CommandMenu: React.FC = () => {
                   if (items.length === 0) return null;
                   return (
                     <div key={group}>
-                      <p className="mb-1.5 px-2 text-2xs font-bold uppercase text-fg-subtle">
+                      <p className="mb-1.5 px-2 text-2xs font-semibold uppercase text-fg-subtle">
                         {group}
                       </p>
                       {items.map((command) => (

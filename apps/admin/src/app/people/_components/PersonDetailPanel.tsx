@@ -105,11 +105,11 @@ export function PersonDetailPanel({
           {/* Header Profile Card */}
           <div className="p-4 rounded-xl bg-primary-soft border border-primary-border flex items-center justify-between gap-3">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-11 h-11 rounded-lg bg-primary text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-11 h-11 rounded-lg bg-primary text-white font-semibold text-sm flex items-center justify-center shrink-0 shadow-xs">
                 {getInitials(person.name)}
               </div>
               <div className="min-w-0">
-                <h3 className="font-bold text-sm text-fg truncate">
+                <h3 className="font-semibold text-sm text-fg truncate">
                   {person.name}
                 </h3>
                 <div className="flex items-center gap-2 mt-1 flex-wrap">

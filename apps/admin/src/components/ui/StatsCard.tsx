@@ -24,45 +24,37 @@ const colorVariants: Record<
   {
     iconBg: string;
     iconText: string;
-    trendText: string;
   }
 > = {
   indigo: {
     iconBg: "bg-primary-soft",
     iconText: "text-primary-text",
-    trendText: "text-primary-text",
   },
   emerald: {
     iconBg: "bg-success-soft",
     iconText: "text-success-text",
-    trendText: "text-success-text",
   },
   amber: {
     iconBg: "bg-warning-soft",
     iconText: "text-warning-text",
-    trendText: "text-warning-text",
   },
   rose: {
     iconBg: "bg-danger-soft",
     iconText: "text-danger-text",
-    trendText: "text-danger-text",
   },
   cyan: {
     iconBg: "bg-info-soft",
     iconText: "text-info-text",
-    trendText: "text-info-text",
   },
   /* eslint-disable no-restricted-syntax -- categorical colours with no semantic token */
   purple: {
     iconBg: "bg-purple-50 dark:bg-purple-950/60",
     iconText: "text-purple-600 dark:text-purple-400",
-    trendText: "text-purple-600 dark:text-purple-400",
   },
   /* eslint-enable no-restricted-syntax */
   slate: {
     iconBg: "bg-muted",
     iconText: "text-fg-secondary",
-    trendText: "text-fg-secondary",
   },
 };
 
@@ -83,13 +75,8 @@ export const StatsCard: React.FC<StatsCardProps> = ({
     trend === "up" ? TrendingUp : trend === "down" ? TrendingDown : Minus;
 
   return (
-    <Card
-      className={cn(
-        "min-w-0 hover:shadow-md transition-all duration-200",
-        className,
-      )}
-    >
-      <CardContent className="p-3.5 sm:p-4">
+    <Card className={cn("min-w-0", className)}>
+      <CardContent className="p-4">
         <div className="flex items-center gap-2 min-w-0">
           {Icon &&
             (loading ? (
@@ -114,10 +101,10 @@ export const StatsCard: React.FC<StatsCardProps> = ({
         </div>
 
         {loading ? (
-          <Skeleton className="h-7 w-24 mt-2" />
+          <Skeleton className="h-8 w-24 mt-2" />
         ) : (
           <h3
-            className="mt-1.5 truncate text-lg lg:text-xl font-bold text-fg tabular-nums tracking-tight"
+            className="mt-2 truncate text-2xl font-semibold text-fg tabular-nums tracking-tight"
             title={String(value)}
           >
             {value}
@@ -131,11 +118,12 @@ export const StatsCard: React.FC<StatsCardProps> = ({
             <p
               className={cn(
                 "mt-0.5 flex items-center gap-1 min-w-0 text-2xs font-medium",
+                // Colour only carries meaning (a real trend); plain captions stay muted.
                 trend === "up"
                   ? "text-success-text"
                   : trend === "down"
                     ? "text-danger-text"
-                    : styles.trendText,
+                    : "text-fg-muted",
               )}
               title={change}
             >
@@ -165,8 +153,9 @@ export const StatsCard: React.FC<StatsCardProps> = ({
 export type StatsCardGroupProps = React.HTMLAttributes<HTMLDivElement>;
 
 /**
- * Horizontal, snap-scrolling strip of fixed-width cards. On narrow screens
- * the partially visible last card signals that the row can be swiped.
+ * Below lg: a horizontal, snap-scrolling strip of fixed-width cards, where the
+ * partially visible last card signals that the row can be swiped.
+ * From lg: an even grid that fills the row.
  */
 export const StatsCardGroup: React.FC<StatsCardGroupProps> = ({
   className,
@@ -177,6 +166,7 @@ export const StatsCardGroup: React.FC<StatsCardGroupProps> = ({
     className={cn(
       "-mx-1 flex snap-x gap-3 overflow-x-auto overscroll-x-contain px-1 pb-2",
       "[&>*]:w-56 [&>*]:shrink-0 [&>*]:snap-start",
+      "lg:mx-0 lg:grid lg:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0 lg:[&>*]:w-auto",
       className,
     )}
     {...props}

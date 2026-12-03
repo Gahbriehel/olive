@@ -25,7 +25,7 @@ export function HardwareScannerStatus({
         <Sparkles className="w-4 h-4 text-primary-text animate-pulse shrink-0" />
         <span>Hardware Barcode Scanner Ready (USB / Bluetooth HID)</span>
       </div>
-      <span className="text-2xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-primary text-white">
+      <span className="text-2xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-primary text-white">
         Auto-Detect
       </span>
     </div>

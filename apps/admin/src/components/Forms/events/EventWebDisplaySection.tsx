@@ -86,7 +86,7 @@ export function EventWebDisplaySection({
       <div className="space-y-3 pt-2">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold text-fg block">
+            <span className="text-xs font-semibold text-fg block">
               Program Highlights
             </span>
             <p className="text-2xs text-fg-muted">
@@ -115,7 +115,7 @@ export function EventWebDisplaySection({
                 key={idx}
                 className="flex items-center gap-2 animate-fade-in"
               >
-                <span className="w-6 h-6 rounded-full bg-primary-soft text-primary-text text-xs font-bold flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-full bg-primary-soft text-primary-text text-xs font-semibold flex items-center justify-center shrink-0">
                   {idx + 1}
                 </span>
                 <input

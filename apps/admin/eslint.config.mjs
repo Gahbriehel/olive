@@ -10,27 +10,30 @@ const ARBITRARY_TEXT = "text-\\[[0-9.]+(px|rem)\\]";
 const tokenMessage =
   "Use design-token utilities (bg-surface, text-fg-muted, bg-primary, ...) instead of raw palette classes or arbitrary text sizes. See docs/architecture.md §6.1.";
 
+// Type and shape scale (docs/architecture.md §6.1): semibold is the heaviest
+// weight, and cards stop at rounded-xl.
+const HEAVY_WEIGHT = "(^|\\s|:)font-(bold|extrabold|black)(\\s|$)";
+const LARGE_RADIUS = "(^|\\s|:)rounded(-[a-z]{1,2})?-(2xl|3xl)(\\s|$)";
+const scaleMessage =
+  "Use font-semibold at most and rounded-xl at most (cards) or rounded-lg (controls). See docs/architecture.md §6.1.";
+
+const restrict = (pattern, message) => [
+  { selector: `Literal[value=/${pattern}/]`, message },
+  { selector: `TemplateElement[value.raw=/${pattern}/]`, message },
+];
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
     files: ["src/**/*.tsx"],
-    // Intentionally always-dark screens; see docs/architecture.md §6.1.
-    ignores: [
-      "src/app/(auth)/**/page.tsx",
-      "src/components/auth/AuthCardLayout.tsx",
-      "src/app/not-found.tsx",
-    ],
     rules: {
       "no-restricted-syntax": [
         "error",
-        ...[RAW_PALETTE, ARBITRARY_TEXT].flatMap((pattern) => [
-          { selector: `Literal[value=/${pattern}/]`, message: tokenMessage },
-          {
-            selector: `TemplateElement[value.raw=/${pattern}/]`,
-            message: tokenMessage,
-          },
-        ]),
+        ...restrict(RAW_PALETTE, tokenMessage),
+        ...restrict(ARBITRARY_TEXT, tokenMessage),
+        ...restrict(HEAVY_WEIGHT, scaleMessage),
+        ...restrict(LARGE_RADIUS, scaleMessage),
       ],
     },
   },

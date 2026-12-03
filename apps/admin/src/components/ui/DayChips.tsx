@@ -30,7 +30,7 @@ export const DayChips: React.FC<Props> = ({
 
   return (
     <div className="space-y-1.5">
-      {label && <p className="text-xs font-bold text-fg">{label}</p>}
+      {label && <p className="text-xs font-semibold text-fg">{label}</p>}
       <div
         role="group"
         aria-label={label ?? "Days of the week"}

@@ -264,14 +264,14 @@ export default function AttendancePage() {
               <p className="text-xs font-semibold text-fg-muted">
                 Live Attendance Goal Progress
               </p>
-              <h3 className="text-2xl font-black text-fg mt-0.5">
+              <h3 className="text-2xl font-semibold text-fg mt-0.5">
                 {checkedInCount.toLocaleString()}{" "}
                 <span className="text-sm font-normal text-fg-muted">
                   / {totalReg.toLocaleString()} Registrants
                 </span>
               </h3>
             </div>
-            <span className="text-3xl font-black text-success-text">
+            <span className="text-3xl font-semibold text-success-text">
               {checkinPct}%
             </span>
           </div>
@@ -330,7 +330,7 @@ export default function AttendancePage() {
                       className="flex items-center justify-between p-3 rounded-lg bg-subtle text-xs"
                     >
                       <div>
-                        <p className="font-bold text-fg">{r.name}</p>
+                        <p className="font-semibold text-fg">{r.name}</p>
                         <p className="text-2xs text-fg-muted flex items-center gap-1">
                           <span>{r.registrationNumber} •</span>
                           <TruncatedTextWithCopy
@@ -400,11 +400,13 @@ export default function AttendancePage() {
                   className="flex items-center justify-between p-3 rounded-lg bg-subtle border border-border-subtle text-xs animate-fade-in"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-success-soft text-success-text font-bold flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-success-soft text-success-text font-semibold flex items-center justify-center">
                       <UserCheck className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="font-bold text-fg">{log.attendeeName}</p>
+                      <p className="font-semibold text-fg">
+                        {log.attendeeName}
+                      </p>
                       <p className="text-2xs text-fg-muted">
                         {log.method} • {log.checkedInBy}
                       </p>

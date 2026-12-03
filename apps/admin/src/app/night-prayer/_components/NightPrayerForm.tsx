@@ -141,7 +141,7 @@ export const NightPrayerForm: React.FC<Props> = ({ config, onSave }) => {
         />
 
         <div className="space-y-1.5">
-          <p className="text-xs font-bold text-fg">Image</p>
+          <p className="text-xs font-semibold text-fg">Image</p>
           <div className="flex items-center gap-3">
             {imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -275,7 +275,7 @@ export const NightPrayerForm: React.FC<Props> = ({ config, onSave }) => {
               : [];
             return (
               <div className="space-y-2">
-                <p className="text-xs font-bold text-fg">
+                <p className="text-xs font-semibold text-fg">
                   Reminders before start
                 </p>
                 {list.map((n, i) => (

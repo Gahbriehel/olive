@@ -42,7 +42,7 @@ export const PreferencesSection: React.FC<SettingsSectionProps> = ({
           <div className="flex items-center gap-2">
             <WhatsAppIcon className="w-4 h-4 text-success-text" />
             <div>
-              <p className="font-bold text-fg">Open WhatsApp in</p>
+              <p className="font-semibold text-fg">Open WhatsApp in</p>
               <p className="text-2xs text-fg-muted">
                 Choose how WhatsApp links open from this specific
                 browser/device.
@@ -67,7 +67,7 @@ export const PreferencesSection: React.FC<SettingsSectionProps> = ({
 
         <div className="flex items-center justify-between p-3 rounded-lg bg-subtle">
           <div>
-            <p className="font-bold text-fg">
+            <p className="font-semibold text-fg">
               Auto-Assign Teams on Registration
             </p>
             <p className="text-2xs text-fg-muted">
@@ -94,7 +94,7 @@ export const PreferencesSection: React.FC<SettingsSectionProps> = ({
 
         <div className="flex items-center justify-between p-3 rounded-lg bg-subtle">
           <div>
-            <p className="font-bold text-fg">
+            <p className="font-semibold text-fg">
               Enforce QR Code Ticket Requirement
             </p>
             <p className="text-2xs text-fg-muted">

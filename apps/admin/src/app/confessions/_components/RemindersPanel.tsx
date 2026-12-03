@@ -91,7 +91,9 @@ export const RemindersPanel: React.FC<Props> = ({
                 className="space-y-4 rounded-lg border border-border p-4"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <p className="text-xs font-bold text-fg">Reminder {i + 1}</p>
+                  <p className="text-xs font-semibold text-fg">
+                    Reminder {i + 1}
+                  </p>
                   <Button
                     variant="ghost"
                     size="icon"

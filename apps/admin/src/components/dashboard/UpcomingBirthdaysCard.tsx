@@ -42,9 +42,9 @@ export const UpcomingBirthdaysCard: React.FC<UpcomingBirthdaysCardProps> = ({
 
     if (daysUntil === 0) {
       return (
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-2xs font-bold bg-primary text-white shadow-xs animate-pulse">
-          🎉 Today!
-        </span>
+        <Badge variant="indigo" size="sm" className="font-semibold">
+          Today
+        </Badge>
       );
     }
 
@@ -153,16 +153,16 @@ export const UpcomingBirthdaysCard: React.FC<UpcomingBirthdaysCardProps> = ({
             return (
               <div
                 key={birthday.id}
-                className="flex items-center justify-between p-3 rounded-lg border border-border bg-subtle hover:bg-muted transition-all cursor-pointer group"
+                className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg border border-border bg-subtle hover:bg-muted transition-colors cursor-pointer group"
                 onClick={() => router.push("/people")}
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-full bg-primary-soft text-primary-text font-bold text-xs flex items-center justify-center shrink-0">
+                <div className="flex min-w-48 flex-1 items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-primary-soft text-primary-text font-semibold text-xs flex items-center justify-center shrink-0">
                     {initials}
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <p className="text-xs font-bold text-fg truncate">
+                      <p className="text-xs font-semibold text-fg truncate">
                         {fullName}
                       </p>
                       <StatusBadge
@@ -178,7 +178,7 @@ export const UpcomingBirthdaysCard: React.FC<UpcomingBirthdaysCardProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0 ml-2">
+                <div className="ml-auto flex shrink-0 items-center gap-2">
                   {renderCountdownBadge(birthday)}
 
                   {isGreeted && (

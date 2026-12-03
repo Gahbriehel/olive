@@ -11,7 +11,7 @@ interface UsersTabsProps {
 }
 
 const tabClass = (active: boolean) =>
-  `pb-2.5 px-3 font-bold border-b-2 transition-colors ${
+  `pb-2.5 px-3 font-semibold border-b-2 transition-colors ${
     active
       ? "border-primary text-primary-text"
       : "border-transparent text-fg-muted hover:text-fg"

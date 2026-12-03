@@ -39,7 +39,7 @@ export function EventAdmissionSection({ control }: EventAdmissionSectionProps) {
         <div className="p-3.5 rounded-lg bg-success-soft border border-success-border text-success-text text-xs flex items-start gap-2.5 animate-fade-in">
           <DoorOpen className="w-4 h-4 mt-0.5 shrink-0 text-success-text" />
           <div>
-            <p className="font-bold">Open Admission Program</p>
+            <p className="font-semibold">Open Admission Program</p>
             <p className="text-2xs text-fg-secondary mt-0.5">
               Admission is open to all attendees. Pre-registration and team
               rosters are not required.

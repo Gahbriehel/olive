@@ -103,7 +103,7 @@ export const ViewBounceDetailsModal: React.FC<ViewBounceDetailsModalProps> = ({
 
           <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border-control text-xs">
             <div>
-              <span className="text-2xs uppercase font-bold text-fg-muted block mb-0.5">
+              <span className="text-2xs uppercase font-semibold text-fg-muted block mb-0.5">
                 Event Webhook
               </span>
               <span className="font-semibold text-fg font-mono text-2xs">
@@ -111,7 +111,7 @@ export const ViewBounceDetailsModal: React.FC<ViewBounceDetailsModalProps> = ({
               </span>
             </div>
             <div>
-              <span className="text-2xs uppercase font-bold text-fg-muted block mb-0.5">
+              <span className="text-2xs uppercase font-semibold text-fg-muted block mb-0.5">
                 Bounce Category
               </span>
               <span className="font-semibold text-fg">
@@ -123,7 +123,7 @@ export const ViewBounceDetailsModal: React.FC<ViewBounceDetailsModalProps> = ({
 
         {/* Recipient Details & Entity Binding */}
         <div className="space-y-2">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
             <User className="w-3.5 h-3.5" /> Recipient & Message Context
           </h4>
           <div className="p-3.5 rounded-lg border border-border bg-surface space-y-2.5 text-xs">
@@ -179,7 +179,7 @@ export const ViewBounceDetailsModal: React.FC<ViewBounceDetailsModalProps> = ({
 
         {/* Diagnostic Server Reason */}
         <div className="space-y-2">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
             <Terminal className="w-3.5 h-3.5" /> SMTP Diagnostic Reason
           </h4>
           <div className="p-3.5 rounded-lg border border-danger-border bg-danger-soft text-xs space-y-2">
@@ -192,7 +192,7 @@ export const ViewBounceDetailsModal: React.FC<ViewBounceDetailsModalProps> = ({
 
         {/* Timestamps & Audit Log */}
         <div className="space-y-2">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5" /> Audit & Timestamps
           </h4>
           <div className="p-3.5 rounded-lg border border-border bg-surface space-y-2 text-xs">

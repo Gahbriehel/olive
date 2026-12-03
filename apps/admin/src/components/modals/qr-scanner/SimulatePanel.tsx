@@ -13,7 +13,7 @@ interface SimulatePanelProps {
 export function SimulatePanel({ registrations, onPick }: SimulatePanelProps) {
   return (
     <div className="space-y-2">
-      <p className="font-bold text-fg-secondary">
+      <p className="font-semibold text-fg-secondary">
         Quick Test Simulation (Pending Registrants):
       </p>
       <div className="space-y-1.5 max-h-56 overflow-y-auto">
@@ -25,7 +25,7 @@ export function SimulatePanel({ registrations, onPick }: SimulatePanelProps) {
             className="w-full p-2.5 rounded-lg border border-border hover:border-success-border hover:bg-success-soft text-left flex items-center justify-between transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <div>
-              <span className="font-bold text-fg">{r.name}</span>
+              <span className="font-semibold text-fg">{r.name}</span>
               <span className="text-2xs text-fg-muted ml-2">
                 ({r.registrationNumber})
               </span>

@@ -34,12 +34,12 @@ export function GameCard({
       <div>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between gap-2">
-            <CardTitle className="text-base font-bold text-fg min-w-0 truncate">
+            <CardTitle className="text-base font-semibold text-fg min-w-0 truncate">
               {game.name}
             </CardTitle>
 
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs font-mono font-bold text-fg-muted">
+              <span className="text-xs font-mono font-semibold text-fg-muted">
                 Max {game.maxScore} pts
               </span>
 
@@ -67,7 +67,9 @@ export function GameCard({
 
         <CardContent className="space-y-3 pt-1 text-xs">
           <div className="p-3 rounded-lg bg-subtle space-y-1.5">
-            <p className="font-bold text-fg-secondary">Tournament Results</p>
+            <p className="font-semibold text-fg-secondary">
+              Tournament Results
+            </p>
             {hasScores ? (
               <div className="grid grid-cols-2 gap-2 mt-1">
                 {game.scores.map((s) => (

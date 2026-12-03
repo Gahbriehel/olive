@@ -132,12 +132,12 @@ export function EventRegistrationsTab({
                 className="flex flex-col sm:flex-row sm:items-center justify-between py-3 gap-2 text-xs"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-primary-soft text-primary-text font-bold flex items-center justify-center text-xs shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-primary-soft text-primary-text font-semibold flex items-center justify-center text-xs shrink-0">
                     {r.name.charAt(0).toUpperCase()}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <p className="font-bold text-fg">{r.name}</p>
+                      <p className="font-semibold text-fg">{r.name}</p>
                       <StatusBadge status={r.membershipStatus} size="sm" />
                     </div>
                     <p className="text-2xs text-fg-subtle">

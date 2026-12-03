@@ -383,7 +383,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
               {/* Recipient info & Last outreach */}
               <div className="p-3 bg-subtle rounded-lg border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <span className="text-2xs text-fg-muted uppercase tracking-wider font-bold">
+                  <span className="text-2xs text-fg-muted uppercase tracking-wider font-semibold">
                     Recipient
                   </span>
                   <div className="text-sm font-semibold text-fg flex items-center gap-2 mt-0.5">
@@ -633,7 +633,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
                       className={clsx(
                         "text-xs font-mono",
                         body.length > 1000
-                          ? "text-danger-text font-bold"
+                          ? "text-danger-text font-semibold"
                           : "text-fg-muted",
                       )}
                     >

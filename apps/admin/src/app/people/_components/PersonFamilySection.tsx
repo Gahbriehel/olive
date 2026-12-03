@@ -165,7 +165,7 @@ function RelativeRow({
     <div className="p-3 rounded-lg bg-subtle border border-border space-y-2">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="font-bold text-fg truncate">{name}</p>
+          <p className="font-semibold text-fg truncate">{name}</p>
           <p className="text-2xs text-fg-muted">{label}</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -229,7 +229,7 @@ export function PersonFamilySection({ person }: { person: IPerson }) {
   return (
     <div className="p-3.5 rounded-lg border border-border space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="font-bold text-fg flex items-center gap-1.5">
+        <p className="font-semibold text-fg flex items-center gap-1.5">
           <Users className="w-4 h-4 text-primary-text" />
           Family &amp; Relatives ({relatives.length})
         </p>

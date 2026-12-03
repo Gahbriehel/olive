@@ -22,6 +22,7 @@ import { Input } from "@/components/FormElements/Input";
 import { useDebouncedSearch } from "@/hooks/useDebouncedSearch";
 import { NotAvailable } from "@/components/ui/NotAvailable";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { Spinner } from "@/components/ui/Spinner";
 import { Pagination } from "@/components/ui/Pagination";
 import { EmptyState, ErrorState } from "@/components/ui/QueryState";
 import { cn } from "@/helpers/cn";
@@ -208,9 +209,7 @@ export function Table<TData, TValue>({
               {searchInput && (
                 <span className="text-2xs text-fg-subtle animate-fade-in shrink-0">
                   {searchInput !== debouncedSearch ? (
-                    <span className="flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-warning animate-ping" />
-                    </span>
+                    <Spinner size="xs" className="text-fg-subtle" />
                   ) : (
                     `Filtered: ${totalItems}`
                   )}

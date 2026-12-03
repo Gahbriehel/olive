@@ -69,7 +69,7 @@ export function ManageScoresModal({
                       className="w-3 h-3 rounded-full"
                       style={{ backgroundColor: team.colorHex }}
                     />
-                    <span className="font-bold text-fg">{team.name}</span>
+                    <span className="font-semibold text-fg">{team.name}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Input

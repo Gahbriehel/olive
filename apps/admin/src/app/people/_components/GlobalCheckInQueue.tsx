@@ -113,7 +113,7 @@ export function GlobalCheckInQueue({
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h4 className="font-bold text-fg text-sm">
+            <h4 className="font-semibold text-fg text-sm">
               {activeQueueTab === "my"
                 ? "No tasks assigned to you"
                 : "No pending pastoral outreach tasks"}
@@ -144,13 +144,13 @@ export function GlobalCheckInQueue({
                         <button
                           type="button"
                           onClick={() => onSelectPersonById(task.person!.id)}
-                          className="font-bold text-sm text-fg hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer text-left"
+                          className="font-semibold text-sm text-fg hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer text-left"
                         >
                           <span>{personName}</span>
                           <ExternalLink className="w-3.5 h-3.5 text-fg-muted" />
                         </button>
                       ) : (
-                        <p className="font-bold text-sm text-fg">
+                        <p className="font-semibold text-sm text-fg">
                           {personName}
                         </p>
                       )}

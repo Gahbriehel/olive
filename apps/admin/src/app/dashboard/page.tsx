@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { Users, UserPlus, Gamepad2, Shield, Download } from "lucide-react";
+import { Users, UserPlus, CalendarDays, Shield, Download } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { RefreshButton } from "@/components/ui/RefreshButton";
@@ -46,7 +46,7 @@ export default function DashboardPage() {
       title: "Total People",
       value: totalPeople.toLocaleString(),
       change: "",
-      trend: "up",
+      trend: "neutral",
       icon: Users,
       color: "indigo",
     },
@@ -71,8 +71,8 @@ export default function DashboardPage() {
       value: `${activeEventsCount}`,
       change: `Published events`,
       trend: "neutral",
-      icon: Gamepad2,
-      color: "rose",
+      icon: CalendarDays,
+      color: "purple",
     },
   ];
 

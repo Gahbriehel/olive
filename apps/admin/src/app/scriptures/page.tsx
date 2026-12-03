@@ -43,7 +43,7 @@ function Section({
   return (
     <section className="space-y-3">
       <div>
-        <h2 className="text-sm font-bold text-fg">{title}</h2>
+        <h2 className="text-sm font-semibold text-fg">{title}</h2>
         {hint && <p className="text-xs text-fg-muted">{hint}</p>}
       </div>
       <div className="space-y-3">{children}</div>

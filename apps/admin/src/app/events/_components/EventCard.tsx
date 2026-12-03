@@ -100,7 +100,7 @@ export function EventCard({ event: evt, actions, onOpen }: EventCardProps) {
             </div>
             <CardTitle
               onClick={() => onOpen(detailsPath)}
-              className="text-base font-bold text-fg hover:text-primary-text cursor-pointer transition-colors"
+              className="text-base font-semibold text-fg hover:text-primary-text cursor-pointer transition-colors"
             >
               {evt.name}
             </CardTitle>

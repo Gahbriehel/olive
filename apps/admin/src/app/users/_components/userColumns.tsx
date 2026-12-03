@@ -35,11 +35,11 @@ export function getUserColumns({
         const u = row.original;
         return (
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-9 h-9 rounded-full bg-primary text-white font-semibold text-xs flex items-center justify-center shrink-0 shadow-xs">
               {getInitials(u.name)}
             </div>
             <div>
-              <p className="font-bold text-fg">{capitalizeWords(u.name)}</p>
+              <p className="font-semibold text-fg">{capitalizeWords(u.name)}</p>
               <TruncatedTextWithCopy
                 text={u.email}
                 maxLength={28}
@@ -54,7 +54,7 @@ export function getUserColumns({
       accessorKey: "role",
       header: "Assigned Role",
       cell: ({ row }) => (
-        <Badge variant="indigo" className="uppercase text-2xs font-bold">
+        <Badge variant="indigo" className="uppercase text-2xs font-semibold">
           {row.original.role}
         </Badge>
       ),

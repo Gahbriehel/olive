@@ -20,7 +20,7 @@ export function ScanStatus({
       {result && (
         <div
           role="status"
-          className="p-3 rounded-lg bg-success-soft border border-success-border text-success-text font-bold flex items-center justify-between animate-fade-in"
+          className="p-3 rounded-lg bg-success-soft border border-success-border text-success-text font-semibold flex items-center justify-between animate-fade-in"
         >
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-success-text shrink-0" />

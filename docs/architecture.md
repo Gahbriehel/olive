@@ -215,9 +215,10 @@ Tokens are defined once in `apps/admin/src/app/globals.css`. The values live in 
 - No raw Tailwind palette classes (`slate-*`, `indigo-*`, ...). No hex values or arbitrary text sizes in components.
   - `text-white` and `bg-white/NN` are allowed on solid accent fills.
   - Purely categorical colours (the Badge and StatsCard `purple` and `blue` variants) carry a scoped `eslint-disable` that states the reason.
-- **Enforced by lint:** `no-restricted-syntax` in `apps/admin/eslint.config.mjs` errors on raw palette classes and arbitrary text sizes in every `.tsx` file under `src/`.
-  - The login page and `not-found.tsx` are excluded, because those screens are always dark by design.
-  - The only other exceptions are the categorical swatches in `Badge`, `StatsCard` and the leaderboard `Podium`. Each carries a scoped `eslint-disable` that states the reason.
+- **Weight:** `font-semibold` is the heaviest weight (page titles, card titles, KPI values, names). Labels, buttons, nav items, tabs and table headers use `font-medium`. Never `font-bold`, `font-extrabold` or `font-black`.
+- **Enforced by lint:** `no-restricted-syntax` in `apps/admin/eslint.config.mjs` errors, in every `.tsx` file under `src/`, on raw palette classes, arbitrary text sizes, `font-bold`/`font-extrabold`/`font-black`, and `rounded-2xl` or larger.
+  - The auth pages and `not-found.tsx` follow the app theme like every other screen; there are no file-level exclusions.
+  - The only exceptions are the categorical swatches in `Badge`, `StatsCard` and the leaderboard `Podium`. Each carries a scoped `eslint-disable` that states the reason.
 - **Migration status:** complete. The app had about 3,100 raw palette classes; the only ones left are in the exceptions above.
 
 ### 6.2 Primitives: one per job
@@ -229,7 +230,7 @@ Each row is the **only** approved way to do that job. Items marked *(target)* do
 | Button | `ui/Button` | One API: `variant` (`primary` `secondary` `outline` `ghost` `danger`), `size` (`sm` `md` `lg` `icon`), `loading`, `leftIcon`, `rightIcon`. Defaults to `type="button"`. `DeleteButton` wraps it with a danger confirmation. |
 | Status pill | `ui/StatusBadge`, which wraps `ui/Badge` | Labels and colours live in its `STATUS_STYLES` table; add new statuses there. No hand-rolled badge `<span>`s. |
 | Team colour chip | `ui/TeamBadge` | Picks dark or white text from the team colour's lightness. |
-| Card / KPI | `ui/Card`, `ui/StatsCard` | Always wrap `StatsCard`s in `StatsCardGroup`. It lays them out as a row of fixed-width cards (`w-56`) that snap as you swipe, so on phones the row scrolls sideways instead of stacking. Don't override it with a page-level grid. The title gets the card's top row; `change` and `description` are single caption lines under the value. Long text is cut off and shown in full on hover. |
+| Card / KPI | `ui/Card`, `ui/StatsCard` | Always wrap `StatsCard`s in `StatsCardGroup`. Below `lg` it lays them out as a row of fixed-width cards (`w-56`) that snap as you swipe, so on phones the row scrolls sideways instead of stacking. From `lg` it becomes an even grid that fills the row. Don't override it with a page-level grid. The `color` tints only the icon; `change` text is muted unless `trend` is `up` (success) or `down` (danger), so pass a trend only when there is one. The title gets the card's top row; `change` and `description` are single caption lines under the value. Long text is cut off and shown in full on hover. |
 | Data list | `ui/Table` + `ui/ListToolbar` + `useListFilters` | Server-paginated tables don't sort (§7). Always pass `onRowClick` when table rows represent viewable/manageable records (§6.3). Filters live in `modals/FiltersModal`, opened by `ui/FiltersButton`. Declare the fields as a `FilterField[]` schema, pass it to `useListFilters`, and spread its `panelProps` into the modal. Only search stays on the page. Don't put dropdowns or filter chips on the page. Card-grid pages, which have no `Table` toolbar, put `FiltersButton` and search in a single row above the content, as `/events` does. |
 | Pagination | `ui/Pagination` | `Table` uses it internally. Card grids use it directly. |
 | Page title and actions | `ui/PageHeader` | Renders the page's only `<h1>`. Takes `title`, `description`, `icon`, `actions`, and `breadcrumbs` for nested pages (event detail, reports). |
@@ -276,6 +277,7 @@ Each row is the **only** approved way to do that job. Items marked *(target)* do
     - Escape, backdrop clicks and the close button then ask "Discard unsaved changes?". So does the form's Cancel, when wrapped in `guard(onCancel)`.
     - Reloading or leaving the page gets the browser's own prompt.
     - Closing the overlay after a successful save never prompts.
+- **Motion:** `animate-pulse`/`animate-ping` only signal something live (a camera or hardware scanner listening, a live status badge) or loading (`Skeleton`). Nothing decorative pulses, spins or scales on hover. No emoji in UI chrome; use a lucide icon. Emoji in user-authored content (email subjects) are fine.
 - **Feedback:** one toast per user action (§3.3). Errors that belong to a specific field are shown on that field, not in a toast.
 
 ---
@@ -306,5 +308,6 @@ Source: the October 2026 admin UI/UX audit.
 | 3 | `PageHeader`, `Pagination`, `QueryState`/`Skeleton`, breadcrumbs; move all lists to `useListFilters`; error and loading states on every page; inline queries moved into `hooks/` | **Done**. The dark hero banners were removed and every page uses `PageHeader`. |
 | 4 | Toasts through `MutationCache`; unsaved-changes guard; yup schemas; shared `FormFooter`; confirmations for bulk sends and bounce resolve; mutations moved out of components into hooks | **Done** |
 | 5 | Shell clean-up: route permissions for `/contact` and `/messaging-center`; known routes derived from `ROUTE_PERMISSIONS`; mobile drawer and ⌘K palette on Headless UI `Dialog`; the palette lists real pages and actions instead of fake search results; topbar menus on Headless UI; one theme toggle; the stub bell and fake version/status removed. One `Tabs` component (Radix tabs removed), `EmailComposer` and `ContactTable`. Large files split, the biggest now about 450 lines (from about 1,200). Token lint covers the whole app. | **Done** |
+| 6 | Visual polish (December 2026 audit): Inter via `next/font`; type scale 13px/12px; one card radius (12px) and one control radius (8px); 40px controls; semibold as the top weight; calmer sidebar active state, narrower sidebar, real logo; KPI grid on desktop with muted captions; auth and 404 pages on tokens and following the theme; decorative motion and UI emoji removed; the non-functional Branding settings tab removed; lint for weights and radii. | **Done** |
 
 Update the status column in the same PR that completes a phase.

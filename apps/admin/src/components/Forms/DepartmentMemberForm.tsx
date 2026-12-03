@@ -108,11 +108,11 @@ export const DepartmentMemberForm: React.FC<DepartmentMemberFormProps> = ({
               {selectedPerson ? (
                 <div className="p-3 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-primary text-white font-semibold text-xs flex items-center justify-center shrink-0">
                       {getInitials(selectedPerson.name)}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-fg">
+                      <p className="text-xs font-semibold text-fg">
                         {selectedPerson.name}
                       </p>
                       <p className="text-2xs text-fg-muted">
@@ -158,7 +158,7 @@ export const DepartmentMemberForm: React.FC<DepartmentMemberFormProps> = ({
                           className="w-full p-2 rounded-lg text-left hover:bg-surface flex items-center justify-between text-xs transition-colors cursor-pointer"
                         >
                           <div className="flex items-center gap-2">
-                            <div className="w-7 h-7 rounded-full bg-primary-soft text-primary-text font-bold text-2xs flex items-center justify-center">
+                            <div className="w-7 h-7 rounded-full bg-primary-soft text-primary-text font-semibold text-2xs flex items-center justify-center">
                               {getInitials(p.name)}
                             </div>
                             <div>

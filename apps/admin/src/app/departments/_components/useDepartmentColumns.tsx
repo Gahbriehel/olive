@@ -46,7 +46,7 @@ export function useDepartmentColumns({
                 <Shield className="w-4 h-4 text-primary" />
               </div>
               <div>
-                <p className="font-bold text-fg">{dept.name}</p>
+                <p className="font-semibold text-fg">{dept.name}</p>
               </div>
             </div>
           );

@@ -18,7 +18,7 @@ export function RosterTable({ members }: { members: IRegistration[] }) {
         header: "Member Name",
         cell: ({ row }) => (
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-full bg-muted text-fg-secondary font-bold flex items-center justify-center text-2xs shrink-0">
+            <div className="w-7 h-7 rounded-full bg-muted text-fg-secondary font-semibold flex items-center justify-center text-2xs shrink-0">
               {row.original.name.charAt(0).toUpperCase()}
             </div>
             <span className="font-semibold text-fg">{row.original.name}</span>

@@ -22,7 +22,7 @@ type RoleColumnKey = "superAdmin" | "churchAdmin" | "coordinator" | "regDesk";
 
 const permissionsMatrix: PermissionMatrixItem[] = [
   {
-    item: "📊 Dashboard",
+    item: "Dashboard",
     route: "/dashboard",
     superAdmin: true,
     churchAdmin: true,
@@ -30,7 +30,7 @@ const permissionsMatrix: PermissionMatrixItem[] = [
     regDesk: false,
   },
   {
-    item: "🗓️ Events",
+    item: "Events",
     route: "/events",
     superAdmin: true,
     churchAdmin: true,
@@ -38,7 +38,7 @@ const permissionsMatrix: PermissionMatrixItem[] = [
     regDesk: false,
   },
   {
-    item: "🛡️ Teams",
+    item: "Teams",
     route: "/teams",
     superAdmin: true,
     churchAdmin: true,
@@ -46,7 +46,7 @@ const permissionsMatrix: PermissionMatrixItem[] = [
     regDesk: false,
   },
   {
-    item: "🎮 Games",
+    item: "Games",
     route: "/games",
     superAdmin: true,
     churchAdmin: true,
@@ -54,7 +54,7 @@ const permissionsMatrix: PermissionMatrixItem[] = [
     regDesk: false,
   },
   {
-    item: "🏆 Scores & Leaderboard",
+    item: "Scores & Leaderboard",
     route: "/scores",
     superAdmin: true,
     churchAdmin: true,
@@ -62,7 +62,7 @@ const permissionsMatrix: PermissionMatrixItem[] = [
     regDesk: false,
   },
   {
-    item: "📋 Registrations",
+    item: "Registrations",
     route: "/registrations",
     superAdmin: true,
     churchAdmin: true,
@@ -70,7 +70,7 @@ const permissionsMatrix: PermissionMatrixItem[] = [
     regDesk: true,
   },
   {
-    item: "📱 Attendance Check-In",
+    item: "Attendance Check-In",
     route: "/attendance",
     superAdmin: true,
     churchAdmin: true,
@@ -78,7 +78,7 @@ const permissionsMatrix: PermissionMatrixItem[] = [
     regDesk: true,
   },
   {
-    item: "👥 Users & Roles",
+    item: "Users & Roles",
     route: "/users",
     superAdmin: true,
     churchAdmin: true,
@@ -86,7 +86,7 @@ const permissionsMatrix: PermissionMatrixItem[] = [
     regDesk: false,
   },
   {
-    item: "⚙️ Church Settings",
+    item: "Church Settings",
     route: "/settings",
     superAdmin: true,
     churchAdmin: true,
@@ -113,7 +113,7 @@ const permissionColumns: ColumnDef<PermissionMatrixItem>[] = [
     header: "Sidebar Navigation & Route",
     cell: ({ row }) => (
       <div>
-        <p className="font-bold text-fg">{row.original.item}</p>
+        <p className="font-semibold text-fg">{row.original.item}</p>
         <p className="text-2xs font-mono text-fg-muted">{row.original.route}</p>
       </div>
     ),
@@ -123,7 +123,7 @@ const permissionColumns: ColumnDef<PermissionMatrixItem>[] = [
       accessorKey: key,
       header: () => (
         <div className="text-center">
-          <p className="font-bold text-fg">{label}</p>
+          <p className="font-semibold text-fg">{label}</p>
           <span className="text-2xs font-mono text-primary-text">
             {roleKey}
           </span>

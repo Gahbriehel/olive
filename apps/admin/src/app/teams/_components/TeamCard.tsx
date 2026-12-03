@@ -27,13 +27,13 @@ export function TeamCard({ team, members, onEdit, onDelete }: TeamCardProps) {
                 className="w-3 h-3 rounded-full shrink-0"
                 style={{ backgroundColor: team.colorHex }}
               />
-              <span className="font-bold text-fg text-sm truncate">
+              <span className="font-semibold text-fg text-sm truncate">
                 {team.name}
               </span>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs font-mono font-bold text-primary-text">
+              <span className="text-xs font-mono font-semibold text-primary-text">
                 {team.totalPoints} pts
               </span>
 
@@ -49,7 +49,7 @@ export function TeamCard({ team, members, onEdit, onDelete }: TeamCardProps) {
 
         <CardContent className="space-y-4 pt-1">
           <div>
-            <h3 className="text-xl font-black text-fg tracking-tight">
+            <h3 className="text-xl font-semibold text-fg tracking-tight">
               {members.length > 0 ? members.length : (team.memberCount ?? 0)}{" "}
               <span className="text-xs font-normal text-fg-muted">Members</span>
             </h3>

@@ -76,7 +76,7 @@ export function Switch({
                 <label
                   htmlFor={id}
                   className={clsx(
-                    "block select-none text-xs font-bold text-fg",
+                    "block select-none text-xs font-semibold text-fg",
                     disabled ? "cursor-not-allowed" : "cursor-pointer",
                   )}
                 >

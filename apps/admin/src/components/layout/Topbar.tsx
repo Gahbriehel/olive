@@ -109,7 +109,7 @@ export const Topbar: React.FC = () => {
               transition
               className={cn(menuPanel, "w-64")}
             >
-              <div className="px-2.5 py-1.5 text-2xs font-bold uppercase tracking-wider text-fg-subtle">
+              <div className="px-2.5 py-1.5 text-2xs font-semibold uppercase tracking-wider text-fg-subtle">
                 Active event
               </div>
               {events.length === 0 ? (
@@ -194,7 +194,7 @@ export const Topbar: React.FC = () => {
                 <span className="block max-w-[120px] truncate text-xs font-medium leading-tight text-fg">
                   {displayName}
                 </span>
-                <span className="block text-2xs font-medium text-primary-text">
+                <span className="block text-2xs text-fg-muted">
                   {currentRole}
                 </span>
               </span>
@@ -207,7 +207,7 @@ export const Topbar: React.FC = () => {
               className={cn(menuPanel, "w-64")}
             >
               <div className="mb-1.5 border-b border-border-subtle px-2.5 pb-2.5 pt-1">
-                <p className="truncate text-xs font-bold text-fg">
+                <p className="truncate text-xs font-semibold text-fg">
                   {displayName}
                 </p>
                 <TruncatedTextWithCopy

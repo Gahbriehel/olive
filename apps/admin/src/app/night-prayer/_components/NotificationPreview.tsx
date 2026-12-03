@@ -17,7 +17,7 @@ export const NotificationPreview: React.FC<Props> = ({
   const alerts = calculateNotificationSchedule(timeOfDay, reminderOffsetsMin);
   return (
     <div className="rounded-xl border border-primary-border bg-primary-soft p-4">
-      <p className="flex items-center gap-2 text-xs font-bold text-primary-text">
+      <p className="flex items-center gap-2 text-xs font-semibold text-primary-text">
         <BellRing className="h-4 w-4" aria-hidden /> Scheduled Member Alerts
       </p>
       {alerts.length === 0 ? (
@@ -28,7 +28,7 @@ export const NotificationPreview: React.FC<Props> = ({
         <ul className="mt-2 space-y-1.5 text-xs text-fg">
           {alerts.map((a) => (
             <li key={`${a.kind}-${a.time}-${a.text}`}>
-              <span className="font-bold">{a.time}</span> —{" "}
+              <span className="font-semibold">{a.time}</span> —{" "}
               {a.kind === "reminder" ? "Reminder push" : "On-time push"} (
               <em>&ldquo;{a.text}&rdquo;</em>)
             </li>

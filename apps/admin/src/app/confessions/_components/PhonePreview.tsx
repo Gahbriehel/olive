@@ -30,7 +30,7 @@ export const PhonePreview: React.FC<Props> = ({
             {category}
           </span>
         )}
-        <h3 className="text-xl font-bold leading-snug text-fg">
+        <h3 className="text-xl font-semibold leading-snug text-fg">
           {title.trim() || "Untitled confession"}
         </h3>
         {scriptureRef && (

@@ -45,11 +45,11 @@ export function useBirthdayColumns({
 
             return (
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-primary-soft text-primary-text font-bold text-xs flex items-center justify-center shrink-0 border border-primary-border">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-primary-soft text-primary-text font-semibold text-xs flex items-center justify-center shrink-0 border border-primary-border">
                   {initials || <Cake className="w-4 h-4" />}
                 </div>
                 <div className="min-w-0 max-w-[180px] sm:max-w-[240px]">
-                  <p className="text-xs font-bold text-fg truncate">
+                  <p className="text-xs font-semibold text-fg truncate">
                     {fullName}
                   </p>
                   <div className="text-2xs text-fg-muted truncate">
@@ -107,12 +107,8 @@ export function useBirthdayColumns({
           const days = Number(getValue());
           if (days === 0) {
             return (
-              <Badge
-                variant="indigo"
-                size="sm"
-                className="font-bold whitespace-nowrap animate-pulse"
-              >
-                🎉 Today!
+              <Badge variant="indigo" size="sm" className="whitespace-nowrap">
+                Today
               </Badge>
             );
           }

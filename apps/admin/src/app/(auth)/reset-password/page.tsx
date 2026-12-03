@@ -17,21 +17,21 @@ function InvalidLinkState({ message }: { message?: string }) {
   return (
     <AuthCardLayout title="Link not valid">
       <div className="flex flex-col items-center text-center gap-4">
-        <div className="w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/30 flex items-center justify-center">
-          <AlertCircle className="w-6 h-6 text-rose-400" />
+        <div className="w-12 h-12 rounded-full bg-danger-soft border border-danger-border flex items-center justify-center">
+          <AlertCircle className="w-6 h-6 text-danger-text" />
         </div>
-        <p className="text-sm text-slate-300">
+        <p className="text-sm text-fg">
           {message || "Reset link is invalid or has expired"}
         </p>
         <Link
           href="/forgot-password"
-          className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center min-h-[48px]"
+          className="w-full px-4 bg-primary hover:bg-primary-hover text-white font-medium text-sm rounded-lg transition-colors shadow-xs flex items-center justify-center h-11"
         >
           Request a new link
         </Link>
         <Link
           href="/login"
-          className="text-xs text-slate-400 hover:text-white transition-colors"
+          className="text-xs text-fg-muted hover:text-fg transition-colors"
         >
           Back to login
         </Link>
@@ -78,15 +78,15 @@ function ResetPasswordForm() {
     return (
       <AuthCardLayout title="Password updated">
         <div className="flex flex-col items-center text-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
-            <CheckCircle2 className="w-6 h-6 text-emerald-400" />
+          <div className="w-12 h-12 rounded-full bg-success-soft border border-success-border flex items-center justify-center">
+            <CheckCircle2 className="w-6 h-6 text-success-text" />
           </div>
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-fg">
             Password reset successfully. Please log in.
           </p>
           <Link
             href="/login?reset=1"
-            className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center min-h-[48px]"
+            className="w-full px-4 bg-primary hover:bg-primary-hover text-white font-medium text-sm rounded-lg transition-colors shadow-xs flex items-center justify-center h-11"
           >
             Go to login
           </Link>
@@ -134,7 +134,7 @@ function ResetPasswordForm() {
   };
 
   const inputClass =
-    "w-full bg-slate-950/60 border border-slate-800 focus:border-indigo-500 rounded-lg py-3 pl-10 pr-10 text-base text-slate-200 placeholder:text-slate-600 focus:outline-none transition-colors";
+    "w-full bg-surface border border-border-control focus:border-primary focus:ring-2 focus:ring-primary/30 rounded-lg py-2.5 pl-10 pr-10 text-base sm:text-sm text-fg placeholder:text-fg-subtle focus:outline-none transition-colors";
 
   return (
     <AuthCardLayout
@@ -144,7 +144,7 @@ function ResetPasswordForm() {
       {error && (
         <div
           role="alert"
-          className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 text-rose-400 text-xs"
+          className="mb-6 p-4 rounded-lg bg-danger-soft border border-danger-border flex items-start gap-3 text-danger-text text-xs"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{error}</span>
@@ -155,12 +155,12 @@ function ResetPasswordForm() {
         <div>
           <label
             htmlFor="new-password"
-            className="block text-xs font-semibold text-slate-300 mb-2"
+            className="block text-xs font-medium text-fg-secondary mb-1.5"
           >
             New Password
           </label>
           <div className="relative">
-            <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Lock className="w-4 h-4 text-fg-subtle absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="new-password"
               type={showPassword ? "text" : "password"}
@@ -175,7 +175,7 @@ function ResetPasswordForm() {
               type="button"
               onClick={() => setShowPassword((s) => !s)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-fg-secondary transition-colors"
             >
               {showPassword ? (
                 <EyeOff className="w-5 h-5" />
@@ -189,12 +189,12 @@ function ResetPasswordForm() {
         <div>
           <label
             htmlFor="confirm-password"
-            className="block text-xs font-semibold text-slate-300 mb-2"
+            className="block text-xs font-medium text-fg-secondary mb-1.5"
           >
             Confirm Password
           </label>
           <div className="relative">
-            <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Lock className="w-4 h-4 text-fg-subtle absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="confirm-password"
               type={showPassword ? "text" : "password"}
@@ -211,7 +211,7 @@ function ResetPasswordForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer min-h-[48px]"
+          className="w-full px-4 bg-primary hover:bg-primary-hover text-white font-medium text-sm rounded-lg transition-colors shadow-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer h-11"
         >
           {isSubmitting ? (
             <Spinner size="sm" className="text-white" />

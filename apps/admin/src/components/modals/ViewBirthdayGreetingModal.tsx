@@ -83,11 +83,13 @@ export const ViewBirthdayGreetingModal: React.FC<
         {/* Header Profile Card */}
         <div className="p-4 rounded-xl bg-primary-soft border border-primary-border flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-12 h-12 rounded-xl bg-primary text-white font-bold text-base flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-12 h-12 rounded-xl bg-primary text-white font-semibold text-base flex items-center justify-center shrink-0 shadow-xs">
               {initials || <Cake className="w-5 h-5" />}
             </div>
             <div className="min-w-0">
-              <h3 className="font-bold text-sm text-fg truncate">{fullName}</h3>
+              <h3 className="font-semibold text-sm text-fg truncate">
+                {fullName}
+              </h3>
               <div className="flex items-center gap-2 mt-1 flex-wrap">
                 <StatusBadge
                   status={person.membershipStatus || "MEMBER"}
@@ -138,7 +140,7 @@ export const ViewBirthdayGreetingModal: React.FC<
             </div>
 
             <div className="pt-2 border-t border-border-subtle">
-              <label className="text-2xs font-bold uppercase tracking-wider text-fg-subtle block mb-1">
+              <label className="text-2xs font-semibold uppercase tracking-wider text-fg-subtle block mb-1">
                 WhatsApp Message Body
               </label>
               <div className="text-xs text-fg-secondary p-3 rounded-lg bg-surface border border-border whitespace-pre-wrap leading-relaxed">
@@ -179,7 +181,7 @@ export const ViewBirthdayGreetingModal: React.FC<
         {/* Member Contact Details Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div className="p-3 rounded-lg bg-subtle border border-border">
-            <p className="text-2xs text-fg-muted font-bold uppercase tracking-wider flex items-center gap-1 mb-1">
+            <p className="text-2xs text-fg-muted font-semibold uppercase tracking-wider flex items-center gap-1 mb-1">
               <Mail className="w-3 h-3 text-fg-subtle" />
               Email Address
             </p>
@@ -195,7 +197,7 @@ export const ViewBirthdayGreetingModal: React.FC<
           </div>
 
           <div className="p-3 rounded-lg bg-subtle border border-border">
-            <p className="text-2xs text-fg-muted font-bold uppercase tracking-wider flex items-center gap-1 mb-1">
+            <p className="text-2xs text-fg-muted font-semibold uppercase tracking-wider flex items-center gap-1 mb-1">
               <Phone className="w-3 h-3 text-fg-subtle" />
               Phone Number
             </p>
@@ -207,7 +209,7 @@ export const ViewBirthdayGreetingModal: React.FC<
           </div>
 
           <div className="p-3 rounded-lg bg-subtle border border-border col-span-1 sm:col-span-2">
-            <p className="text-2xs text-fg-muted font-bold uppercase tracking-wider flex items-center gap-1 mb-1">
+            <p className="text-2xs text-fg-muted font-semibold uppercase tracking-wider flex items-center gap-1 mb-1">
               <Calendar className="w-3 h-3 text-fg-subtle" />
               Birthday Date
             </p>
@@ -222,7 +224,7 @@ export const ViewBirthdayGreetingModal: React.FC<
           <div className="space-y-4 rounded-lg border border-border bg-subtle p-4">
             {/* Subject */}
             <div>
-              <label className="text-2xs font-bold uppercase tracking-wider text-fg-subtle">
+              <label className="text-2xs font-semibold uppercase tracking-wider text-fg-subtle">
                 Email Subject Line
               </label>
               <p className="text-sm font-semibold text-fg mt-0.5 break-words">
@@ -233,7 +235,7 @@ export const ViewBirthdayGreetingModal: React.FC<
             {/* Banner Heading */}
             {greeting.heading && (
               <div>
-                <label className="text-2xs font-bold uppercase tracking-wider text-fg-subtle">
+                <label className="text-2xs font-semibold uppercase tracking-wider text-fg-subtle">
                   Banner Heading
                 </label>
                 <p className="text-sm font-medium text-fg mt-0.5 break-words">
@@ -245,7 +247,7 @@ export const ViewBirthdayGreetingModal: React.FC<
             {/* Flyer Image Graphic */}
             {greeting.imageUrl && (
               <div>
-                <label className="text-2xs font-bold uppercase tracking-wider text-fg-subtle block mb-1.5">
+                <label className="text-2xs font-semibold uppercase tracking-wider text-fg-subtle block mb-1.5">
                   Birthday Card Flyer
                 </label>
                 <div className="rounded-lg overflow-hidden border border-border-control bg-surface max-h-56">
@@ -261,7 +263,7 @@ export const ViewBirthdayGreetingModal: React.FC<
 
             {/* Message Body */}
             <div>
-              <label className="text-2xs font-bold uppercase tracking-wider text-fg-subtle block mb-1.5">
+              <label className="text-2xs font-semibold uppercase tracking-wider text-fg-subtle block mb-1.5">
                 Message Content
               </label>
               <div

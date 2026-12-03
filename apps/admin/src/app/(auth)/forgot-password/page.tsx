@@ -59,14 +59,14 @@ export default function ForgotPasswordPage() {
     return (
       <AuthCardLayout title="Check your email">
         <div className="flex flex-col items-center text-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
-            <MailCheck className="w-6 h-6 text-emerald-400" />
+          <div className="w-12 h-12 rounded-full bg-success-soft border border-success-border flex items-center justify-center">
+            <MailCheck className="w-6 h-6 text-success-text" />
           </div>
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-fg">
             If an account exists for that email, we&apos;ve sent a reset link.
             It expires in 1 hour.
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-fg-subtle">
             Don&apos;t see it? Check your spam folder. Only the newest link
             works.
           </p>
@@ -74,13 +74,13 @@ export default function ForgotPasswordPage() {
             type="button"
             onClick={() => setIsSent(false)}
             disabled={cooldown > 0}
-            className="text-xs font-medium text-indigo-400 hover:text-indigo-300 disabled:text-slate-600 disabled:cursor-not-allowed cursor-pointer transition-colors"
+            className="text-xs font-medium text-primary-text hover:underline disabled:text-fg-subtle disabled:no-underline disabled:cursor-not-allowed cursor-pointer transition-colors"
           >
             {cooldown > 0 ? `Send again in ${cooldown}s` : "Send again"}
           </button>
           <Link
             href="/login"
-            className="mt-2 inline-flex items-center gap-2 text-xs text-slate-400 hover:text-white transition-colors"
+            className="mt-2 inline-flex items-center gap-2 text-xs text-fg-muted hover:text-fg transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to login
@@ -98,7 +98,7 @@ export default function ForgotPasswordPage() {
       {error && (
         <div
           role="alert"
-          className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 text-rose-400 text-xs"
+          className="mb-6 p-4 rounded-lg bg-danger-soft border border-danger-border flex items-start gap-3 text-danger-text text-xs"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{error}</span>
@@ -109,12 +109,12 @@ export default function ForgotPasswordPage() {
         <div>
           <label
             htmlFor="forgot-email"
-            className="block text-xs font-semibold text-slate-300 mb-2"
+            className="block text-xs font-medium text-fg-secondary mb-1.5"
           >
             Email Address
           </label>
           <div className="relative">
-            <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Mail className="w-4 h-4 text-fg-subtle absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="forgot-email"
               type="email"
@@ -123,7 +123,7 @@ export default function ForgotPasswordPage() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@olive.church"
               required
-              className="w-full bg-slate-950/60 border border-slate-800 focus:border-indigo-500 rounded-lg py-3 pl-10 pr-4 text-base text-slate-200 placeholder:text-slate-600 focus:outline-none transition-colors"
+              className="w-full bg-surface border border-border-control focus:border-primary focus:ring-2 focus:ring-primary/30 rounded-lg py-2.5 pl-10 pr-4 text-base sm:text-sm text-fg placeholder:text-fg-subtle focus:outline-none transition-colors"
             />
           </div>
         </div>
@@ -131,7 +131,7 @@ export default function ForgotPasswordPage() {
         <button
           type="submit"
           disabled={isSubmitting || cooldown > 0}
-          className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer min-h-[48px]"
+          className="w-full px-4 bg-primary hover:bg-primary-hover text-white font-medium text-sm rounded-lg transition-colors shadow-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer h-11"
         >
           {isSubmitting ? (
             <Spinner size="sm" className="text-white" />
@@ -143,7 +143,7 @@ export default function ForgotPasswordPage() {
         <div className="text-center">
           <Link
             href="/login"
-            className="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-xs text-fg-muted hover:text-fg transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to login

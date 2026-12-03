@@ -237,7 +237,7 @@ export const MessageTemplatesSection: React.FC<
           return (
             <div key={p.id} className="space-y-3">
               <div className="flex items-center justify-between pb-1 border-b border-border">
-                <h4 className="font-bold text-sm text-foreground flex items-center gap-2">
+                <h4 className="font-semibold text-sm text-foreground flex items-center gap-2">
                   <span>{p.label}</span>
                   <Badge variant="slate" size="sm">
                     {purposeTemplates.length}
@@ -254,7 +254,7 @@ export const MessageTemplatesSection: React.FC<
                 <div className="space-y-4">
                   {/* General / Any Reason */}
                   <div className="space-y-2">
-                    <p className="text-2xs font-bold uppercase tracking-wider text-muted-foreground">
+                    <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Any Reason (General)
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -283,7 +283,7 @@ export const MessageTemplatesSection: React.FC<
 
                       return (
                         <div key={reasonKey} className="space-y-2">
-                          <p className="text-2xs font-bold uppercase tracking-wider text-muted-foreground">
+                          <p className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
                             {CHECK_IN_REASONS[reasonKey].label}
                           </p>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -434,7 +434,7 @@ export const MessageTemplatesSection: React.FC<
                 <span
                   className={
                     formBody.length > 1000
-                      ? "text-2xs font-mono text-danger-text font-bold"
+                      ? "text-2xs font-mono text-danger-text font-semibold"
                       : "text-2xs font-mono text-fg-muted"
                   }
                 >

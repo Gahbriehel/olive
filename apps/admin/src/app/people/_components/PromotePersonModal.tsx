@@ -102,10 +102,12 @@ export const PromotePersonModal: React.FC<PromotePersonModalProps> = ({
           {/* Current Status Box */}
           <div className="p-3.5 rounded-lg bg-subtle border border-border flex items-center justify-between">
             <div>
-              <p className="text-2xs text-fg-muted uppercase font-bold tracking-wider">
+              <p className="text-2xs text-fg-muted uppercase font-semibold tracking-wider">
                 Current Tier
               </p>
-              <p className="text-sm font-bold text-fg mt-0.5">{person.name}</p>
+              <p className="text-sm font-semibold text-fg mt-0.5">
+                {person.name}
+              </p>
             </div>
             <StatusBadge status={person.membershipStatus} size="md" />
           </div>
@@ -115,7 +117,7 @@ export const PromotePersonModal: React.FC<PromotePersonModalProps> = ({
             <div className="p-3.5 rounded-lg bg-danger-soft border border-danger-border flex items-start gap-3 text-xs text-danger-text">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold">Missing Contact Information</p>
+                <p className="font-semibold">Missing Contact Information</p>
                 <p className="mt-0.5">
                   This person must have an email address or a phone number
                   before they can be promoted. Please edit their profile first.
@@ -126,7 +128,7 @@ export const PromotePersonModal: React.FC<PromotePersonModalProps> = ({
             <div className="p-3.5 rounded-lg bg-primary-soft border border-primary-border flex items-start gap-3 text-xs text-primary-text">
               <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold">Highest Level Achieved</p>
+                <p className="font-semibold">Highest Level Achieved</p>
                 <p className="mt-0.5">
                   {person.name} is already at the highest membership status (
                   {person.membershipStatus}).
@@ -135,7 +137,7 @@ export const PromotePersonModal: React.FC<PromotePersonModalProps> = ({
             </div>
           ) : (
             <div className="space-y-3">
-              <label className="text-xs font-bold text-fg block">
+              <label className="text-xs font-semibold text-fg block">
                 Select Promotion Tier:
               </label>
               <div className="grid grid-cols-1 gap-2">
@@ -148,7 +150,7 @@ export const PromotePersonModal: React.FC<PromotePersonModalProps> = ({
                       onClick={() => setSelectedTier(tier)}
                       className={`w-full p-3 rounded-lg border text-left flex items-center justify-between transition-all cursor-pointer ${
                         isSelected
-                          ? "border-primary bg-primary-soft text-primary-text font-bold shadow-xs ring-1 ring-primary"
+                          ? "border-primary bg-primary-soft text-primary-text font-semibold shadow-xs ring-1 ring-primary"
                           : "border-border bg-card hover:bg-subtle text-fg"
                       }`}
                     >

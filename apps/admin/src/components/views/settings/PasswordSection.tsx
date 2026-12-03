@@ -53,13 +53,13 @@ export const PasswordSection: React.FC<PasswordSectionProps> = ({
       onSubmit={handleChangePassword}
       className="pt-6 border-t border-border space-y-4 text-xs"
     >
-      <h3 className="font-bold text-sm text-fg flex items-center gap-2">
+      <h3 className="font-semibold text-sm text-fg flex items-center gap-2">
         <Key className="w-4 h-4 text-primary-text" />
         Change Security Password
       </h3>
 
       {passwordChanged && (
-        <div className="p-3 rounded-lg bg-success-soft border border-success-border text-success-text font-bold text-xs flex items-center gap-3">
+        <div className="p-3 rounded-lg bg-success-soft border border-success-border text-success-text font-semibold text-xs flex items-center gap-3">
           <Check className="w-4 h-4 text-success-text" />
           Password successfully updated.
         </div>

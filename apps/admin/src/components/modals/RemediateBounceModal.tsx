@@ -120,7 +120,7 @@ function RemediateBounceForm({
         </div>
         {bounce.reason && (
           <div className="pt-2 border-t border-border-control">
-            <span className="text-2xs font-bold uppercase text-fg-muted block mb-0.5">
+            <span className="text-2xs font-semibold uppercase text-fg-muted block mb-0.5">
               Failure Diagnostic
             </span>
             <p className="font-mono text-2xs text-fg-secondary truncate">

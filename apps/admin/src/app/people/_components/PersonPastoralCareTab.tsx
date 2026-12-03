@@ -56,7 +56,7 @@ export const PersonPastoralCareTab: React.FC<PersonPastoralCareTabProps> = ({
       {/* Action Header */}
       <div className="p-4 rounded-lg bg-subtle border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <p className="font-bold text-fg flex items-center gap-1.5 text-xs">
+          <p className="font-semibold text-fg flex items-center gap-1.5 text-xs">
             <HeartHandshake className="w-4 h-4 text-primary" />
             Pastoral Check-ins & Member Care
           </p>
@@ -90,11 +90,8 @@ export const PersonPastoralCareTab: React.FC<PersonPastoralCareTabProps> = ({
       {scheduledTasks.length > 0 && (
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-warning opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-warning" />
-            </span>
-            <p className="text-2xs font-bold uppercase tracking-wider text-warning-text">
+            <span className="inline-flex h-2 w-2 rounded-full bg-warning" />
+            <p className="text-2xs font-semibold uppercase tracking-wider text-warning-text">
               Active Care Tasks ({scheduledTasks.length} Pending)
             </p>
           </div>
@@ -187,7 +184,7 @@ export const PersonPastoralCareTab: React.FC<PersonPastoralCareTabProps> = ({
 
       {/* Audit History Timeline */}
       <div className="space-y-3">
-        <p className="text-2xs font-bold uppercase tracking-wider text-fg-muted">
+        <p className="text-2xs font-semibold uppercase tracking-wider text-fg-muted">
           Pastoral Audit History ({completedHistory.length} Interactions)
         </p>
 

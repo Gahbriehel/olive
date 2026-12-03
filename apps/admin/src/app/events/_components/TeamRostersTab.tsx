@@ -96,7 +96,7 @@ export function TeamRostersTab({
       <div className="p-4 rounded-xl bg-surface border border-border space-y-3 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-bold text-fg">
+            <h2 className="text-sm font-semibold text-fg">
               House Teams & Attendee Rosters
             </h2>
             <p className="text-xs text-fg-muted">
@@ -248,12 +248,12 @@ export function TeamRostersTab({
                     style={{ borderLeft: `4px solid ${t.colorHex}` }}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="w-7 h-7 rounded-lg bg-muted font-bold text-xs flex items-center justify-center text-fg-secondary shrink-0">
+                      <span className="w-7 h-7 rounded-lg bg-muted font-semibold text-xs flex items-center justify-center text-fg-secondary shrink-0">
                         #{idx + 1}
                       </span>
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-base font-bold text-fg">
+                          <h3 className="text-base font-semibold text-fg">
                             {t.name}
                           </h3>
                           <TeamBadge color={t.colorHex}>Team Roster</TeamBadge>
@@ -269,7 +269,7 @@ export function TeamRostersTab({
                     <div className="flex items-center gap-4 self-end sm:self-auto text-xs">
                       <div className="px-3 py-1.5 rounded-lg bg-subtle font-mono text-fg-secondary">
                         Score:{" "}
-                        <strong className="text-sm font-bold text-fg">
+                        <strong className="text-sm font-semibold text-fg">
                           {t.totalPoints} pts
                         </strong>
                       </div>
@@ -326,7 +326,7 @@ export function TeamRostersTab({
                   className="p-4 bg-warning-soft border-b border-warning-border flex items-center justify-between cursor-pointer select-none"
                 >
                   <div>
-                    <h3 className="text-sm font-bold text-warning-text flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-warning-text flex items-center gap-2">
                       <User className="w-4 h-4 text-warning" />
                       Unassigned Registrants Roster
                     </h3>

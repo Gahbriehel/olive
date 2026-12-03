@@ -164,11 +164,11 @@ export default function MessagingCenterPage() {
 
           return (
             <div className="flex items-center gap-2.5 min-w-0 max-w-[220px]">
-              <div className="w-8 h-8 rounded-full bg-primary-soft text-primary-text font-bold text-xs flex items-center justify-center shrink-0 border border-primary-border">
+              <div className="w-8 h-8 rounded-full bg-primary-soft text-primary-text font-semibold text-xs flex items-center justify-center shrink-0 border border-primary-border">
                 {initial}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-fg truncate">
+                <p className="text-xs font-semibold text-fg truncate">
                   {name || "—"}
                 </p>
                 {email ? (

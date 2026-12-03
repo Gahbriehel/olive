@@ -228,13 +228,13 @@ export const PersonForm: React.FC<PersonFormProps> = ({
         {isEditing && person && (
           <div className="p-3.5 rounded-xl bg-primary-soft border border-primary-border flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-primary text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-10 h-10 rounded-lg bg-primary text-white font-semibold text-sm flex items-center justify-center shrink-0 shadow-xs">
                 {getInitials(
                   person.name || `${person.firstName} ${person.lastName}`,
                 )}
               </div>
               <div>
-                <p className="text-xs font-bold text-fg">
+                <p className="text-xs font-semibold text-fg">
                   {person.name || `${person.firstName} ${person.lastName}`}
                 </p>
                 <div className="flex items-center gap-2 mt-0.5">

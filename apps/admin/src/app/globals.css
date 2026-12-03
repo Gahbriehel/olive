@@ -75,10 +75,6 @@
     BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-@theme {
-  --animate-spin-slow: spin 6s linear infinite;
-}
-
 @layer base {
   :root {
     --app: #f8fafc; /* slate-50 */

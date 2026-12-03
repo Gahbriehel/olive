@@ -70,7 +70,7 @@ const Form: React.FC<{
 
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-xs font-bold text-fg">
+          <p className="text-xs font-semibold text-fg">
             Encouragement delivery slots ({slots.length}/
             {MAX_ENCOURAGEMENT_SLOTS})
           </p>

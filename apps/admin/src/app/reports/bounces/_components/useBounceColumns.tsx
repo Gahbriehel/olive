@@ -40,13 +40,13 @@ export function useBounceColumns({
 
             return (
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-8 h-8 rounded-full bg-danger-soft text-danger-text font-bold text-xs flex items-center justify-center shrink-0 border border-danger-border">
+                <div className="w-8 h-8 rounded-full bg-danger-soft text-danger-text font-semibold text-xs flex items-center justify-center shrink-0 border border-danger-border">
                   {initials}
                 </div>
                 <div className="min-w-0 max-w-[180px] sm:max-w-[240px]">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {item.recipientName && (
-                      <p className="text-xs font-bold text-fg truncate">
+                      <p className="text-xs font-semibold text-fg truncate">
                         {item.recipientName}
                       </p>
                     )}

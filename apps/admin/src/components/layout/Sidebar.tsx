@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
-import { X, Church, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import { X, ChevronRight } from "lucide-react";
 import { clsx } from "clsx";
 import { useDashboard } from "@/context/DashboardContext";
 import { useAuth } from "@/hooks/useAuth";
@@ -57,16 +58,16 @@ const NavItemLink: React.FC<NavItemLinkProps> = ({
           ? "px-2.5 py-1.5 rounded-lg font-medium min-h-8"
           : "px-3 py-2 rounded-lg font-medium min-h-9",
         isActive
-          ? "bg-primary text-white shadow-sm shadow-primary/20"
+          ? "bg-primary-soft text-primary-text"
           : "text-fg-secondary hover:bg-muted hover:text-fg",
       )}
     >
       <div className="flex items-center gap-3">
         <Icon
           className={clsx(
-            "transition-transform group-hover:scale-110",
+            "shrink-0",
             isSubItem ? "w-3.5 h-3.5" : "w-4 h-4",
-            isActive ? "text-white" : "text-fg-subtle",
+            isActive ? "text-primary-text" : "text-fg-subtle",
           )}
         />
         <span>{item.label}</span>
@@ -75,14 +76,16 @@ const NavItemLink: React.FC<NavItemLinkProps> = ({
         <span
           className={clsx(
             "px-1.5 py-0.5 text-2xs rounded-md font-mono font-semibold",
-            isActive ? "bg-white/20 text-white" : "bg-muted text-fg-muted",
+            isActive
+              ? "bg-surface text-primary-text"
+              : "bg-muted text-fg-muted",
           )}
         >
           {item.badge}
         </span>
       )}
       {item.highlight && !isActive && (
-        <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
+        <span className="w-2 h-2 rounded-full bg-success" />
       )}
     </Link>
   );
@@ -136,15 +139,15 @@ const NavSubMenu: React.FC<NavSubMenuProps> = ({
         className={clsx(
           "w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors duration-150 group min-h-9 cursor-pointer",
           hasActiveChild
-            ? "bg-primary-soft text-primary-text"
+            ? "text-fg hover:bg-muted"
             : "text-fg-secondary hover:bg-muted hover:text-fg",
         )}
       >
         <div className="flex items-center gap-3">
           <Icon
             className={clsx(
-              "w-4 h-4 transition-transform group-hover:scale-110",
-              hasActiveChild ? "text-primary-text" : "text-fg-subtle",
+              "w-4 h-4 shrink-0",
+              hasActiveChild ? "text-fg-secondary" : "text-fg-subtle",
             )}
           />
           <span>{item.label}</span>
@@ -214,18 +217,21 @@ export const Sidebar: React.FC = () => {
   const navContent = (isMobile: boolean) => (
     <div className="flex h-full flex-col border-r border-border bg-surface text-fg-secondary">
       {/* Brand Header */}
-      <div className="flex items-center justify-between border-b border-border-subtle p-5">
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-white shadow-md shadow-primary/20">
-            <Church className="h-5 w-5" aria-hidden="true" />
-          </div>
+          <Image
+            src="/icon-gold.png"
+            alt=""
+            width={36}
+            height={30}
+            className="h-auto w-9 shrink-0"
+            priority
+          />
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold leading-tight tracking-tight text-fg">
+            <p className="truncate text-sm font-semibold leading-tight tracking-tight text-fg">
               {churchName}
             </p>
-            <p className="text-2xs font-medium text-primary-text">
-              Admin Portal
-            </p>
+            <p className="text-2xs text-fg-muted">Admin Portal</p>
           </div>
         </div>
         {isMobile && (
@@ -244,7 +250,7 @@ export const Sidebar: React.FC = () => {
       <div className="flex-1 overflow-y-auto px-3 py-4">
         <p
           id={isMobile ? "nav-heading-mobile" : "nav-heading"}
-          className="mb-2 px-3 text-2xs font-bold uppercase tracking-wider text-fg-subtle"
+          className="mb-2 px-3 text-2xs font-semibold uppercase tracking-wider text-fg-subtle"
         >
           Modules
         </p>
@@ -277,7 +283,7 @@ export const Sidebar: React.FC = () => {
   return (
     <>
       {/* Desktop Persistent Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 lg:block">
         {navContent(false)}
       </aside>
 
@@ -294,7 +300,7 @@ export const Sidebar: React.FC = () => {
         <DialogPanel
           transition
           aria-label="Navigation"
-          className="fixed inset-y-0 left-0 w-72 max-w-[80vw] transition duration-300 ease-out data-closed:-translate-x-full"
+          className="fixed inset-y-0 left-0 w-64 max-w-[80vw] transition duration-300 ease-out data-closed:-translate-x-full"
         >
           {navContent(true)}
         </DialogPanel>

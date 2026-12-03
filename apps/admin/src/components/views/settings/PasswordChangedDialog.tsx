@@ -65,10 +65,7 @@ export const PasswordChangedDialog: React.FC<PasswordChangedDialogProps> = ({
           </p>
         </div>
 
-        <Button
-          onClick={onLogout}
-          className="w-full animate-pulse hover:animate-none"
-        >
+        <Button onClick={onLogout} className="w-full">
           {`Log out now (${countdown}s)`}
         </Button>
       </div>

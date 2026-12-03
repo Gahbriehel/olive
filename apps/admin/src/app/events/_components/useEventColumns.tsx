@@ -42,7 +42,7 @@ export function useEventColumns(
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
                     onClick={() => router.push(`/events/${evt.id}`)}
-                    className="font-bold text-fg hover:text-primary-text cursor-pointer transition-colors"
+                    className="font-semibold text-fg hover:text-primary-text cursor-pointer transition-colors"
                   >
                     {evt.name}
                   </span>

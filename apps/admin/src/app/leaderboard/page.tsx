@@ -127,23 +127,23 @@ export default function LeaderboardPage() {
 
         {/* Animated Ranking Cards List */}
         <div className="space-y-3">
-          <h2 className="text-sm font-bold text-fg">Full Team Standings</h2>
+          <h2 className="text-sm font-semibold text-fg">Full Team Standings</h2>
           {entries.map((entry) => (
             <Card key={entry.teamId} className="hover:shadow-md transition-all">
               <CardContent className="p-4 flex items-center justify-between text-xs">
                 <div className="flex min-w-0 items-center gap-4">
-                  <span className="shrink-0 w-8 h-8 rounded-lg font-black text-sm flex items-center justify-center bg-muted text-fg-secondary">
+                  <span className="shrink-0 w-8 h-8 rounded-lg font-semibold text-sm flex items-center justify-center bg-muted text-fg-secondary">
                     #{entry.rank}
                   </span>
 
                   <div className="flex min-w-0 items-center gap-3">
                     <div
-                      className="shrink-0 w-10 h-10 rounded-lg text-white font-bold flex items-center justify-center shadow-sm"
+                      className="shrink-0 w-10 h-10 rounded-lg text-white font-semibold flex items-center justify-center shadow-sm"
                       style={{ backgroundColor: entry.colorHex }}
                     >
                       <Shield className="w-5 h-5" />
                     </div>
-                    <h3 className="min-w-0 truncate font-bold text-sm text-fg">
+                    <h3 className="min-w-0 truncate font-semibold text-sm text-fg">
                       {entry.teamName}
                     </h3>
                   </div>
@@ -151,14 +151,14 @@ export default function LeaderboardPage() {
 
                 <div className="flex shrink-0 items-center gap-4 text-right">
                   <div>
-                    <p className="text-lg font-black font-mono text-fg leading-none">
+                    <p className="text-lg font-semibold font-mono text-fg leading-none">
                       {entry.totalPoints.toLocaleString()}
                     </p>
                     <p className="text-2xs text-fg-muted mt-0.5">
                       Total Points
                     </p>
                   </div>
-                  <div className="p-2 rounded-lg bg-success-soft text-success-text font-bold flex items-center gap-0.5">
+                  <div className="p-2 rounded-lg bg-success-soft text-success-text font-semibold flex items-center gap-0.5">
                     <ChevronUp className="w-4 h-4" />
                   </div>
                 </div>

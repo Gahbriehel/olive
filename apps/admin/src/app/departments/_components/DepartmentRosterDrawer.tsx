@@ -82,7 +82,7 @@ export const DepartmentRosterDrawer: React.FC<DepartmentRosterDrawerProps> = ({
             {/* Header info */}
             <div className="p-4 rounded-xl bg-primary-soft border border-primary-border space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-sm text-fg flex items-center gap-2">
+                <span className="font-semibold text-sm text-fg flex items-center gap-2">
                   <Shield className="w-4 h-4 text-primary" />
                   {department.name}
                 </span>
@@ -103,7 +103,7 @@ export const DepartmentRosterDrawer: React.FC<DepartmentRosterDrawerProps> = ({
 
             {/* Roster Section Header */}
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-fg uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-xs font-semibold text-fg uppercase tracking-wider flex items-center gap-1.5">
                 <Users className="w-4 h-4 text-primary" />
                 Active Roster ({members.length})
               </h4>
@@ -134,12 +134,12 @@ export const DepartmentRosterDrawer: React.FC<DepartmentRosterDrawerProps> = ({
                       className="p-3.5 rounded-lg bg-subtle border border-border flex items-center justify-between gap-3 group hover:border-primary/40 transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-9 h-9 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-primary text-white font-semibold text-xs flex items-center justify-center shrink-0">
                           {getInitials(fullName)}
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <p className="font-bold text-xs text-fg truncate">
+                            <p className="font-semibold text-xs text-fg truncate">
                               {fullName}
                             </p>
                             <StatusBadge

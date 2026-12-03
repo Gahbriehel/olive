@@ -46,7 +46,7 @@ export function RecipientChips({
             key={item.id}
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs bg-surface border border-border-control text-fg shadow-xs"
           >
-            <span className="w-4 h-4 rounded-full bg-primary text-white text-2xs flex items-center justify-center font-bold">
+            <span className="w-4 h-4 rounded-full bg-primary text-white text-2xs flex items-center justify-center font-semibold">
               {item.initials}
             </span>
             <span className="max-w-[130px] truncate font-medium">

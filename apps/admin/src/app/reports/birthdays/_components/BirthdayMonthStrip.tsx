@@ -69,7 +69,7 @@ export function BirthdayMonthStrip({
       <div className="flex items-start justify-between gap-x-4 gap-y-2 flex-wrap">
         <div className="flex items-center gap-2 min-w-0">
           <Sparkles className="w-4 h-4 shrink-0 text-primary-text" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-fg-secondary truncate">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-fg-secondary truncate">
             Birthdays by Month ({selectedYear})
           </h3>
         </div>
@@ -159,7 +159,7 @@ export function BirthdayMonthStrip({
                 className={clsx(
                   "text-2xs sm:text-xs",
                   isSelected
-                    ? "font-bold text-primary-text"
+                    ? "font-semibold text-primary-text"
                     : "font-semibold text-fg-secondary",
                 )}
               >

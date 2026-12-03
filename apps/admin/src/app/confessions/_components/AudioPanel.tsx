@@ -30,7 +30,7 @@ export const AudioPanel: React.FC<Props> = ({
   return (
     <section aria-labelledby="audio-heading" className="space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <h3 id="audio-heading" className="text-sm font-bold text-fg">
+        <h3 id="audio-heading" className="text-sm font-semibold text-fg">
           Audio Recordings (Kokoro)
         </h3>
         <button

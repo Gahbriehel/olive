@@ -59,11 +59,11 @@ export const LogCheckInForm: React.FC<LogCheckInFormProps> = ({
       {/* Member Profile Summary */}
       <div className="p-3.5 rounded-xl bg-primary-soft border border-primary-border flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-primary text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-lg bg-primary text-white font-semibold text-sm flex items-center justify-center shrink-0 shadow-xs">
             {getInitials(person.name)}
           </div>
           <div>
-            <p className="text-xs font-bold text-fg">{person.name}</p>
+            <p className="text-xs font-semibold text-fg">{person.name}</p>
             <div className="flex items-center gap-2 mt-0.5">
               <StatusBadge status={person.membershipStatus} size="sm" />
               <span className="text-2xs text-fg-muted font-medium">

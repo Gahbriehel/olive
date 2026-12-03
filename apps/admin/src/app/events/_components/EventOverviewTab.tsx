@@ -144,7 +144,7 @@ export function EventOverviewTab({
             {/* Program Highlights */}
             {event.highlights && event.highlights.length > 0 && (
               <div className="p-3 rounded-lg bg-warning-soft space-y-2">
-                <p className="font-bold text-warning-text flex items-center gap-1.5">
+                <p className="font-semibold text-warning-text flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-warning" />
                   Program Highlights:
                 </p>
@@ -154,7 +154,7 @@ export function EventOverviewTab({
                       key={i}
                       className="text-xs text-fg-secondary flex items-start gap-1.5"
                     >
-                      <span className="text-warning font-bold">•</span>
+                      <span className="text-warning font-semibold">•</span>
                       <span>{h}</span>
                     </li>
                   ))}
@@ -181,7 +181,7 @@ export function EventOverviewTab({
               Launch QR Check-in Terminal
             </Button>
             <div className="p-4 rounded-lg border border-border bg-subtle text-xs">
-              <p className="font-bold text-fg mb-1">Team Auto-Balancing</p>
+              <p className="font-semibold text-fg mb-1">Team Auto-Balancing</p>
               <p className="text-fg-muted">
                 Attendees are automatically distributed evenly across House
                 Teams upon registration checkout.

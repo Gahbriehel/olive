@@ -89,12 +89,12 @@ export const RecentPeopleCard: React.FC<RecentPeopleCardProps> = ({
                 className="flex items-center justify-between p-3 rounded-lg border border-border bg-subtle hover:bg-muted transition-all cursor-pointer group"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-full bg-primary-soft text-primary-text font-bold text-xs flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-primary-soft text-primary-text font-semibold text-xs flex items-center justify-center shrink-0">
                     {initials}
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <p className="text-xs font-bold text-fg truncate">
+                      <p className="text-xs font-semibold text-fg truncate">
                         {fullName}
                       </p>
                       <StatusBadge

@@ -62,7 +62,7 @@ export function ImageUploadPanel({ onDecode, onError }: ImageUploadPanelProps) {
           )}
         </div>
         <div>
-          <p className="font-bold text-fg">
+          <p className="font-semibold text-fg">
             {isProcessingFile
               ? "Decoding QR image..."
               : "Drop badge photo or click to browse"}

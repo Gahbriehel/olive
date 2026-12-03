@@ -280,13 +280,13 @@ export function ContactTable({ type }: ContactTableProps): JSX.Element {
           <div className="flex flex-col gap-6 pt-2">
             {/* Header Avatar & Sender Info */}
             <div className="flex items-center gap-4 p-4 rounded-xl bg-subtle border border-border">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-white font-bold text-lg shadow-sm">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-white font-semibold text-lg shadow-sm">
                 {selectedContact.name
                   ? selectedContact.name.charAt(0).toUpperCase()
                   : "?"}
               </div>
               <div className="flex flex-col min-w-0 flex-1">
-                <h3 className="text-base font-bold text-fg truncate">
+                <h3 className="text-base font-semibold text-fg truncate">
                   {selectedContact.name || <NotAvailable />}
                 </h3>
                 {selectedContact.category ? (

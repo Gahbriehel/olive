@@ -25,8 +25,8 @@ const PLACE_STYLES: Record<
     order: "order-1 sm:order-2",
     avatar:
       "w-12 h-12 text-xl sm:w-16 sm:h-16 sm:text-2xl shadow-xl ring-4 ring-amber-400/40",
-    name: "text-sm font-black",
-    points: "text-xs font-black text-warning-text",
+    name: "text-sm font-semibold",
+    points: "text-xs font-semibold text-warning-text",
     pedestal:
       "bg-amber-500/20 border border-amber-500/30 text-warning-text sm:h-48 sm:text-2xl shadow-lg",
   },
@@ -35,8 +35,8 @@ const PLACE_STYLES: Record<
     order: "order-2 sm:order-1",
     avatar:
       "w-10 h-10 text-lg sm:w-12 sm:h-12 shadow-lg border-2 border-slate-300",
-    name: "text-xs font-bold",
-    points: "text-2xs font-bold text-fg-muted",
+    name: "text-xs font-semibold",
+    points: "text-2xs font-semibold text-fg-muted",
     pedestal: "bg-muted text-fg-muted sm:h-36 sm:text-xl",
   },
   3: {
@@ -44,8 +44,8 @@ const PLACE_STYLES: Record<
     order: "order-3",
     avatar:
       "w-10 h-10 text-lg sm:w-12 sm:h-12 shadow-lg border-2 border-amber-600/40",
-    name: "text-xs font-bold",
-    points: "text-2xs font-bold text-fg-muted",
+    name: "text-xs font-semibold",
+    points: "text-2xs font-semibold text-fg-muted",
     pedestal: "bg-muted text-fg-muted sm:h-28 sm:text-xl",
   },
 };
@@ -69,13 +69,13 @@ function PodiumSpot({
     >
       {place === 1 && (
         <Trophy
-          className="hidden sm:block w-8 h-8 text-amber-400 mb-1 animate-pulse"
+          className="hidden sm:block w-8 h-8 text-amber-400 mb-1"
           aria-hidden="true"
         />
       )}
       <div
         className={cn(
-          "shrink-0 rounded-xl text-white font-black flex items-center justify-center sm:mb-2",
+          "shrink-0 rounded-xl text-white font-semibold flex items-center justify-center sm:mb-2",
           style.avatar,
         )}
         style={{ backgroundColor: entry.colorHex }}
@@ -97,7 +97,7 @@ function PodiumSpot({
       </div>
       <div
         className={cn(
-          "shrink-0 flex items-center justify-center font-black rounded-lg px-3 py-1.5 text-sm",
+          "shrink-0 flex items-center justify-center font-semibold rounded-lg px-3 py-1.5 text-sm",
           "sm:w-full sm:mt-2 sm:px-0 sm:py-0 sm:rounded-b-none sm:rounded-t-xl",
           style.pedestal,
         )}

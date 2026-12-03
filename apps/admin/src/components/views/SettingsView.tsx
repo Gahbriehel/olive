@@ -15,7 +15,6 @@ import { ChurchInfoSection } from "./settings/ChurchInfoSection";
 import { ProfileSection } from "./settings/ProfileSection";
 import { PasswordSection } from "./settings/PasswordSection";
 import { PasswordChangedDialog } from "./settings/PasswordChangedDialog";
-import { BrandingSection } from "./settings/BrandingSection";
 import { EmailConfigSection } from "./settings/EmailConfigSection";
 import { PreferencesSection } from "./settings/PreferencesSection";
 import { GivingAccountsSection } from "./settings/GivingAccountsSection";
@@ -63,7 +62,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       email: "",
       website: "",
       websiteUrl: "",
-      branding: { primaryColor: "#6366f1", logoText: "" },
       emailConfig: {
         fromName: "",
         fromEmail: "",
@@ -90,7 +88,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         : []),
       ...(isAdmin
         ? [
-            { id: "branding", label: "Branding & Theme" },
             { id: "email", label: "Email Configuration" },
             { id: "preferences", label: "General Preferences" },
           ]
@@ -181,7 +178,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     <div className="space-y-6 pb-10">
       <PageHeader
         title="Platform Settings"
-        description="Configure church metadata, user profile credentials, branding, and system defaults."
+        description="Configure church metadata, user profile credentials, and system defaults."
         actions={
           activeTab === "church-info" && !settingsUnavailable ? (
             <>
@@ -223,10 +220,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             onPasswordChanged={() => setPasswordChanged(true)}
           />
         </ProfileSection>
-      )}
-
-      {activeTab === "branding" && !settingsUnavailable && (
-        <BrandingSection value={formData} onChange={setFormData} />
       )}
 
       {activeTab === "email" && !settingsUnavailable && (

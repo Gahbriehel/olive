@@ -57,7 +57,7 @@ export function usePeopleColumns({
           const person = row.original;
           return (
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-9 h-9 rounded-full bg-primary text-white font-semibold text-xs flex items-center justify-center shrink-0 shadow-xs">
                 {getInitials(person.name)}
               </div>
               <div>

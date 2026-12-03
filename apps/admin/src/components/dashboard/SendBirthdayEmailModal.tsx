@@ -157,12 +157,12 @@ export const SendBirthdayEmailModal: React.FC<SendBirthdayEmailModalProps> = ({
           onSubmit={handleSubmit(onSubmit)}
           recipients={
             <div className="flex items-center gap-3 p-3.5 rounded-xl bg-subtle border border-border-control">
-              <div className="w-10 h-10 rounded-lg bg-primary-soft text-primary-text font-bold text-sm flex items-center justify-center shrink-0 border border-primary-border">
+              <div className="w-10 h-10 rounded-lg bg-primary-soft text-primary-text font-semibold text-sm flex items-center justify-center shrink-0 border border-primary-border">
                 <Cake className="w-5 h-5" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="text-sm font-bold text-fg truncate">
+                  <h4 className="text-sm font-semibold text-fg truncate">
                     {birthday.firstName} {birthday.lastName}
                   </h4>
                   <StatusBadge

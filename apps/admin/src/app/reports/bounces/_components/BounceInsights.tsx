@@ -19,7 +19,7 @@ function InsightCard({
   return (
     <div className="p-3.5 rounded-xl bg-surface/90 border border-border shadow-xs space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold text-fg-secondary flex items-center gap-1.5">
+        <span className="text-xs font-semibold text-fg-secondary flex items-center gap-1.5">
           {icon}
           {title}
         </span>
@@ -57,7 +57,9 @@ export function BounceInsights({
           {analytics.topFailingDomains.map((dom) => (
             <span key={dom.domain} className={`${chipClass} font-mono`}>
               @{dom.domain}
-              <span className="text-danger-text font-bold">({dom.count})</span>
+              <span className="text-danger-text font-semibold">
+                ({dom.count})
+              </span>
             </span>
           ))}
         </InsightCard>
@@ -72,7 +74,7 @@ export function BounceInsights({
           {analytics.byEmailType.map((em) => (
             <span key={em.category} className={chipClass}>
               {em.category}
-              <span className="text-primary-text font-bold">
+              <span className="text-primary-text font-semibold">
                 {em.percentage}%
               </span>
             </span>

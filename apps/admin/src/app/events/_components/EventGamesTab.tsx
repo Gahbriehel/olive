@@ -42,10 +42,10 @@ export function EventGamesTab({ data }: EventGamesTabProps) {
           <Card key={g.id}>
             <CardContent className="p-4 flex items-center justify-between text-xs">
               <div>
-                <h4 className="font-bold text-sm text-fg">{g.name}</h4>
+                <h4 className="font-semibold text-sm text-fg">{g.name}</h4>
                 <p className="text-fg-subtle">Max Score: {g.maxScore} pts</p>
               </div>
-              <span className="font-mono text-xs text-primary-text font-bold">
+              <span className="font-mono text-xs text-primary-text font-semibold">
                 Game #{idx + 1}
               </span>
             </CardContent>

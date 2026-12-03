@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { CalendarDays, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronRight, Pin } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -85,7 +85,8 @@ export const UpcomingEventsCard: React.FC<UpcomingEventsCardProps> = ({
                   <span className="flex items-center gap-1.5">
                     {event.isFeatured && (
                       <span className="featured-star text-warning-text font-semibold text-2xs flex items-center gap-0.5">
-                        ★ Pinned on Website
+                        <Pin className="w-3 h-3" aria-hidden="true" />
+                        Pinned on website
                       </span>
                     )}
                     <Badge variant="slate" size="sm">
@@ -96,7 +97,7 @@ export const UpcomingEventsCard: React.FC<UpcomingEventsCardProps> = ({
                     </Badge>
                   </span>
                 </span>
-                <span className="block text-xs font-bold text-fg">
+                <span className="block text-xs font-semibold text-fg">
                   {event.title}
                 </span>
                 <span className="block text-2xs text-fg-muted">

@@ -22,7 +22,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
         </div>
 
         <div className="space-y-1.5">
-          <h2 className="text-xl font-bold text-fg tracking-tight">
+          <h2 className="text-xl font-semibold text-fg tracking-tight">
             Something went wrong
           </h2>
           <p className="text-xs text-fg-muted leading-relaxed">

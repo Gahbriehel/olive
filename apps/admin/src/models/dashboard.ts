@@ -80,11 +80,6 @@ export interface IChurchSettings {
   email: string;
   website: string;
   websiteUrl?: string;
-  branding?: {
-    primaryColor: string;
-    logoText: string;
-    logoUrl?: string;
-  };
   emailConfig?: {
     fromName: string;
     fromEmail: string;

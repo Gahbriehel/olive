@@ -87,7 +87,7 @@ export default function NotificationsPage() {
                   <Smartphone className="h-4 w-4" aria-hidden /> Total active
                   devices
                 </p>
-                <p className="mt-2 text-3xl font-bold text-fg">
+                <p className="mt-2 text-3xl font-semibold text-fg">
                   {overview.subscribers.total.toLocaleString()}
                 </p>
               </Card>

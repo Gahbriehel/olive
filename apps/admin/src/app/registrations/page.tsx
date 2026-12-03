@@ -140,7 +140,7 @@ export default function RegistrationsPage() {
         accessorKey: "registrationNumber",
         header: "Reg Number",
         cell: ({ row }) => (
-          <span className="font-mono font-bold text-fg">
+          <span className="font-mono font-semibold text-fg">
             {row.original.registrationNumber}
           </span>
         ),
@@ -150,7 +150,7 @@ export default function RegistrationsPage() {
         header: "Attendee Name",
         cell: ({ row }) => (
           <div>
-            <p className="font-bold text-fg">{row.original.name}</p>
+            <p className="font-semibold text-fg">{row.original.name}</p>
             <TruncatedTextWithCopy
               text={row.original.email}
               maxLength={28}
@@ -343,11 +343,11 @@ export default function RegistrationsPage() {
             {/* Header Badge Card */}
             <div className="p-4 rounded-xl bg-primary-soft border border-primary-border flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-primary text-white font-bold text-base flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-primary text-white font-semibold text-base flex items-center justify-center">
                   {getInitials(selectedRegistration.name)}
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-fg">
+                  <h3 className="font-semibold text-sm text-fg">
                     {selectedRegistration.name}
                   </h3>
                   <p className="text-xs text-fg-muted">
@@ -360,7 +360,7 @@ export default function RegistrationsPage() {
 
             {/* Info Sections */}
             <div className="space-y-4">
-              <h4 className="font-bold text-sm text-fg border-b border-border pb-2 flex items-center gap-2">
+              <h4 className="font-semibold text-sm text-fg border-b border-border pb-2 flex items-center gap-2">
                 <Users className="w-4 h-4 text-primary-text" />
                 Attendee & Team Profile
               </h4>
@@ -399,7 +399,7 @@ export default function RegistrationsPage() {
             </div>
 
             <div className="space-y-4">
-              <h4 className="font-bold text-sm text-fg border-b border-border pb-2 flex items-center gap-2">
+              <h4 className="font-semibold text-sm text-fg border-b border-border pb-2 flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-primary-text" />
                 Registration Details
               </h4>

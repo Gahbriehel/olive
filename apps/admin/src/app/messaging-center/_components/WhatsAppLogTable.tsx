@@ -452,7 +452,7 @@ export function WhatsAppLogTable() {
             </div>
 
             <div>
-              <p className="text-2xs uppercase text-muted-foreground font-bold tracking-wider mb-1.5">
+              <p className="text-2xs uppercase text-muted-foreground font-semibold tracking-wider mb-1.5">
                 Message Body
               </p>
               <div className="p-3.5 rounded-lg border border-border bg-card text-foreground whitespace-pre-wrap leading-relaxed">
