@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { FollowUpStatusBadge } from "@/components/ui/FollowUpStatusBadge";
 import { TruncatedTextWithCopy } from "@/helpers/TruncatedTextWithCopy";
 import { WhatsAppIcon } from "@/components/ui/icons/WhatsAppIcon";
+import { cn } from "@/helpers/cn";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { usePersonMessages, useConfirmOutreach } from "@/hooks/useOutreach";
 import { IPerson } from "@/models/person";
@@ -23,7 +24,7 @@ function InfoTile({
   className?: string;
 }) {
   return (
-    <div className={className}>
+    <div className={cn("min-w-0", className)}>
       <p className="text-2xs text-fg-muted font-semibold uppercase">{label}</p>
       {children}
     </div>
@@ -37,10 +38,15 @@ export function PersonInfoTab({ person }: { person: IPerson }) {
 
   return (
     <div className="space-y-4 text-xs">
-      <div className="grid grid-cols-2 gap-3">
-        <InfoTile label="Phone Number">
-          <div className="flex items-center justify-between gap-2 mt-1">
-            <p className="font-semibold text-fg">{person.phone}</p>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {/* Contact rows span the full width: the number plus its WhatsApp
+            button, or a long email, don't fit in a half-width tile. */}
+        <InfoTile
+          label="Phone Number"
+          className="p-3 rounded-lg bg-subtle sm:col-span-2"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 mt-1">
+            <p className="font-semibold text-fg break-all">{person.phone}</p>
             {person.phone && person.phone !== "N/A" && (
               <WhatsAppButton
                 personId={person.id}
@@ -52,11 +58,14 @@ export function PersonInfoTab({ person }: { person: IPerson }) {
             )}
           </div>
         </InfoTile>
-        <InfoTile label="Email Address">
-          <div className="mt-1">
+        <InfoTile
+          label="Email Address"
+          className="p-3 rounded-lg bg-subtle sm:col-span-2"
+        >
+          <div className="mt-1 min-w-0">
             <TruncatedTextWithCopy
               text={person.email}
-              maxLength={24}
+              maxLength={40}
               textClassName="font-semibold text-fg"
             />
           </div>
@@ -71,10 +80,10 @@ export function PersonInfoTab({ person }: { person: IPerson }) {
         {person.claimed !== true && person.phone && person.phone !== "N/A" && (
           <InfoTile
             label="Profile Access"
-            className="col-span-2 p-3 rounded-lg bg-subtle"
+            className="p-3 rounded-lg bg-subtle sm:col-span-2"
           >
-            <div className="flex items-center justify-between gap-2 mt-1">
-              <p className="text-fg-muted">
+            <div className="flex flex-wrap items-center justify-between gap-2 mt-1">
+              <p className="min-w-40 flex-1 text-fg-muted">
                 Hasn&apos;t claimed their profile yet.
               </p>
               <WhatsAppButton
@@ -112,7 +121,7 @@ export function PersonInfoTab({ person }: { person: IPerson }) {
         {person.address && (
           <InfoTile
             label="Address"
-            className="col-span-2 p-3 rounded-lg bg-subtle"
+            className="p-3 rounded-lg bg-subtle sm:col-span-2"
           >
             <p className="font-semibold text-fg mt-1">{person.address}</p>
           </InfoTile>
