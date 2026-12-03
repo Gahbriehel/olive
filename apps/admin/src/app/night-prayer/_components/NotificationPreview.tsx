@@ -16,7 +16,7 @@ export const NotificationPreview: React.FC<Props> = ({
 }) => {
   const alerts = calculateNotificationSchedule(timeOfDay, reminderOffsetsMin);
   return (
-    <div className="rounded-2xl border border-primary-border bg-primary-soft p-4">
+    <div className="rounded-xl border border-primary-border bg-primary-soft p-4">
       <p className="flex items-center gap-2 text-xs font-bold text-primary-text">
         <BellRing className="h-4 w-4" aria-hidden /> Scheduled Member Alerts
       </p>

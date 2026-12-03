@@ -28,7 +28,7 @@ interface TeamRostersTabProps {
 }
 
 const chipBase =
-  "px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer";
+  "px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer";
 
 function matchesSearch(m: IRegistration, query: string) {
   if (!query) return true;
@@ -93,7 +93,7 @@ export function TeamRostersTab({
   return (
     <div className="space-y-6">
       {/* Header & Search Toolbar */}
-      <div className="p-4 rounded-2xl bg-surface border border-border space-y-3 shadow-xs">
+      <div className="p-4 rounded-xl bg-surface border border-border space-y-3 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-fg">
@@ -204,12 +204,12 @@ export function TeamRostersTab({
         resource="teams and rosters"
         isEmpty={teams.length === 0 && unassignedRoster.length === 0}
         loading={
-          <div className="rounded-2xl border border-border bg-surface p-4">
+          <div className="rounded-xl border border-border bg-surface p-4">
             <SkeletonList rows={4} />
           </div>
         }
         empty={
-          <div className="rounded-2xl border border-border bg-surface">
+          <div className="rounded-xl border border-border bg-surface">
             <EmptyState
               icon={Shield}
               title="No teams or attendees yet"
@@ -267,7 +267,7 @@ export function TeamRostersTab({
                     </div>
 
                     <div className="flex items-center gap-4 self-end sm:self-auto text-xs">
-                      <div className="px-3 py-1.5 rounded-xl bg-subtle font-mono text-fg-secondary">
+                      <div className="px-3 py-1.5 rounded-lg bg-subtle font-mono text-fg-secondary">
                         Score:{" "}
                         <strong className="text-sm font-bold text-fg">
                           {t.totalPoints} pts

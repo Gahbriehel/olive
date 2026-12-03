@@ -25,7 +25,7 @@ function InvalidLinkState({ message }: { message?: string }) {
         </p>
         <Link
           href="/forgot-password"
-          className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-xl transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center min-h-[48px]"
+          className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center min-h-[48px]"
         >
           Request a new link
         </Link>
@@ -86,7 +86,7 @@ function ResetPasswordForm() {
           </p>
           <Link
             href="/login?reset=1"
-            className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-xl transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center min-h-[48px]"
+            className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center min-h-[48px]"
           >
             Go to login
           </Link>
@@ -134,7 +134,7 @@ function ResetPasswordForm() {
   };
 
   const inputClass =
-    "w-full bg-slate-950/60 border border-slate-800 focus:border-indigo-500 rounded-xl py-3 pl-10 pr-10 text-base text-slate-200 placeholder:text-slate-600 focus:outline-none transition-colors";
+    "w-full bg-slate-950/60 border border-slate-800 focus:border-indigo-500 rounded-lg py-3 pl-10 pr-10 text-base text-slate-200 placeholder:text-slate-600 focus:outline-none transition-colors";
 
   return (
     <AuthCardLayout
@@ -144,7 +144,7 @@ function ResetPasswordForm() {
       {error && (
         <div
           role="alert"
-          className="mb-6 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 text-rose-400 text-xs"
+          className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 text-rose-400 text-xs"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{error}</span>
@@ -211,7 +211,7 @@ function ResetPasswordForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-xl transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer min-h-[48px]"
+          className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer min-h-[48px]"
         >
           {isSubmitting ? (
             <Spinner size="sm" className="text-white" />

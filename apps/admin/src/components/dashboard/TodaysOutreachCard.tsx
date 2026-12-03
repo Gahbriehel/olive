@@ -173,7 +173,7 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
                 return (
                   <div
                     key={person.id}
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-border bg-subtle text-xs"
+                    className="flex items-center justify-between p-2.5 rounded-lg border border-border bg-subtle text-xs"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="font-semibold text-foreground truncate">
@@ -228,7 +228,7 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
                 return (
                   <div
                     key={task.id}
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-border bg-subtle text-xs"
+                    className="flex items-center justify-between p-2.5 rounded-lg border border-border bg-subtle text-xs"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="font-semibold text-foreground truncate">
@@ -276,7 +276,7 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
                 return (
                   <div
                     key={visitor.id}
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-border bg-subtle text-xs"
+                    className="flex items-center justify-between p-2.5 rounded-lg border border-border bg-subtle text-xs"
                   >
                     <div className="flex flex-col min-w-0">
                       <span className="font-semibold text-foreground truncate">
@@ -326,7 +326,7 @@ export const TodaysOutreachCard: React.FC<TodaysOutreachCardProps> = ({
                 return (
                   <div
                     key={msg.id}
-                    className="p-3 rounded-xl border border-warning-border bg-warning-soft text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                    className="p-3 rounded-lg border border-warning-border bg-warning-soft text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                   >
                     <p className="text-warning-text font-medium">
                       You opened a message to <strong>{recipient}</strong>{" "}

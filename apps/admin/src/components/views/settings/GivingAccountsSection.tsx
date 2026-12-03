@@ -165,7 +165,7 @@ export const GivingAccountsSection: React.FC = () => {
                   setOverId(null);
                 }}
                 className={cn(
-                  "flex items-start gap-3 rounded-xl border border-border bg-surface p-4 transition-colors",
+                  "flex items-start gap-3 rounded-lg border border-border bg-surface p-4 transition-colors",
                   dragId === a.id && "opacity-50",
                   overId === a.id && dragId !== a.id && "border-primary",
                   !a.isActive && "bg-subtle",

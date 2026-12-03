@@ -56,7 +56,7 @@ export const AudioSlot: React.FC<Props> = ({
   };
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-4">
+    <div className="rounded-lg border border-border bg-surface p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-xs font-bold uppercase tracking-wide text-fg-secondary">
           {label} voice

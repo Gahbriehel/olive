@@ -34,7 +34,7 @@ export function EmptyState({
         className,
       )}
     >
-      <div className="mb-1 rounded-2xl bg-muted p-3 text-fg-subtle">
+      <div className="mb-1 rounded-xl bg-muted p-3 text-fg-subtle">
         <Icon className="h-6 w-6" aria-hidden="true" />
       </div>
       <p className="text-sm font-semibold text-fg">{title}</p>
@@ -68,7 +68,7 @@ export function ErrorState({
         className,
       )}
     >
-      <div className="mb-1 rounded-2xl bg-danger-soft p-3 text-danger-text">
+      <div className="mb-1 rounded-xl bg-danger-soft p-3 text-danger-text">
         <AlertTriangle className="h-6 w-6" aria-hidden="true" />
       </div>
       <p className="text-sm font-semibold text-fg">
@@ -120,10 +120,10 @@ export function SkeletonCardGrid({
       {Array.from({ length: count }, (_, i) => (
         <div
           key={i}
-          className="space-y-3 rounded-2xl border border-border bg-surface p-5"
+          className="space-y-3 rounded-xl border border-border bg-surface p-5"
         >
           <div className="flex items-center gap-3">
-            <Skeleton className="h-10 w-10 rounded-xl" />
+            <Skeleton className="h-10 w-10 rounded-lg" />
             <div className="flex-1 space-y-2">
               <Skeleton className="h-3.5 w-2/3" />
               <Skeleton className="h-3 w-1/3" />

@@ -271,7 +271,7 @@ export const Select = forwardRef<HTMLInputElement, Props>(function Select(
             <ComboboxOptions
               transition
               className={cn(
-                "absolute top-full z-10 mt-1 max-h-60 w-full overflow-auto rounded-xl bg-surface-raised py-1 text-sm shadow-lg ring-1 ring-border-control focus:outline-none",
+                "absolute top-full z-10 mt-1 max-h-60 w-full overflow-auto rounded-lg bg-surface-raised py-1 text-sm shadow-lg ring-1 ring-border-control focus:outline-none",
                 "transition duration-100 ease-in data-[closed]:opacity-0",
                 optionsClassName,
               )}

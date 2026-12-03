@@ -226,9 +226,9 @@ export const PersonForm: React.FC<PersonFormProps> = ({
       <div className="space-y-4">
         {/* Person Identity Card (Edit Mode) */}
         {isEditing && person && (
-          <div className="p-3.5 rounded-2xl bg-primary-soft border border-primary-border flex items-center justify-between">
+          <div className="p-3.5 rounded-xl bg-primary-soft border border-primary-border flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-10 h-10 rounded-lg bg-primary text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
                 {getInitials(
                   person.name || `${person.firstName} ${person.lastName}`,
                 )}
@@ -315,7 +315,7 @@ export const PersonForm: React.FC<PersonFormProps> = ({
           name="whatsappOptOut"
           control={control}
           render={({ field: { value, onChange } }) => (
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-surface border border-border">
+            <div className="flex items-start gap-3 p-3 rounded-lg bg-surface border border-border">
               <input
                 type="checkbox"
                 id="person-whatsapp-opt-out"

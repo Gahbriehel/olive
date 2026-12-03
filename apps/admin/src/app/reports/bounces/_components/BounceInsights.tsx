@@ -17,7 +17,7 @@ function InsightCard({
   children: ReactNode;
 }) {
   return (
-    <div className="p-3.5 rounded-2xl bg-surface/90 border border-border shadow-xs space-y-2">
+    <div className="p-3.5 rounded-xl bg-surface/90 border border-border shadow-xs space-y-2">
       <div className="flex items-center justify-between">
         <span className="text-xs font-bold text-fg-secondary flex items-center gap-1.5">
           {icon}

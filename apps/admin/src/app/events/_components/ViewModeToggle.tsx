@@ -21,7 +21,7 @@ export function ViewModeToggle({ value, onChange }: ViewModeToggleProps) {
     <div
       role="group"
       aria-label="View mode"
-      className="flex h-9 items-center p-0.5 rounded-xl bg-muted border border-border-control shadow-xs"
+      className="flex h-9 items-center p-0.5 rounded-lg bg-muted border border-border-control shadow-xs"
     >
       <button
         type="button"

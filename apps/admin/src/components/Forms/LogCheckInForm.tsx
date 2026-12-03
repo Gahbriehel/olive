@@ -57,9 +57,9 @@ export const LogCheckInForm: React.FC<LogCheckInFormProps> = ({
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
       {/* Member Profile Summary */}
-      <div className="p-3.5 rounded-2xl bg-primary-soft border border-primary-border flex items-center justify-between">
+      <div className="p-3.5 rounded-xl bg-primary-soft border border-primary-border flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-primary text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-lg bg-primary text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
             {getInitials(person.name)}
           </div>
           <div>

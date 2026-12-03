@@ -129,14 +129,14 @@ function AddRelativeModal({
               maxLength={NOTE_MAX}
               onChange={(e) => setNote(e.target.value)}
               placeholder="e.g. Guardian, Cousin"
-              className="w-full text-xs rounded-xl border border-border-control bg-surface px-3 py-2 text-fg focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className="w-full text-xs rounded-lg border border-border-control bg-surface px-3 py-2 text-fg focus:outline-none focus:ring-2 focus:ring-primary/50"
             />
           </div>
         )}
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-danger-border bg-danger-soft px-3 py-2 text-xs font-medium text-danger-text"
+            className="rounded-lg border border-danger-border bg-danger-soft px-3 py-2 text-xs font-medium text-danger-text"
           >
             {error}
           </p>
@@ -162,7 +162,7 @@ function RelativeRow({
   const name = `${relative.person.firstName} ${relative.person.lastName}`;
 
   return (
-    <div className="p-3 rounded-xl bg-subtle border border-border space-y-2">
+    <div className="p-3 rounded-lg bg-subtle border border-border space-y-2">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="font-bold text-fg truncate">{name}</p>
@@ -227,7 +227,7 @@ export function PersonFamilySection({ person }: { person: IPerson }) {
   const relatives = data ?? [];
 
   return (
-    <div className="p-3.5 rounded-xl border border-border space-y-3">
+    <div className="p-3.5 rounded-lg border border-border space-y-3">
       <div className="flex items-center justify-between gap-2">
         <p className="font-bold text-fg flex items-center gap-1.5">
           <Users className="w-4 h-4 text-primary-text" />

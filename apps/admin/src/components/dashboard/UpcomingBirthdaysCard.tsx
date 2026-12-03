@@ -95,7 +95,7 @@ export const UpcomingBirthdaysCard: React.FC<UpcomingBirthdaysCardProps> = ({
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="flex items-center justify-between p-3 rounded-xl border border-border bg-subtle"
+                className="flex items-center justify-between p-3 rounded-lg border border-border bg-subtle"
               >
                 <div className="flex items-center gap-3">
                   <Skeleton className="w-9 h-9 rounded-full" />
@@ -153,7 +153,7 @@ export const UpcomingBirthdaysCard: React.FC<UpcomingBirthdaysCardProps> = ({
             return (
               <div
                 key={birthday.id}
-                className="flex items-center justify-between p-3 rounded-xl border border-border bg-subtle hover:bg-muted transition-all cursor-pointer group"
+                className="flex items-center justify-between p-3 rounded-lg border border-border bg-subtle hover:bg-muted transition-all cursor-pointer group"
                 onClick={() => router.push("/people")}
               >
                 <div className="flex items-center gap-3 min-w-0">

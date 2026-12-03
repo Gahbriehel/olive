@@ -45,7 +45,7 @@ export function ImageUploadPanel({ onDecode, onError }: ImageUploadPanelProps) {
       <div
         onDragOver={(e) => e.preventDefault()}
         onDrop={handleFileUpload}
-        className="relative border-2 border-dashed border-border-control hover:border-primary focus-within:border-primary rounded-2xl p-8 text-center bg-subtle transition-all flex flex-col items-center justify-center space-y-3 cursor-pointer"
+        className="relative border-2 border-dashed border-border-control hover:border-primary focus-within:border-primary rounded-xl p-8 text-center bg-subtle transition-all flex flex-col items-center justify-center space-y-3 cursor-pointer"
       >
         <input
           type="file"
@@ -54,7 +54,7 @@ export function ImageUploadPanel({ onDecode, onError }: ImageUploadPanelProps) {
           aria-label="Upload a badge image to scan"
           className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
         />
-        <div className="w-12 h-12 rounded-2xl bg-primary-soft text-primary-text flex items-center justify-center">
+        <div className="w-12 h-12 rounded-xl bg-primary-soft text-primary-text flex items-center justify-center">
           {isProcessingFile ? (
             <Spinner size="md" />
           ) : (

@@ -72,7 +72,7 @@ export const ViewBounceDetailsModal: React.FC<ViewBounceDetailsModalProps> = ({
     >
       <div className="space-y-6">
         {/* Top Status Card */}
-        <div className="p-4 rounded-2xl bg-subtle border border-border space-y-3">
+        <div className="p-4 rounded-xl bg-subtle border border-border space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-fg-muted">
@@ -126,7 +126,7 @@ export const ViewBounceDetailsModal: React.FC<ViewBounceDetailsModalProps> = ({
           <h4 className="text-xs font-bold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
             <User className="w-3.5 h-3.5" /> Recipient & Message Context
           </h4>
-          <div className="p-3.5 rounded-xl border border-border bg-surface space-y-2.5 text-xs">
+          <div className="p-3.5 rounded-lg border border-border bg-surface space-y-2.5 text-xs">
             <div className="flex items-center justify-between">
               <span className="text-fg-muted">Recipient Email:</span>
               <div className="font-mono text-fg">
@@ -182,7 +182,7 @@ export const ViewBounceDetailsModal: React.FC<ViewBounceDetailsModalProps> = ({
           <h4 className="text-xs font-bold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
             <Terminal className="w-3.5 h-3.5" /> SMTP Diagnostic Reason
           </h4>
-          <div className="p-3.5 rounded-xl border border-danger-border bg-danger-soft text-xs space-y-2">
+          <div className="p-3.5 rounded-lg border border-danger-border bg-danger-soft text-xs space-y-2">
             <p className="font-mono text-xs text-danger-text break-words leading-relaxed whitespace-pre-wrap">
               {bounce.reason ||
                 "No diagnostic code returned by the destination mail server."}
@@ -195,7 +195,7 @@ export const ViewBounceDetailsModal: React.FC<ViewBounceDetailsModalProps> = ({
           <h4 className="text-xs font-bold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5" /> Audit & Timestamps
           </h4>
-          <div className="p-3.5 rounded-xl border border-border bg-surface space-y-2 text-xs">
+          <div className="p-3.5 rounded-lg border border-border bg-surface space-y-2 text-xs">
             <div className="flex items-center justify-between">
               <span className="text-fg-muted flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5 text-fg-subtle" /> Recorded At:

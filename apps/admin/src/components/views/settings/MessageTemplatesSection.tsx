@@ -221,7 +221,7 @@ export const MessageTemplatesSection: React.FC<
 
       <CardContent className="space-y-6 text-xs">
         {/* Guidance Notice */}
-        <div className="p-3.5 rounded-xl bg-primary-soft/50 border border-primary-border text-foreground flex items-start gap-2.5">
+        <div className="p-3.5 rounded-lg bg-primary-soft/50 border border-primary-border text-foreground flex items-start gap-2.5">
           <Info className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             Keep two or three versions for each purpose. Dove rotates them so
@@ -246,7 +246,7 @@ export const MessageTemplatesSection: React.FC<
               </div>
 
               {purposeTemplates.length === 0 ? (
-                <div className="p-4 rounded-xl border border-dashed border-border text-center text-muted-foreground">
+                <div className="p-4 rounded-lg border border-dashed border-border text-center text-muted-foreground">
                   No templates configured for {p.label.toLowerCase()}.
                 </div>
               ) : p.id === "PASTORAL_CHECK_IN" ? (
@@ -477,7 +477,7 @@ export const MessageTemplatesSection: React.FC<
 
             {/* Live Sample Preview */}
             {previewMutation.data?.body && (
-              <div className="p-3.5 rounded-xl bg-subtle border border-border space-y-1.5">
+              <div className="p-3.5 rounded-lg bg-subtle border border-border space-y-1.5">
                 <div className="flex items-center gap-1.5 text-2xs font-semibold text-muted-foreground uppercase tracking-wider">
                   <Sparkles className="w-3.5 h-3.5 text-primary" />
                   Live Render Preview
@@ -525,7 +525,7 @@ function TemplateCard({
   const previewLines = template.body.split("\n").slice(0, 2).join(" ");
 
   return (
-    <div className="p-3.5 rounded-xl border border-border bg-card space-y-2 hover:border-border-control transition-all">
+    <div className="p-3.5 rounded-lg border border-border bg-card space-y-2 hover:border-border-control transition-all">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="font-semibold text-xs text-foreground truncate">

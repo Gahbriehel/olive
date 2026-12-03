@@ -100,7 +100,7 @@ export const PromotePersonModal: React.FC<PromotePersonModalProps> = ({
           className="space-y-5"
         >
           {/* Current Status Box */}
-          <div className="p-3.5 rounded-xl bg-subtle border border-border flex items-center justify-between">
+          <div className="p-3.5 rounded-lg bg-subtle border border-border flex items-center justify-between">
             <div>
               <p className="text-2xs text-fg-muted uppercase font-bold tracking-wider">
                 Current Tier
@@ -112,7 +112,7 @@ export const PromotePersonModal: React.FC<PromotePersonModalProps> = ({
 
           {/* Completeness Warning Guard */}
           {!hasContactInfo ? (
-            <div className="p-3.5 rounded-xl bg-danger-soft border border-danger-border flex items-start gap-3 text-xs text-danger-text">
+            <div className="p-3.5 rounded-lg bg-danger-soft border border-danger-border flex items-start gap-3 text-xs text-danger-text">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">Missing Contact Information</p>
@@ -123,7 +123,7 @@ export const PromotePersonModal: React.FC<PromotePersonModalProps> = ({
               </div>
             </div>
           ) : eligibleTiers.length === 0 ? (
-            <div className="p-3.5 rounded-xl bg-primary-soft border border-primary-border flex items-start gap-3 text-xs text-primary-text">
+            <div className="p-3.5 rounded-lg bg-primary-soft border border-primary-border flex items-start gap-3 text-xs text-primary-text">
               <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">Highest Level Achieved</p>
@@ -146,7 +146,7 @@ export const PromotePersonModal: React.FC<PromotePersonModalProps> = ({
                       key={tier}
                       type="button"
                       onClick={() => setSelectedTier(tier)}
-                      className={`w-full p-3 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
+                      className={`w-full p-3 rounded-lg border text-left flex items-center justify-between transition-all cursor-pointer ${
                         isSelected
                           ? "border-primary bg-primary-soft text-primary-text font-bold shadow-xs ring-1 ring-primary"
                           : "border-border bg-card hover:bg-subtle text-fg"
@@ -167,7 +167,7 @@ export const PromotePersonModal: React.FC<PromotePersonModalProps> = ({
               </div>
 
               {/* Automatic Follow-up Note */}
-              <div className="p-3 rounded-xl bg-subtle border border-border flex items-start gap-2.5 text-2xs text-fg-muted">
+              <div className="p-3 rounded-lg bg-subtle border border-border flex items-start gap-2.5 text-2xs text-fg-muted">
                 <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0 mt-0.5" />
                 <p>
                   Promoting this person will automatically mark any pending

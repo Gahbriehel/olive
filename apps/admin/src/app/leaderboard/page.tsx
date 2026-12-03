@@ -114,7 +114,7 @@ export default function LeaderboardPage() {
         isEmpty={teams.length === 0}
         loading={<LeaderboardSkeleton />}
         empty={
-          <div className="bg-surface rounded-2xl border border-border">
+          <div className="bg-surface rounded-xl border border-border">
             <EmptyState
               icon={Trophy}
               title="No standings yet"
@@ -132,13 +132,13 @@ export default function LeaderboardPage() {
             <Card key={entry.teamId} className="hover:shadow-md transition-all">
               <CardContent className="p-4 flex items-center justify-between text-xs">
                 <div className="flex min-w-0 items-center gap-4">
-                  <span className="shrink-0 w-8 h-8 rounded-xl font-black text-sm flex items-center justify-center bg-muted text-fg-secondary">
+                  <span className="shrink-0 w-8 h-8 rounded-lg font-black text-sm flex items-center justify-center bg-muted text-fg-secondary">
                     #{entry.rank}
                   </span>
 
                   <div className="flex min-w-0 items-center gap-3">
                     <div
-                      className="shrink-0 w-10 h-10 rounded-xl text-white font-bold flex items-center justify-center shadow-sm"
+                      className="shrink-0 w-10 h-10 rounded-lg text-white font-bold flex items-center justify-center shadow-sm"
                       style={{ backgroundColor: entry.colorHex }}
                     >
                       <Shield className="w-5 h-5" />

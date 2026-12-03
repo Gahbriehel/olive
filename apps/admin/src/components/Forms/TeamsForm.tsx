@@ -134,7 +134,7 @@ export const TeamsForm: React.FC<TeamsFormProps> = ({
                     onChange={(e) => field.onChange(e.target.value)}
                     onBlur={field.onBlur}
                     {...aria}
-                    className="h-10 w-10 shrink-0 cursor-pointer rounded-xl border border-border-control bg-surface-raised p-1"
+                    className="h-10 w-10 shrink-0 cursor-pointer rounded-lg border border-border-control bg-surface-raised p-1"
                   />
                   <input
                     ref={field.ref}

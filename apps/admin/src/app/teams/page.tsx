@@ -194,7 +194,7 @@ export default function TeamsPage() {
       {isRegistrationsError && (
         <div
           role="alert"
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-danger-border bg-danger-soft text-xs text-danger-text"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-danger-border bg-danger-soft text-xs text-danger-text"
         >
           <span>
             Couldn&apos;t load team members. Member lists below may be
@@ -239,7 +239,7 @@ export default function TeamsPage() {
           />
         }
         empty={
-          <div className="bg-surface rounded-2xl border border-border">
+          <div className="bg-surface rounded-xl border border-border">
             {search ? (
               <EmptyState
                 icon={SearchX}
@@ -289,7 +289,7 @@ export default function TeamsPage() {
         </div>
 
         <Pagination
-          className="p-4 bg-surface rounded-2xl border border-border shadow-sm"
+          className="p-4 bg-surface rounded-xl border border-border shadow-sm"
           page={page}
           totalPages={totalPages}
           totalItems={totalItems}

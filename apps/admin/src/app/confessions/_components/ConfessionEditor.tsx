@@ -402,7 +402,7 @@ export const ConfessionEditor: React.FC<Props> = ({ confession }) => {
               onRemove={(voice) => deleteAudio(voice).catch(() => {})}
             />
           ) : (
-            <p className="rounded-xl border border-dashed border-border p-4 text-center text-xs text-fg-muted">
+            <p className="rounded-lg border border-dashed border-border p-4 text-center text-xs text-fg-muted">
               Save this confession to upload Female and Male audio.
             </p>
           )}
@@ -422,7 +422,7 @@ export const ConfessionEditor: React.FC<Props> = ({ confession }) => {
           }}
         />
       ) : (
-        <p className="rounded-xl border border-dashed border-border p-4 text-center text-xs text-fg-muted">
+        <p className="rounded-lg border border-dashed border-border p-4 text-center text-xs text-fg-muted">
           Save this confession to add push reminders.
         </p>
       )}

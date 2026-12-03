@@ -119,20 +119,20 @@ export function EventOverviewTab({
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-xs text-fg-secondary">
-            <div className="p-3 rounded-xl bg-subtle space-y-1.5">
+            <div className="p-3 rounded-lg bg-subtle space-y-1.5">
               <p className="font-semibold text-fg">Location:</p>
               <p className="text-fg-muted">
                 {event.location || "Main Sanctuary"}
               </p>
             </div>
-            <div className="p-3 rounded-xl bg-subtle space-y-1.5">
+            <div className="p-3 rounded-lg bg-subtle space-y-1.5">
               <p className="font-semibold text-fg">Event Dates:</p>
               <p className="text-fg-muted">
                 {new Date(event.startDate).toLocaleString()} –{" "}
                 {new Date(event.endDate).toLocaleString()}
               </p>
             </div>
-            <div className="p-3 rounded-xl bg-subtle space-y-1.5">
+            <div className="p-3 rounded-lg bg-subtle space-y-1.5">
               <p className="font-semibold text-fg">Admission Type:</p>
               <p className="text-fg-muted">
                 {event.requiresRegistration
@@ -143,7 +143,7 @@ export function EventOverviewTab({
 
             {/* Program Highlights */}
             {event.highlights && event.highlights.length > 0 && (
-              <div className="p-3 rounded-xl bg-warning-soft space-y-2">
+              <div className="p-3 rounded-lg bg-warning-soft space-y-2">
                 <p className="font-bold text-warning-text flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-warning" />
                   Program Highlights:
@@ -180,7 +180,7 @@ export function EventOverviewTab({
             >
               Launch QR Check-in Terminal
             </Button>
-            <div className="p-4 rounded-xl border border-border bg-subtle text-xs">
+            <div className="p-4 rounded-lg border border-border bg-subtle text-xs">
               <p className="font-bold text-fg mb-1">Team Auto-Balancing</p>
               <p className="text-fg-muted">
                 Attendees are automatically distributed evenly across House

@@ -61,7 +61,7 @@ export function usePeopleColumns({
                 {getInitials(person.name)}
               </div>
               <div>
-                <p className="font-bold text-fg">
+                <p className="whitespace-nowrap font-medium text-fg">
                   {capitalizeWords(person.name)}
                 </p>
                 {person.departments && person.departments.length > 0 && (

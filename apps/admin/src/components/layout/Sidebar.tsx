@@ -52,12 +52,12 @@ const NavItemLink: React.FC<NavItemLinkProps> = ({
       href={item.href}
       onClick={onNavigate}
       className={clsx(
-        "w-full flex items-center justify-between text-xs transition-all duration-150 group",
+        "w-full flex items-center justify-between text-xs transition-colors duration-150 group",
         isSubItem
-          ? "px-2.5 py-2 rounded-lg font-medium min-h-[36px]"
-          : "px-3 py-2.5 rounded-xl font-semibold min-h-[42px]",
+          ? "px-2.5 py-1.5 rounded-lg font-medium min-h-8"
+          : "px-3 py-2 rounded-lg font-medium min-h-9",
         isActive
-          ? "bg-primary text-white shadow-sm shadow-primary/20 font-semibold"
+          ? "bg-primary text-white shadow-sm shadow-primary/20"
           : "text-fg-secondary hover:bg-muted hover:text-fg",
       )}
     >
@@ -134,9 +134,9 @@ const NavSubMenu: React.FC<NavSubMenuProps> = ({
         onClick={toggleOpen}
         aria-expanded={isOpen}
         className={clsx(
-          "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 group min-h-[42px] cursor-pointer",
+          "w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors duration-150 group min-h-9 cursor-pointer",
           hasActiveChild
-            ? "bg-primary-soft text-primary-text font-bold"
+            ? "bg-primary-soft text-primary-text"
             : "text-fg-secondary hover:bg-muted hover:text-fg",
         )}
       >
@@ -216,7 +216,7 @@ export const Sidebar: React.FC = () => {
       {/* Brand Header */}
       <div className="flex items-center justify-between border-b border-border-subtle p-5">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-md shadow-primary/20">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-white shadow-md shadow-primary/20">
             <Church className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
@@ -233,7 +233,7 @@ export const Sidebar: React.FC = () => {
             type="button"
             onClick={closeMobile}
             aria-label="Close navigation"
-            className="rounded-xl p-2 text-fg-subtle hover:bg-muted hover:text-fg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            className="rounded-lg p-2 text-fg-subtle hover:bg-muted hover:text-fg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <X className="h-5 w-5" />
           </button>

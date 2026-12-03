@@ -8,7 +8,7 @@ interface NotAvailableProps {
 
 export function NotAvailable({ children }: NotAvailableProps): JSX.Element {
   return (
-    <span className="italic text-fg-subtle text-xs">
+    <span className="italic whitespace-nowrap text-fg-subtle text-xs">
       {children ?? "Not available"}
     </span>
   );

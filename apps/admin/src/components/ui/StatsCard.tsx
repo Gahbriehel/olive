@@ -106,7 +106,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({
               </div>
             ))}
           <span
-            className="text-xs font-semibold text-fg-muted truncate"
+            className="text-xs font-medium text-fg-muted truncate"
             title={title}
           >
             {title}
@@ -130,7 +130,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({
           ) : (
             <p
               className={cn(
-                "mt-0.5 flex items-center gap-1 min-w-0 text-2xs font-semibold",
+                "mt-0.5 flex items-center gap-1 min-w-0 text-2xs font-medium",
                 trend === "up"
                   ? "text-success-text"
                   : trend === "down"

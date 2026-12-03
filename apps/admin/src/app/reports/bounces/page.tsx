@@ -120,7 +120,7 @@ export default function EmailBouncesPage() {
 
       <BounceInsights analytics={analytics.analytics} />
 
-      <div className="rounded-2xl border border-border bg-surface/90 p-3.5 sm:p-6 shadow-xs space-y-4 min-w-0 max-w-full overflow-hidden">
+      <div className="rounded-xl border border-border bg-surface/90 p-3.5 sm:p-6 shadow-xs space-y-4 min-w-0 max-w-full overflow-hidden">
         <ReportStatusBar
           tabs={tabs}
           activeTab={report.tabFilter}

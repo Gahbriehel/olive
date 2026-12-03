@@ -21,7 +21,7 @@ export const ScripturePreview: React.FC<Props> = ({
   return (
     <figure
       aria-label="Scripture preview"
-      className="rounded-2xl border border-border bg-subtle p-5"
+      className="rounded-xl border border-border bg-subtle p-5"
     >
       <blockquote className="whitespace-pre-line font-serif text-base italic leading-relaxed text-fg">
         {text.trim() ? `“${text.trim()}”` : "Your scripture appears here."}

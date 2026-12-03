@@ -48,7 +48,7 @@ export const UpcomingEventsCard: React.FC<UpcomingEventsCardProps> = ({
             {Array.from({ length: 2 }).map((_, i) => (
               <div
                 key={i}
-                className="p-3 rounded-xl border border-border bg-subtle space-y-2.5"
+                className="p-3 rounded-lg border border-border bg-subtle space-y-2.5"
               >
                 <div className="flex items-center justify-between">
                   <Skeleton className="h-4 w-28" />
@@ -73,7 +73,7 @@ export const UpcomingEventsCard: React.FC<UpcomingEventsCardProps> = ({
               <button
                 key={event.id}
                 type="button"
-                className="event-card block w-full text-left p-3 rounded-xl border border-border bg-subtle hover:bg-muted transition-all cursor-pointer space-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                className="event-card block w-full text-left p-3 rounded-lg border border-border bg-subtle hover:bg-muted transition-all cursor-pointer space-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 onClick={() => router.push(`/events/${event.id}`)}
               >
                 <span className="flex items-center justify-between flex-wrap gap-1">

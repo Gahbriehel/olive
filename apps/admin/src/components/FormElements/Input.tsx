@@ -106,7 +106,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       >
         <div className="relative flex items-center">
           {countryCode && (
-            <div className="flex min-h-[42px] items-center justify-center rounded-l-xl border border-r-0 border-border bg-subtle px-3.5 py-2.5">
+            <div className="flex min-h-10 items-center justify-center rounded-l-lg border border-r-0 border-border bg-subtle px-3 py-2">
               <span className="text-sm font-medium text-fg-secondary">
                 {countryCode}
               </span>

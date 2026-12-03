@@ -36,7 +36,7 @@ export function EventAdmissionSection({ control }: EventAdmissionSectionProps) {
       />
 
       {!requiresRegistration ? (
-        <div className="p-3.5 rounded-xl bg-success-soft border border-success-border text-success-text text-xs flex items-start gap-2.5 animate-fade-in">
+        <div className="p-3.5 rounded-lg bg-success-soft border border-success-border text-success-text text-xs flex items-start gap-2.5 animate-fade-in">
           <DoorOpen className="w-4 h-4 mt-0.5 shrink-0 text-success-text" />
           <div>
             <p className="font-bold">Open Admission Program</p>

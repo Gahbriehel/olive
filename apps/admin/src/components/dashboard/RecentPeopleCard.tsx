@@ -50,7 +50,7 @@ export const RecentPeopleCard: React.FC<RecentPeopleCardProps> = ({
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="flex items-center justify-between p-3 rounded-xl border border-border bg-subtle"
+                className="flex items-center justify-between p-3 rounded-lg border border-border bg-subtle"
               >
                 <div className="flex items-center gap-3">
                   <Skeleton className="w-9 h-9 rounded-full" />
@@ -86,7 +86,7 @@ export const RecentPeopleCard: React.FC<RecentPeopleCardProps> = ({
               <div
                 key={person.id}
                 onClick={() => router.push("/people")}
-                className="flex items-center justify-between p-3 rounded-xl border border-border bg-subtle hover:bg-muted transition-all cursor-pointer group"
+                className="flex items-center justify-between p-3 rounded-lg border border-border bg-subtle hover:bg-muted transition-all cursor-pointer group"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-full bg-primary-soft text-primary-text font-bold text-xs flex items-center justify-center shrink-0">

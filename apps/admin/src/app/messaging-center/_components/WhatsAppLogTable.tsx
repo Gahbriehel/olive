@@ -395,7 +395,7 @@ export function WhatsAppLogTable() {
           }
         >
           <div className="space-y-4 text-xs">
-            <div className="p-3.5 rounded-xl bg-subtle border border-border grid grid-cols-2 gap-3">
+            <div className="p-3.5 rounded-lg bg-subtle border border-border grid grid-cols-2 gap-3">
               <div>
                 <p className="text-2xs uppercase text-muted-foreground font-semibold">
                   Recipient
@@ -455,7 +455,7 @@ export function WhatsAppLogTable() {
               <p className="text-2xs uppercase text-muted-foreground font-bold tracking-wider mb-1.5">
                 Message Body
               </p>
-              <div className="p-3.5 rounded-xl border border-border bg-card text-foreground whitespace-pre-wrap leading-relaxed">
+              <div className="p-3.5 rounded-lg border border-border bg-card text-foreground whitespace-pre-wrap leading-relaxed">
                 {selectedMessage.body}
               </div>
             </div>

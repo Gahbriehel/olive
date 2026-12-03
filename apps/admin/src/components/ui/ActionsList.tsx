@@ -55,7 +55,7 @@ export function ActionsList({
           <Popover.Content
             sideOffset={5}
             align={align}
-            className="z-50 min-w-44 space-y-1 rounded-xl border border-border bg-surface p-1.5 shadow-xl will-change-[transform,opacity] focus:outline-none"
+            className="z-50 min-w-44 space-y-1 rounded-lg border border-border bg-surface p-1.5 shadow-xl will-change-[transform,opacity] focus:outline-none"
           >
             {actions?.map(
               ({

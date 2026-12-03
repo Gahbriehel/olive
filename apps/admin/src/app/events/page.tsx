@@ -236,7 +236,7 @@ export default function EventsPage() {
             />
           }
           empty={
-            <div className="rounded-2xl border border-border bg-surface">
+            <div className="rounded-xl border border-border bg-surface">
               {emptyState}
             </div>
           }
@@ -254,7 +254,7 @@ export default function EventsPage() {
               ))}
             </div>
             <Pagination
-              className="p-3.5 border border-border bg-surface rounded-2xl shadow-xs"
+              className="p-3.5 border border-border bg-surface rounded-xl shadow-xs"
               page={page}
               totalPages={meta?.totalPages ?? 1}
               totalItems={meta?.total ?? events.length}

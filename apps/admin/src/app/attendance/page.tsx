@@ -327,7 +327,7 @@ export default function AttendancePage() {
                   {registrations.map((r) => (
                     <div
                       key={r.id}
-                      className="flex items-center justify-between p-3 rounded-xl bg-subtle text-xs"
+                      className="flex items-center justify-between p-3 rounded-lg bg-subtle text-xs"
                     >
                       <div>
                         <p className="font-bold text-fg">{r.name}</p>
@@ -397,7 +397,7 @@ export default function AttendancePage() {
               attendanceLog.map((log) => (
                 <div
                   key={log.id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-subtle border border-border-subtle text-xs animate-fade-in"
+                  className="flex items-center justify-between p-3 rounded-lg bg-subtle border border-border-subtle text-xs animate-fade-in"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-success-soft text-success-text font-bold flex items-center justify-center">

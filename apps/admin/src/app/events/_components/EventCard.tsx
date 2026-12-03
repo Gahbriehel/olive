@@ -138,7 +138,7 @@ export function EventCard({ event: evt, actions, onOpen }: EventCardProps) {
             </div>
           )}
 
-          <div className="space-y-1.5 text-xs text-fg-secondary bg-subtle p-2.5 rounded-xl border border-border-subtle">
+          <div className="space-y-1.5 text-xs text-fg-secondary bg-subtle p-2.5 rounded-lg border border-border-subtle">
             <div className="flex items-center gap-2">
               <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
               <span className="truncate font-medium">
@@ -153,7 +153,7 @@ export function EventCard({ event: evt, actions, onOpen }: EventCardProps) {
             </div>
           </div>
 
-          <div className="p-2.5 rounded-xl bg-subtle border border-border-subtle space-y-2">
+          <div className="p-2.5 rounded-lg bg-subtle border border-border-subtle space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-fg-secondary flex items-center gap-1.5">
                 {evt.requiresRegistration ? (

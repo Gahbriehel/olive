@@ -10,7 +10,7 @@ import { cn } from "@/helpers/cn";
  * field is invalid.
  */
 export const controlClass =
-  "w-full min-h-[42px] rounded-xl border px-3.5 py-2.5 text-base sm:text-sm bg-surface border-border text-fg placeholder:text-fg-subtle transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:cursor-not-allowed disabled:opacity-60 disabled:bg-subtle";
+  "w-full min-h-10 rounded-lg border px-3 py-2 text-base sm:text-sm bg-surface border-border text-fg placeholder:text-fg-subtle transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:cursor-not-allowed disabled:opacity-60 disabled:bg-subtle";
 
 export const controlErrorClass =
   "border-danger focus:ring-danger/30 focus:border-danger";
@@ -94,7 +94,7 @@ export function FormField({
           <label
             id={labelId}
             htmlFor={id}
-            className="text-xs font-semibold text-fg-secondary"
+            className="text-xs font-medium text-fg-secondary"
           >
             {label}
             {required && (

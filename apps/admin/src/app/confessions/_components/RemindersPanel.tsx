@@ -79,7 +79,7 @@ export const RemindersPanel: React.FC<Props> = ({
             </button>
           </p>
         ) : drafts.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-border p-4 text-center text-xs text-fg-muted">
+          <p className="rounded-lg border border-dashed border-border p-4 text-center text-xs text-fg-muted">
             No reminders. Add one to push members about this confession.
           </p>
         ) : (
@@ -88,7 +88,7 @@ export const RemindersPanel: React.FC<Props> = ({
             return (
               <div
                 key={d.key}
-                className="space-y-4 rounded-xl border border-border p-4"
+                className="space-y-4 rounded-lg border border-border p-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-xs font-bold text-fg">Reminder {i + 1}</p>

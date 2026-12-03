@@ -11,7 +11,7 @@ interface YearSelectProps {
 /** Compact year picker for report headers. */
 export function YearSelect({ value, years, onChange }: YearSelectProps) {
   return (
-    <div className="flex items-center gap-1.5 bg-surface border border-border rounded-xl px-2.5 py-1 shadow-xs">
+    <div className="flex items-center gap-1.5 bg-surface border border-border rounded-lg px-2.5 py-1 shadow-xs">
       <Calendar className="w-3.5 h-3.5 text-fg-subtle" />
       {/* ≥16px on mobile to avoid iOS zoom */}
       <select

@@ -41,7 +41,7 @@ export const BrandingSection: React.FC<SettingsSectionProps> = ({
                 },
               })
             }
-            className="w-10 h-10 rounded-xl cursor-pointer border border-border-control"
+            className="w-10 h-10 rounded-lg cursor-pointer border border-border-control"
           />
           <span className="font-mono font-bold text-fg">
             {formData.branding?.primaryColor || DEFAULT_PRIMARY_COLOR}

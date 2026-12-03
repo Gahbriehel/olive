@@ -8,8 +8,8 @@ interface OnboardingNoticeProps {
 /** Shown instead of the user directory to admins who may not browse it. */
 export function OnboardingNotice({ onInvite }: OnboardingNoticeProps) {
   return (
-    <div className="p-8 sm:p-12 text-center rounded-3xl bg-subtle border border-border space-y-4 shadow-sm my-4 animate-fade-in">
-      <div className="w-14 h-14 rounded-2xl bg-primary-soft text-primary-text flex items-center justify-center mx-auto">
+    <div className="p-8 sm:p-12 text-center rounded-xl bg-subtle border border-border space-y-4 shadow-sm my-4 animate-fade-in">
+      <div className="w-14 h-14 rounded-xl bg-primary-soft text-primary-text flex items-center justify-center mx-auto">
         <UserPlus className="w-7 h-7" aria-hidden="true" />
       </div>
       <div className="space-y-1.5 max-w-md mx-auto">

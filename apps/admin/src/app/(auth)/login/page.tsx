@@ -25,7 +25,7 @@ function PasswordResetBanner() {
   return (
     <div
       role="status"
-      className="mb-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-start gap-3 text-emerald-400 text-xs"
+      className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-start gap-3 text-emerald-400 text-xs"
     >
       <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
       <span>Password updated. Please log in with your new password.</span>
@@ -65,10 +65,10 @@ export default function LoginPage() {
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-cyan-600/15 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="w-full max-w-md bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 shadow-2xl relative z-10">
+      <div className="w-full max-w-md bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-xl p-8 shadow-2xl relative z-10">
         {/* Header Branding */}
         <div className="flex flex-col items-center text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-amber-500 p-0.5 shadow-lg shadow-amber-500/20 mb-4 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-xl bg-amber-500 p-0.5 shadow-lg shadow-amber-500/20 mb-4 flex items-center justify-center">
             <div className="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center">
               <Image
                 src="/icon-gold.png"
@@ -92,7 +92,7 @@ export default function LoginPage() {
 
         {/* Error Alert */}
         {(localError || error) && (
-          <div className="mb-6 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 text-rose-400 text-xs">
+          <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 text-rose-400 text-xs">
             <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
             <span>{localError || error}</span>
           </div>
@@ -112,7 +112,7 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@olive.church"
                 required
-                className="w-full bg-slate-950/60 border border-slate-800 focus:border-indigo-500 rounded-xl py-3 pl-10 pr-4 text-base text-slate-200 placeholder:text-slate-600 focus:outline-none transition-colors"
+                className="w-full bg-slate-950/60 border border-slate-800 focus:border-indigo-500 rounded-lg py-3 pl-10 pr-4 text-base text-slate-200 placeholder:text-slate-600 focus:outline-none transition-colors"
               />
             </div>
           </div>
@@ -129,7 +129,7 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
-                className="w-full bg-slate-950/60 border border-slate-800 focus:border-indigo-500 rounded-xl py-3 pl-10 pr-10 text-base text-slate-200 placeholder:text-slate-600 focus:outline-none transition-colors"
+                className="w-full bg-slate-950/60 border border-slate-800 focus:border-indigo-500 rounded-lg py-3 pl-10 pr-10 text-base text-slate-200 placeholder:text-slate-600 focus:outline-none transition-colors"
               />
               <button
                 type="button"
@@ -156,7 +156,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-xl transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 group disabled:opacity-50 cursor-pointer min-h-[48px]"
+            className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 group disabled:opacity-50 cursor-pointer min-h-[48px]"
           >
             {isLoading ? (
               <Spinner size="sm" className="text-white" />

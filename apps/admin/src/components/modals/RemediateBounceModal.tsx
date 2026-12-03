@@ -111,7 +111,7 @@ function RemediateBounceForm({
       noValidate
     >
       {/* Info Banner */}
-      <div className="p-3.5 rounded-xl bg-subtle border border-border-control space-y-2 text-xs">
+      <div className="p-3.5 rounded-lg bg-subtle border border-border-control space-y-2 text-xs">
         <div className="flex items-center justify-between">
           <span className="text-fg-muted">Current Failing Address:</span>
           <span className="font-mono font-semibold text-danger-text">
@@ -163,7 +163,7 @@ function RemediateBounceForm({
       />
 
       {/* Options */}
-      <div className="p-3 rounded-xl border border-border bg-surface space-y-2">
+      <div className="p-3 rounded-lg border border-border bg-surface space-y-2">
         <Controller
           name="resendOriginal"
           control={control}

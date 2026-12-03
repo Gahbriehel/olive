@@ -26,7 +26,7 @@ export function RecipientChips({
   if (items.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-2 p-3 rounded-xl bg-subtle border border-border">
+    <div className="flex flex-col gap-2 p-3 rounded-lg bg-subtle border border-border">
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold text-fg-secondary">
           Selected Recipients ({items.length})

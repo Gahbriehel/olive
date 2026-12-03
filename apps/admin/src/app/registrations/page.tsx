@@ -341,9 +341,9 @@ export default function RegistrationsPage() {
         {selectedRegistration && (
           <div className="space-y-6">
             {/* Header Badge Card */}
-            <div className="p-4 rounded-2xl bg-primary-soft border border-primary-border flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-primary-soft border border-primary-border flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-primary text-white font-bold text-base flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-primary text-white font-bold text-base flex items-center justify-center">
                   {getInitials(selectedRegistration.name)}
                 </div>
                 <div>

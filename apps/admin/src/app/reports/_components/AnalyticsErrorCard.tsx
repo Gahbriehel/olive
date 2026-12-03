@@ -13,7 +13,7 @@ export function AnalyticsErrorCard({
   onRetry,
 }: AnalyticsErrorCardProps) {
   return (
-    <div className="rounded-2xl border border-border bg-surface shadow-xs">
+    <div className="rounded-xl border border-border bg-surface shadow-xs">
       <ErrorState resource={resource} error={error} onRetry={onRetry} />
     </div>
   );

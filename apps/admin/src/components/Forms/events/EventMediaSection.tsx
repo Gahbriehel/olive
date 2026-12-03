@@ -66,7 +66,7 @@ export function EventMediaSection({
         />
 
         <div className="flex items-center gap-3">
-          <label className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-muted hover:bg-muted-strong cursor-pointer text-xs font-semibold text-fg-secondary transition-colors border border-border-control">
+          <label className="flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-muted hover:bg-muted-strong cursor-pointer text-xs font-semibold text-fg-secondary transition-colors border border-border-control">
             {isUploading ? (
               <Spinner size="sm" />
             ) : (
@@ -87,7 +87,7 @@ export function EventMediaSection({
         </div>
 
         {imageUrlValue && (
-          <div className="relative w-full h-36 rounded-xl overflow-hidden border border-border-control bg-subtle group mt-2">
+          <div className="relative w-full h-36 rounded-lg overflow-hidden border border-border-control bg-subtle group mt-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={imageUrlValue}

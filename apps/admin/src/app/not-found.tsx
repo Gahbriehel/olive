@@ -57,7 +57,7 @@ export default function AdminNotFound() {
         <div className="relative inline-block">
           <div className="absolute -inset-4 rounded-full bg-indigo-500/10 dark:bg-indigo-500/20 blur-xl animate-pulse" />
           <div className="relative flex flex-col items-center">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-primary-soft border border-primary-border text-primary-text flex items-center justify-center shadow-lg shadow-indigo-500/10 mb-4">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-primary-soft border border-primary-border text-primary-text flex items-center justify-center shadow-lg shadow-indigo-500/10 mb-4">
               <Compass className="w-8 h-8 sm:w-10 sm:h-10 animate-spin-slow" />
             </div>
 
@@ -89,14 +89,14 @@ export default function AdminNotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/dashboard"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-md shadow-indigo-500/20 active:scale-[0.98]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-md shadow-indigo-500/20 active:scale-[0.98]"
           >
             <LayoutDashboard className="w-4 h-4" />
             Return to Dashboard
           </Link>
           <button
             onClick={() => router.back()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-surface border border-border hover:bg-subtle text-fg-secondary font-semibold text-xs transition-all active:scale-[0.98]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-surface border border-border hover:bg-subtle text-fg-secondary font-semibold text-xs transition-all active:scale-[0.98]"
           >
             <ArrowLeft className="w-4 h-4" />
             Previous Page
@@ -115,10 +115,10 @@ export default function AdminNotFound() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group p-4 rounded-2xl bg-surface/90 border border-border hover:border-indigo-500/50 dark:hover:border-indigo-500/50 hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-3"
+                  className="group p-4 rounded-xl bg-surface/90 border border-border hover:border-indigo-500/50 dark:hover:border-indigo-500/50 hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-xl bg-primary-soft text-primary-text flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <div className="w-9 h-9 rounded-lg bg-primary-soft text-primary-text flex items-center justify-center group-hover:scale-110 transition-transform">
                       <Icon className="w-4 h-4" />
                     </div>
                     <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" />
@@ -138,7 +138,7 @@ export default function AdminNotFound() {
         </div>
 
         {/* Footer Hint */}
-        <div className="p-3.5 rounded-xl bg-slate-100/70 dark:bg-zinc-900/60 border border-border text-fg-muted text-2xs flex items-center justify-center gap-2">
+        <div className="p-3.5 rounded-lg bg-slate-100/70 dark:bg-zinc-900/60 border border-border text-fg-muted text-2xs flex items-center justify-center gap-2">
           <ShieldAlert className="w-4 h-4 text-indigo-500 shrink-0" />
           <span>
             If you believe this is a permission error, contact your Church Super

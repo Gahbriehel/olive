@@ -65,7 +65,7 @@ export function BirthdayMonthStrip({
     : describe(`All of ${selectedYear}`, yearTotal, yearCompleted);
 
   return (
-    <div className="rounded-2xl border border-border bg-surface/90 p-3.5 sm:p-5 shadow-xs space-y-3 min-w-0 max-w-full">
+    <div className="rounded-xl border border-border bg-surface/90 p-3.5 sm:p-5 shadow-xs space-y-3 min-w-0 max-w-full">
       <div className="flex items-start justify-between gap-x-4 gap-y-2 flex-wrap">
         <div className="flex items-center gap-2 min-w-0">
           <Sparkles className="w-4 h-4 shrink-0 text-primary-text" />

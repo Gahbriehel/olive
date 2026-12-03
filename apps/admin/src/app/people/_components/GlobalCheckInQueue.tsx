@@ -67,7 +67,7 @@ export function GlobalCheckInQueue({
   return (
     <div className="space-y-4">
       {/* Queue Toolbar */}
-      <div className="p-4 rounded-2xl bg-surface border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+      <div className="p-4 rounded-xl bg-surface border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
         <Tabs
           tabs={tabs}
           activeTab={activeQueueTab}
@@ -108,7 +108,7 @@ export function GlobalCheckInQueue({
           <p className="text-xs">Loading care queue tasks...</p>
         </div>
       ) : checkIns.length === 0 ? (
-        <div className="p-12 text-center bg-surface border border-border rounded-2xl space-y-3">
+        <div className="p-12 text-center bg-surface border border-border rounded-xl space-y-3">
           <div className="w-12 h-12 rounded-full bg-success-soft text-success-text flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-6 h-6" />
           </div>
@@ -135,7 +135,7 @@ export function GlobalCheckInQueue({
             return (
               <div
                 key={task.id}
-                className="p-4 rounded-2xl bg-surface border border-border hover:border-primary/40 transition-colors space-y-3 flex flex-col justify-between shadow-xs"
+                className="p-4 rounded-xl bg-surface border border-border hover:border-primary/40 transition-colors space-y-3 flex flex-col justify-between shadow-xs"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
@@ -176,7 +176,7 @@ export function GlobalCheckInQueue({
                   </div>
 
                   {task.notes && (
-                    <div className="p-3 rounded-xl bg-subtle border border-border-subtle text-xs text-fg space-y-1">
+                    <div className="p-3 rounded-lg bg-subtle border border-border-subtle text-xs text-fg space-y-1">
                       <div className="flex items-center gap-1 text-2xs font-semibold text-fg-muted">
                         <FileText className="w-3 h-3" />
                         Care Concern / Instructions:

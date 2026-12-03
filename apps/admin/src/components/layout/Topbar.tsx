@@ -40,10 +40,10 @@ const getInitials = (firstName?: string, lastName?: string, email?: string) => {
 };
 
 const iconButton =
-  "flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-fg-secondary transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50";
+  "flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-fg-secondary transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50";
 
 const menuPanel =
-  "z-50 rounded-2xl border border-border bg-surface p-2 shadow-xl transition duration-100 ease-out [--anchor-gap:8px] focus:outline-none data-closed:scale-95 data-closed:opacity-0";
+  "z-50 rounded-xl border border-border bg-surface p-2 shadow-xl transition duration-100 ease-out [--anchor-gap:8px] focus:outline-none data-closed:scale-95 data-closed:opacity-0";
 
 const menuItem =
   "flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-fg-secondary data-focus:bg-muted";
@@ -96,7 +96,7 @@ export const Topbar: React.FC = () => {
           >
             <ListboxButton
               aria-label="Active event"
-              className="flex min-h-[38px] min-w-0 cursor-pointer items-center gap-1.5 rounded-xl border border-border bg-subtle px-2 py-1 text-xs font-semibold text-fg transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 sm:gap-2 sm:px-3 sm:py-1.5"
+              className="flex min-h-10 min-w-0 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-subtle px-2 py-1 text-xs font-medium text-fg transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 sm:gap-2 sm:px-3 sm:py-1.5"
             >
               <Calendar className="h-4 w-4 shrink-0 text-primary-text" />
               <span className="max-w-[110px] truncate sm:max-w-[200px]">
@@ -143,7 +143,7 @@ export const Topbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsSearchOpen(true)}
-            className="flex min-h-[40px] w-full cursor-pointer items-center justify-between rounded-xl border border-transparent bg-muted px-3.5 py-2 text-xs text-fg-muted transition-all hover:border-border-control hover:text-fg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            className="flex min-h-10 w-full cursor-pointer items-center justify-between rounded-lg border border-transparent bg-muted px-3.5 py-2 text-xs text-fg-muted transition-all hover:border-border-control hover:text-fg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <span className="flex items-center gap-2">
               <Search className="h-4 w-4 text-fg-subtle" />
@@ -185,13 +185,13 @@ export const Topbar: React.FC = () => {
           <Menu>
             <MenuButton
               aria-label="Account menu"
-              className="flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl p-1 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 sm:p-1.5"
+              className="flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg p-1 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 sm:p-1.5"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary text-xs font-bold text-white shadow-sm">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-semibold text-white shadow-sm">
                 {userInitials}
               </span>
               <span className="hidden text-left sm:block">
-                <span className="block max-w-[120px] truncate text-xs font-semibold leading-tight text-fg">
+                <span className="block max-w-[120px] truncate text-xs font-medium leading-tight text-fg">
                   {displayName}
                 </span>
                 <span className="block text-2xs font-medium text-primary-text">

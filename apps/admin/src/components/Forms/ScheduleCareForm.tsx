@@ -62,9 +62,9 @@ export const ScheduleCareForm: React.FC<ScheduleCareFormProps> = ({
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
       {/* Member Profile Summary */}
-      <div className="p-3.5 rounded-2xl bg-warning-soft border border-warning-border flex items-center justify-between">
+      <div className="p-3.5 rounded-xl bg-warning-soft border border-warning-border flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-warning-text text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-lg bg-warning-text text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
             {getInitials(person.name)}
           </div>
           <div>

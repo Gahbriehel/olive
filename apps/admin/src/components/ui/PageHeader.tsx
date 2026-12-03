@@ -29,12 +29,12 @@ export function PageHeader({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-3">
           {Icon && (
-            <div className="shrink-0 rounded-xl border border-primary-border bg-primary-soft p-2 text-primary-text">
+            <div className="shrink-0 rounded-lg border border-primary-border bg-primary-soft p-2 text-primary-text">
               <Icon className="h-5 w-5" aria-hidden="true" />
             </div>
           )}
           <div className="min-w-0">
-            <h1 className="truncate text-xl font-bold tracking-tight text-fg sm:text-2xl">
+            <h1 className="truncate text-xl font-semibold tracking-tight text-fg sm:text-2xl">
               {title}
             </h1>
             {description && (

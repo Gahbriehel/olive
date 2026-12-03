@@ -72,7 +72,7 @@ export function InfoTip({
           sideOffset={6}
           align="start"
           collisionPadding={16}
-          className="z-50 max-w-xs space-y-1 rounded-xl border border-border bg-surface p-3 text-xs font-normal text-fg-secondary shadow-xl focus:outline-none"
+          className="z-50 max-w-xs space-y-1 rounded-lg border border-border bg-surface p-3 text-xs font-normal text-fg-secondary shadow-xl focus:outline-none"
         >
           {title && <p className="font-semibold text-fg">{title}</p>}
           <div className="leading-relaxed">{children}</div>

@@ -20,7 +20,7 @@ export function ScanStatus({
       {result && (
         <div
           role="status"
-          className="p-3 rounded-xl bg-success-soft border border-success-border text-success-text font-bold flex items-center justify-between animate-fade-in"
+          className="p-3 rounded-lg bg-success-soft border border-success-border text-success-text font-bold flex items-center justify-between animate-fade-in"
         >
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-success-text shrink-0" />
@@ -40,7 +40,7 @@ export function ScanStatus({
       {error && (
         <div
           role="alert"
-          className="p-3 rounded-xl bg-warning-soft border border-warning-border text-warning-text font-medium flex items-center gap-2 animate-fade-in"
+          className="p-3 rounded-lg bg-warning-soft border border-warning-border text-warning-text font-medium flex items-center gap-2 animate-fade-in"
         >
           <AlertCircle className="w-5 h-5 text-warning-text shrink-0" />
           <span>{error}</span>

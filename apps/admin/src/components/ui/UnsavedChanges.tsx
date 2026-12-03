@@ -113,8 +113,8 @@ function DiscardChangesDialog({
     <Dialog open={open} onClose={onKeepEditing} className="relative z-[60]">
       <div className="fixed inset-0 bg-overlay" aria-hidden="true" />
       <div className="fixed inset-0 flex items-center justify-center p-4">
-        <DialogPanel className="w-full max-w-sm rounded-2xl border border-border bg-surface p-6 text-center shadow-2xl">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-warning-soft text-warning-text">
+        <DialogPanel className="w-full max-w-sm rounded-xl border border-border bg-surface p-6 text-center shadow-2xl">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-warning-soft text-warning-text">
             <AlertTriangle className="h-6 w-6" aria-hidden="true" />
           </div>
           <DialogTitle className="text-base font-bold text-fg">

@@ -66,14 +66,14 @@ export function GameCard({
         </CardHeader>
 
         <CardContent className="space-y-3 pt-1 text-xs">
-          <div className="p-3 rounded-xl bg-subtle space-y-1.5">
+          <div className="p-3 rounded-lg bg-subtle space-y-1.5">
             <p className="font-bold text-fg-secondary">Tournament Results</p>
             {hasScores ? (
               <div className="grid grid-cols-2 gap-2 mt-1">
                 {game.scores.map((s) => (
                   <div
                     key={s.teamId}
-                    className="flex items-center justify-between p-1.5 rounded-xl bg-surface-raised border border-border-subtle font-semibold"
+                    className="flex items-center justify-between p-1.5 rounded-lg bg-surface-raised border border-border-subtle font-semibold"
                   >
                     <div className="flex items-center gap-1.5 min-w-0">
                       {s.teamColor && (

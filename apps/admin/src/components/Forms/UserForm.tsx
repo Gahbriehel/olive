@@ -193,7 +193,7 @@ export const UserForm: React.FC<UserFormProps> = ({
             <label className="block text-xs font-semibold text-fg-secondary mb-1.5">
               Account Status
             </label>
-            <div className="flex items-center justify-between px-3.5 py-2.5 bg-subtle border border-border rounded-xl">
+            <div className="flex items-center justify-between px-3.5 py-2.5 bg-subtle border border-border rounded-lg">
               <div className="flex items-center gap-2">
                 <StatusBadge status={initialValues?.status || "Active"} />
               </div>

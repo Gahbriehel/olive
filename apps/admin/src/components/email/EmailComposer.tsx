@@ -272,7 +272,7 @@ function ImageField({
       {upload && (
         <>
           <div className="flex items-center gap-3">
-            <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-muted hover:bg-muted-strong cursor-pointer text-xs font-semibold text-fg-secondary transition-colors">
+            <label className="flex items-center gap-2 px-3 py-2 rounded-lg bg-muted hover:bg-muted-strong cursor-pointer text-xs font-semibold text-fg-secondary transition-colors">
               {isUploadingFlyer ? (
                 <Spinner size="sm" />
               ) : (
@@ -292,7 +292,7 @@ function ImageField({
           </div>
 
           {field.value && (
-            <div className="relative w-full h-36 rounded-xl overflow-hidden border border-border-control bg-subtle">
+            <div className="relative w-full h-36 rounded-lg overflow-hidden border border-border-control bg-subtle">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={field.value}

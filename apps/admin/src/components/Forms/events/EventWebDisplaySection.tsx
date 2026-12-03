@@ -96,7 +96,7 @@ export function EventWebDisplaySection({
           <button
             type="button"
             onClick={handleAddHighlight}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary-soft text-primary-text hover:bg-primary-soft transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary-soft text-primary-text hover:bg-primary-soft transition-colors cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Highlight</span>
@@ -104,7 +104,7 @@ export function EventWebDisplaySection({
         </div>
 
         {highlights.length === 0 ? (
-          <div className="p-4 text-center text-xs text-fg-subtle bg-subtle rounded-xl border border-dashed border-border-control">
+          <div className="p-4 text-center text-xs text-fg-subtle bg-subtle rounded-lg border border-dashed border-border-control">
             No program highlights added yet. Click &quot;Add Highlight&quot; to
             define attendee takeaways.
           </div>
@@ -123,12 +123,12 @@ export function EventWebDisplaySection({
                   value={item}
                   onChange={(e) => handleUpdateHighlight(idx, e.target.value)}
                   placeholder="e.g. Midnight Intercession & Anointing"
-                  className="flex-1 px-3 py-2 rounded-xl border border-border-control bg-surface-raised text-base text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  className="flex-1 px-3 py-2 rounded-lg border border-border-control bg-surface-raised text-base text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
                 <button
                   type="button"
                   onClick={() => handleRemoveHighlight(idx)}
-                  className="p-2 rounded-xl text-fg-subtle hover:text-danger-text hover:bg-danger-soft transition-colors cursor-pointer"
+                  className="p-2 rounded-lg text-fg-subtle hover:text-danger-text hover:bg-danger-soft transition-colors cursor-pointer"
                   title="Remove Highlight"
                 >
                   <Trash2 className="w-4 h-4" />

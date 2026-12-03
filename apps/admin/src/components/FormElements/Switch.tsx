@@ -62,7 +62,7 @@ export function Switch({
     <div className={clsx("flex w-full flex-col gap-1.5", className)}>
       <div
         className={clsx(
-          "flex items-center justify-between rounded-2xl border p-3.5 transition-colors",
+          "flex items-center justify-between rounded-xl border p-3.5 transition-colors",
           "bg-subtle",
           error ? "border-danger" : "border-border-control",
           disabled && "cursor-not-allowed opacity-60",

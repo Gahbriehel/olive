@@ -204,7 +204,12 @@ Tokens are defined once in `apps/admin/src/app/globals.css`. The values live in 
 | | `text-fg-muted` | descriptions, meta text. This is **the lowest contrast allowed for text**. |
 | | `text-fg-subtle` | icons, placeholders, disabled states. Not for text the user must read. |
 | Accents | `primary`, `success`, `danger`, `warning`, `info` | Each comes in five forms: `bg-{a}` (solid fill), `hover:bg-{a}-hover`, `bg-{a}-soft` (tint), `border-{a}-border`, and `text-{a}-text` (readable on a surface or tint, passes WCAG AA). |
-| Type | `text-2xs` (11px) | smallest size allowed; `text-xs` is the default for dense UI |
+| Type | `font-sans` | Inter, loaded with `next/font` in `app/layout.tsx` |
+| | `text-xs` (13px) | the default for dense UI (tables, nav, labels). Overridden from Tailwind's 12px in `globals.css`. |
+| | `text-2xs` (12px) | captions, badges, `kbd`. The smallest size allowed. |
+| Shape | `rounded-lg` (8px) | buttons, inputs, tabs, nav items, small chips |
+| | `rounded-xl` (12px) | cards, tables, menus, modals. Don't use `rounded-2xl` or larger. |
+| Control height | `h-10` / `min-h-10` (40px) | default buttons, inputs, selects and the table search, so controls in one row line up. `sm` buttons are 32px. |
 
 **Rules:**
 - No raw Tailwind palette classes (`slate-*`, `indigo-*`, ...). No hex values or arbitrary text sizes in components.

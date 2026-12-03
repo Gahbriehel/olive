@@ -45,7 +45,7 @@ export const ConfessionsTable: React.FC<Props> = ({
   };
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+    <div className="overflow-x-auto rounded-lg border border-border bg-surface">
       <table
         className="w-full min-w-[820px] text-left text-sm"
         aria-busy={busy}

@@ -85,7 +85,7 @@ const Form: React.FC<{
           </Button>
         </div>
         {slots.length === 0 && (
-          <p className="rounded-xl border border-dashed border-border p-4 text-center text-xs text-fg-muted">
+          <p className="rounded-lg border border-dashed border-border p-4 text-center text-xs text-fg-muted">
             No slots. Members won&apos;t receive encouragement pushes.
           </p>
         )}
@@ -100,7 +100,7 @@ const Form: React.FC<{
                 id={`slot-day-${i}`}
                 value={s.day}
                 onChange={(e) => patch(i, { day: Number(e.target.value) })}
-                className="h-10 rounded-xl border border-border-control bg-surface px-3 text-sm text-fg"
+                className="h-10 rounded-lg border border-border-control bg-surface px-3 text-sm text-fg"
               >
                 {DAY_LABELS.map((d, n) => (
                   <option key={d} value={n}>

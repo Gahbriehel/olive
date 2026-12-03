@@ -374,7 +374,7 @@ export default function PeoplePage() {
 
       {/* When in Care Queue view, allow toggling between outreach task cards and table */}
       {isCareQueueActive && (
-        <div className="flex items-center justify-between p-3 rounded-2xl bg-subtle border border-border">
+        <div className="flex items-center justify-between p-3 rounded-xl bg-subtle border border-border">
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-fg">
               Pastoral Care View:

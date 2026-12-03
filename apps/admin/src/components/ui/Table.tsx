@@ -196,13 +196,13 @@ export function Table<TData, TValue>({
           {enableSearch && (
             <div className="flex items-center gap-3 sm:ml-auto">
               <div className="relative w-full sm:w-72">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-fg-subtle" />
                 <Input
                   type="text"
+                  leftIcon={<Search className="w-4 h-4" />}
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder={searchPlaceholder}
-                  className="pl-9 text-base h-9 bg-surface border-border focus:border-primary"
+                  className="text-base sm:text-sm h-10 min-h-10 bg-surface border-border focus:border-primary"
                 />
               </div>
               {searchInput && (
@@ -222,10 +222,10 @@ export function Table<TData, TValue>({
       )}
 
       {/* Table Structure */}
-      <div className="rounded-2xl border border-border bg-surface overflow-hidden shadow-sm">
+      <div className="rounded-xl border border-border bg-surface overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-subtle text-fg-muted font-semibold border-b border-border select-none">
+            <thead className="bg-subtle text-fg-muted font-medium border-b border-border select-none">
               {table.getHeaderGroups().map((headerGroup) => (
                 <tr key={headerGroup.id}>
                   {headerGroup.headers.map((header) => {
@@ -235,7 +235,7 @@ export function Table<TData, TValue>({
                     return (
                       <th
                         key={header.id}
-                        className={`p-3.5 ${
+                        className={`p-3.5 whitespace-nowrap ${
                           canSort
                             ? "cursor-pointer hover:bg-muted transition-colors"
                             : ""

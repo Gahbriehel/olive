@@ -33,7 +33,7 @@ export function EventNotFound({
       {isLoading ? (
         <SkeletonCardGrid count={4} />
       ) : (
-        <div className="rounded-2xl border border-border bg-surface">
+        <div className="rounded-xl border border-border bg-surface">
           {isError ? (
             <ErrorState resource="this event" error={error} onRetry={onRetry} />
           ) : (

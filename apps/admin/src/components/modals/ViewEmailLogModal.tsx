@@ -45,7 +45,7 @@ export const ViewEmailLogModal: React.FC<ViewEmailLogModalProps> = ({
     >
       <div className="space-y-5 pb-4">
         {/* Status & Timing Overview */}
-        <div className="p-4 rounded-2xl bg-subtle border border-border space-y-3">
+        <div className="p-4 rounded-xl bg-subtle border border-border space-y-3">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-fg-muted">
@@ -91,7 +91,7 @@ export const ViewEmailLogModal: React.FC<ViewEmailLogModalProps> = ({
           <h4 className="text-xs font-bold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
             <User className="w-3.5 h-3.5 text-fg-subtle" /> Recipient Details
           </h4>
-          <div className="p-3.5 rounded-xl border border-border bg-surface space-y-2 text-xs">
+          <div className="p-3.5 rounded-lg border border-border bg-surface space-y-2 text-xs">
             <div className="flex items-center justify-between">
               <span className="text-fg-muted">Name:</span>
               <span className="font-semibold text-fg">
@@ -119,7 +119,7 @@ export const ViewEmailLogModal: React.FC<ViewEmailLogModalProps> = ({
           <h4 className="text-xs font-bold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
             <Send className="w-3.5 h-3.5 text-fg-subtle" /> Sender Information
           </h4>
-          <div className="p-3.5 rounded-xl border border-border bg-surface space-y-2 text-xs">
+          <div className="p-3.5 rounded-lg border border-border bg-surface space-y-2 text-xs">
             {log.sentBy ? (
               <>
                 <div className="flex items-center justify-between">
@@ -149,7 +149,7 @@ export const ViewEmailLogModal: React.FC<ViewEmailLogModalProps> = ({
           <h4 className="text-xs font-bold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
             <FileText className="w-3.5 h-3.5 text-fg-subtle" /> Email Content
           </h4>
-          <div className="p-3.5 rounded-xl border border-border bg-surface space-y-3 text-xs">
+          <div className="p-3.5 rounded-lg border border-border bg-surface space-y-3 text-xs">
             <div>
               <span className="text-2xs uppercase font-bold text-fg-muted block mb-0.5">
                 Subject
@@ -211,7 +211,7 @@ export const ViewEmailLogModal: React.FC<ViewEmailLogModalProps> = ({
             <h4 className="text-xs font-bold uppercase tracking-wider text-fg-muted flex items-center gap-1.5">
               <Hash className="w-3.5 h-3.5 text-fg-subtle" /> Associated Context
             </h4>
-            <div className="p-3.5 rounded-xl border border-border bg-surface space-y-2 text-xs">
+            <div className="p-3.5 rounded-lg border border-border bg-surface space-y-2 text-xs">
               {log.context.personId && (
                 <div className="flex items-center justify-between">
                   <span className="text-fg-muted">Person ID:</span>
@@ -249,7 +249,7 @@ export const ViewEmailLogModal: React.FC<ViewEmailLogModalProps> = ({
             <h4 className="text-xs font-bold uppercase tracking-wider text-danger-text flex items-center gap-1.5">
               <ShieldAlert className="w-3.5 h-3.5" /> Bounce Classification
             </h4>
-            <div className="p-3.5 rounded-xl border border-danger-border bg-danger-soft space-y-2 text-xs">
+            <div className="p-3.5 rounded-lg border border-danger-border bg-danger-soft space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-danger-text">Type:</span>
                 <span className="font-semibold text-danger-text">

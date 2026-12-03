@@ -14,7 +14,7 @@ export function GamesEmptyState({
   onCreate,
 }: GamesEmptyStateProps) {
   return (
-    <div className="bg-surface rounded-2xl border border-border">
+    <div className="bg-surface rounded-xl border border-border">
       {search ? (
         <EmptyState
           icon={SearchX}

@@ -260,7 +260,7 @@ export function RegistrantsEmailComposer({
         }
         notice={
           sendToAll && (
-            <div className="p-3.5 rounded-2xl bg-primary-soft border border-primary-border text-xs text-fg flex flex-col gap-1.5">
+            <div className="p-3.5 rounded-xl bg-primary-soft border border-primary-border text-xs text-fg flex flex-col gap-1.5">
               <div className="flex items-center gap-2 font-semibold">
                 <Users className="w-4 h-4 text-primary-text shrink-0" />
                 <span>Target: All Event Registrants</span>

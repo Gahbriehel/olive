@@ -80,7 +80,7 @@ export const DepartmentRosterDrawer: React.FC<DepartmentRosterDrawerProps> = ({
         ) : department ? (
           <div className="space-y-6">
             {/* Header info */}
-            <div className="p-4 rounded-2xl bg-primary-soft border border-primary-border space-y-2">
+            <div className="p-4 rounded-xl bg-primary-soft border border-primary-border space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-sm text-fg flex items-center gap-2">
                   <Shield className="w-4 h-4 text-primary" />
@@ -131,7 +131,7 @@ export const DepartmentRosterDrawer: React.FC<DepartmentRosterDrawerProps> = ({
                   return (
                     <div
                       key={membership.id || person.id}
-                      className="p-3.5 rounded-xl bg-subtle border border-border flex items-center justify-between gap-3 group hover:border-primary/40 transition-colors"
+                      className="p-3.5 rounded-lg bg-subtle border border-border flex items-center justify-between gap-3 group hover:border-primary/40 transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-9 h-9 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center shrink-0">

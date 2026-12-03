@@ -59,7 +59,7 @@ export const Modal: React.FC<ModalProps> = ({
         <DialogPanel
           transition
           className={clsx(
-            "flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl transition duration-200 ease-out data-closed:scale-95 data-closed:opacity-0",
+            "flex max-h-[90vh] w-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-2xl transition duration-200 ease-out data-closed:scale-95 data-closed:opacity-0",
             maxWs[maxWidth],
           )}
         >

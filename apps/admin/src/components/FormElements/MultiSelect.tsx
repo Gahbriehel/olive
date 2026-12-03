@@ -267,7 +267,7 @@ export function MultiSelect({
 
             <ComboboxOptions
               transition
-              className="absolute top-full z-20 mt-1 max-h-60 w-full overflow-auto rounded-xl bg-surface-raised py-1 text-sm shadow-lg ring-1 ring-border-control transition duration-100 ease-in focus:outline-none data-[closed]:opacity-0"
+              className="absolute top-full z-20 mt-1 max-h-60 w-full overflow-auto rounded-lg bg-surface-raised py-1 text-sm shadow-lg ring-1 ring-border-control transition duration-100 ease-in focus:outline-none data-[closed]:opacity-0"
             >
               {queryHook && queryResult?.data && (
                 <SelectPagination

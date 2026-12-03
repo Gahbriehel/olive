@@ -92,7 +92,7 @@ export function ConfirmActionModal({
       <div className="flex flex-col items-center gap-4 p-2 text-center">
         {/* Icon */}
         <div
-          className={`flex h-14 w-14 items-center justify-center rounded-2xl ${
+          className={`flex h-14 w-14 items-center justify-center rounded-xl ${
             isDestructive ? "bg-danger-soft" : "bg-primary-soft"
           }`}
         >
@@ -117,7 +117,7 @@ export function ConfirmActionModal({
         {error && (
           <p
             role="alert"
-            className="w-full rounded-xl border border-danger-border bg-danger-soft px-3 py-2 text-xs font-medium text-danger-text"
+            className="w-full rounded-lg border border-danger-border bg-danger-soft px-3 py-2 text-xs font-medium text-danger-text"
           >
             {error}
           </p>

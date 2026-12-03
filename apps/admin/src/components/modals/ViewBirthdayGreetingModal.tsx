@@ -81,9 +81,9 @@ export const ViewBirthdayGreetingModal: React.FC<
     >
       <div className="space-y-5">
         {/* Header Profile Card */}
-        <div className="p-4 rounded-2xl bg-primary-soft border border-primary-border flex items-center justify-between gap-3">
+        <div className="p-4 rounded-xl bg-primary-soft border border-primary-border flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-12 h-12 rounded-2xl bg-primary text-white font-bold text-base flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-12 h-12 rounded-xl bg-primary text-white font-bold text-base flex items-center justify-center shrink-0 shadow-xs">
               {initials || <Cake className="w-5 h-5" />}
             </div>
             <div className="min-w-0">
@@ -107,7 +107,7 @@ export const ViewBirthdayGreetingModal: React.FC<
 
         {/* WhatsApp Delivery Audit Card */}
         {whatsappGreeting && (
-          <div className="rounded-xl border border-success-border bg-success-soft p-3.5 space-y-2">
+          <div className="rounded-lg border border-success-border bg-success-soft p-3.5 space-y-2">
             <div className="flex items-center gap-2 text-xs font-semibold text-success-text">
               <WhatsAppIcon className="w-4 h-4 text-success-text shrink-0" />
               <span>WhatsApp Birthday Greeting Delivered</span>
@@ -150,7 +150,7 @@ export const ViewBirthdayGreetingModal: React.FC<
 
         {/* Email Delivery Audit Status Card */}
         {greeting && (
-          <div className="rounded-xl border border-success-border bg-success-soft p-3.5 space-y-2">
+          <div className="rounded-lg border border-success-border bg-success-soft p-3.5 space-y-2">
             <div className="flex items-center gap-2 text-xs font-semibold text-success-text">
               <MailCheck className="w-4 h-4 text-success-text shrink-0" />
               <span>Email Greeting Successfully Delivered</span>
@@ -178,7 +178,7 @@ export const ViewBirthdayGreetingModal: React.FC<
 
         {/* Member Contact Details Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="p-3 rounded-xl bg-subtle border border-border">
+          <div className="p-3 rounded-lg bg-subtle border border-border">
             <p className="text-2xs text-fg-muted font-bold uppercase tracking-wider flex items-center gap-1 mb-1">
               <Mail className="w-3 h-3 text-fg-subtle" />
               Email Address
@@ -194,7 +194,7 @@ export const ViewBirthdayGreetingModal: React.FC<
             )}
           </div>
 
-          <div className="p-3 rounded-xl bg-subtle border border-border">
+          <div className="p-3 rounded-lg bg-subtle border border-border">
             <p className="text-2xs text-fg-muted font-bold uppercase tracking-wider flex items-center gap-1 mb-1">
               <Phone className="w-3 h-3 text-fg-subtle" />
               Phone Number
@@ -206,7 +206,7 @@ export const ViewBirthdayGreetingModal: React.FC<
             )}
           </div>
 
-          <div className="p-3 rounded-xl bg-subtle border border-border col-span-1 sm:col-span-2">
+          <div className="p-3 rounded-lg bg-subtle border border-border col-span-1 sm:col-span-2">
             <p className="text-2xs text-fg-muted font-bold uppercase tracking-wider flex items-center gap-1 mb-1">
               <Calendar className="w-3 h-3 text-fg-subtle" />
               Birthday Date
@@ -219,7 +219,7 @@ export const ViewBirthdayGreetingModal: React.FC<
 
         {/* Sent Greeting Message Card */}
         {greeting ? (
-          <div className="space-y-4 rounded-xl border border-border bg-subtle p-4">
+          <div className="space-y-4 rounded-lg border border-border bg-subtle p-4">
             {/* Subject */}
             <div>
               <label className="text-2xs font-bold uppercase tracking-wider text-fg-subtle">

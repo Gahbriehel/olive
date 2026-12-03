@@ -23,12 +23,12 @@ export function EventGamesTab({ data }: EventGamesTabProps) {
       isEmpty={games.length === 0}
       resource="games"
       loading={
-        <div className="rounded-2xl border border-border bg-surface p-4">
+        <div className="rounded-xl border border-border bg-surface p-4">
           <SkeletonList rows={3} />
         </div>
       }
       empty={
-        <div className="rounded-2xl border border-border bg-surface">
+        <div className="rounded-xl border border-border bg-surface">
           <EmptyState
             icon={Gamepad2}
             title="No games yet"

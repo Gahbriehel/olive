@@ -34,7 +34,7 @@ const ReactQuill = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-[200px] w-full animate-pulse rounded-xl bg-muted" />
+      <div className="h-[200px] w-full animate-pulse rounded-lg bg-muted" />
     ),
   },
 );
@@ -136,7 +136,7 @@ export const RichTextEditor = forwardRef<ReactQuillType, RichTextEditorProps>(
       >
         <div
           className={cn(
-            "rich-text-editor-container min-h-[250px] w-full overflow-hidden rounded-xl border bg-surface transition-colors",
+            "rich-text-editor-container min-h-[250px] w-full overflow-hidden rounded-lg border bg-surface transition-colors",
             "focus-within:ring-2",
             error
               ? "border-danger focus-within:border-danger focus-within:ring-danger/30"

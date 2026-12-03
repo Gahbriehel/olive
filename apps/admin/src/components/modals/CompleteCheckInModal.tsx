@@ -64,7 +64,7 @@ export const CompleteCheckInModal: React.FC<CompleteCheckInModalProps> = ({
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* Scheduled Task Context Card */}
-        <div className="p-4 rounded-xl bg-subtle border border-border space-y-3">
+        <div className="p-4 rounded-lg bg-subtle border border-border space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
               <CheckInReasonBadge reason={checkIn.reason} size="sm" />

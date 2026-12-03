@@ -62,7 +62,7 @@ function PodiumSpot({
     <div
       className={cn(
         // Mobile: a ranked row. sm+: a podium column standing on its pedestal.
-        "flex items-center gap-3 rounded-2xl border border-border bg-surface p-3",
+        "flex items-center gap-3 rounded-xl border border-border bg-surface p-3",
         "sm:flex-col sm:gap-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0",
         style.order,
       )}
@@ -75,7 +75,7 @@ function PodiumSpot({
       )}
       <div
         className={cn(
-          "shrink-0 rounded-2xl text-white font-black flex items-center justify-center sm:mb-2",
+          "shrink-0 rounded-xl text-white font-black flex items-center justify-center sm:mb-2",
           style.avatar,
         )}
         style={{ backgroundColor: entry.colorHex }}
@@ -97,8 +97,8 @@ function PodiumSpot({
       </div>
       <div
         className={cn(
-          "shrink-0 flex items-center justify-center font-black rounded-xl px-3 py-1.5 text-sm",
-          "sm:w-full sm:mt-2 sm:px-0 sm:py-0 sm:rounded-b-none sm:rounded-t-2xl",
+          "shrink-0 flex items-center justify-center font-black rounded-lg px-3 py-1.5 text-sm",
+          "sm:w-full sm:mt-2 sm:px-0 sm:py-0 sm:rounded-b-none sm:rounded-t-xl",
           style.pedestal,
         )}
       >
@@ -127,11 +127,11 @@ export function LeaderboardSkeleton() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 sm:items-end sm:pt-4 max-w-2xl mx-auto w-full">
         {(["sm:h-36", "sm:h-48", "sm:h-28"] as const).map((h, i) => (
           <div key={i} className="flex items-center gap-3 sm:flex-col sm:gap-2">
-            <Skeleton className="h-10 w-10 rounded-2xl sm:h-12 sm:w-12" />
+            <Skeleton className="h-10 w-10 rounded-xl sm:h-12 sm:w-12" />
             <Skeleton className="h-3.5 flex-1 sm:w-2/3 sm:flex-none" />
             <Skeleton
               className={cn(
-                "h-8 w-12 rounded-xl sm:w-full sm:rounded-b-none sm:rounded-t-2xl",
+                "h-8 w-12 rounded-lg sm:w-full sm:rounded-b-none sm:rounded-t-xl",
                 h,
               )}
             />
@@ -140,7 +140,7 @@ export function LeaderboardSkeleton() {
       </div>
       <div className="space-y-3">
         {Array.from({ length: 4 }, (_, i) => (
-          <Skeleton key={i} className="h-16 w-full rounded-2xl" />
+          <Skeleton key={i} className="h-16 w-full rounded-xl" />
         ))}
       </div>
     </div>

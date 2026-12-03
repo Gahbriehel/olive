@@ -8,7 +8,7 @@ export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 }) => (
   <div
     className={cn(
-      "bg-surface border border-border rounded-2xl shadow-sm transition-all duration-200",
+      "bg-surface border border-border rounded-xl shadow-sm transition-all duration-200",
       className,
     )}
     {...props}

@@ -54,7 +54,7 @@ export const PersonPastoralCareTab: React.FC<PersonPastoralCareTabProps> = ({
   return (
     <div className="space-y-5 text-xs">
       {/* Action Header */}
-      <div className="p-4 rounded-xl bg-subtle border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-4 rounded-lg bg-subtle border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <p className="font-bold text-fg flex items-center gap-1.5 text-xs">
             <HeartHandshake className="w-4 h-4 text-primary" />
@@ -103,7 +103,7 @@ export const PersonPastoralCareTab: React.FC<PersonPastoralCareTabProps> = ({
             {scheduledTasks.map((task) => (
               <div
                 key={task.id}
-                className="p-3.5 rounded-xl bg-warning-soft border border-warning-border space-y-3"
+                className="p-3.5 rounded-lg bg-warning-soft border border-warning-border space-y-3"
               >
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
@@ -196,7 +196,7 @@ export const PersonPastoralCareTab: React.FC<PersonPastoralCareTabProps> = ({
             {completedHistory.map((item) => (
               <div
                 key={item.id}
-                className="p-3.5 rounded-xl bg-card border border-border space-y-2.5 shadow-xs"
+                className="p-3.5 rounded-lg bg-card border border-border space-y-2.5 shadow-xs"
               >
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
@@ -263,7 +263,7 @@ export const PersonPastoralCareTab: React.FC<PersonPastoralCareTabProps> = ({
             ))}
           </div>
         ) : scheduledTasks.length === 0 ? (
-          <div className="p-8 text-center bg-subtle border border-border-subtle rounded-2xl space-y-2">
+          <div className="p-8 text-center bg-subtle border border-border-subtle rounded-xl space-y-2">
             <div className="w-10 h-10 rounded-full bg-success-soft text-success-text flex items-center justify-center mx-auto">
               <HeartHandshake className="w-5 h-5" />
             </div>

@@ -266,7 +266,7 @@ export function ContactTable({ type }: ContactTableProps): JSX.Element {
           selectedContact?.email ? (
             <a
               href={`mailto:${selectedContact.email}`}
-              className="inline-flex h-10 items-center justify-center rounded-xl border border-primary bg-primary px-4 text-sm font-semibold text-white shadow-xs transition-colors hover:border-primary-hover hover:bg-primary-hover"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-primary bg-primary px-4 text-sm font-semibold text-white shadow-xs transition-colors hover:border-primary-hover hover:bg-primary-hover"
             >
               Reply via Email
             </a>
@@ -279,8 +279,8 @@ export function ContactTable({ type }: ContactTableProps): JSX.Element {
         {selectedContact && (
           <div className="flex flex-col gap-6 pt-2">
             {/* Header Avatar & Sender Info */}
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-subtle border border-border">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-white font-bold text-lg shadow-sm">
+            <div className="flex items-center gap-4 p-4 rounded-xl bg-subtle border border-border">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-white font-bold text-lg shadow-sm">
                 {selectedContact.name
                   ? selectedContact.name.charAt(0).toUpperCase()
                   : "?"}
@@ -307,7 +307,7 @@ export function ContactTable({ type }: ContactTableProps): JSX.Element {
 
             {/* Contact Meta Details Grid */}
             <div className="grid grid-cols-1 gap-3">
-              <div className="flex items-center gap-3 p-3.5 rounded-xl border border-border bg-surface">
+              <div className="flex items-center gap-3 p-3.5 rounded-lg border border-border bg-surface">
                 <div className="p-2 rounded-lg bg-primary-soft text-primary-text">
                   <Mail className="w-4 h-4" />
                 </div>
@@ -328,7 +328,7 @@ export function ContactTable({ type }: ContactTableProps): JSX.Element {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 p-3.5 rounded-xl border border-border bg-surface">
+              <div className="flex items-center gap-3 p-3.5 rounded-lg border border-border bg-surface">
                 <div className="p-2 rounded-lg bg-success-soft text-success-text">
                   <Phone className="w-4 h-4" />
                 </div>
@@ -346,7 +346,7 @@ export function ContactTable({ type }: ContactTableProps): JSX.Element {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 p-3.5 rounded-xl border border-border bg-surface">
+              <div className="flex items-center gap-3 p-3.5 rounded-lg border border-border bg-surface">
                 <div className="p-2 rounded-lg bg-warning-soft text-warning-text">
                   <Calendar className="w-4 h-4" />
                 </div>
@@ -369,7 +369,7 @@ export function ContactTable({ type }: ContactTableProps): JSX.Element {
             </div>
 
             {/* Message Card */}
-            <div className="flex flex-col gap-2 p-4 rounded-xl border border-border bg-subtle">
+            <div className="flex flex-col gap-2 p-4 rounded-lg border border-border bg-subtle">
               <div className="flex items-center gap-2 text-xs font-semibold text-fg-muted uppercase tracking-wider">
                 <MessageIcon className="w-4 h-4 text-primary-text" />
                 {config.messageLabel}

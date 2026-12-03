@@ -137,7 +137,7 @@ export default function ScripturesPage() {
             {groups.live ? (
               card(groups.live)
             ) : (
-              <p className="rounded-xl border border-dashed border-border p-4 text-xs text-fg-muted">
+              <p className="rounded-lg border border-dashed border-border p-4 text-xs text-fg-muted">
                 No scripture is live for {label.toLowerCase()}. Members don’t
                 see this tab.
               </p>

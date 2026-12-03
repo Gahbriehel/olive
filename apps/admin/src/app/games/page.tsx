@@ -225,7 +225,7 @@ export default function GamesPage() {
         </div>
 
         <Pagination
-          className="p-4 bg-surface rounded-2xl border border-border shadow-sm"
+          className="p-4 bg-surface rounded-xl border border-border shadow-sm"
           page={page}
           totalPages={totalPages}
           totalItems={totalItems}

@@ -61,7 +61,7 @@ export function ManageScoresModal({
             {teams.map((team) => (
               <div
                 key={team.id}
-                className="p-3 rounded-xl border border-border bg-subtle space-y-2"
+                className="p-3 rounded-lg border border-border bg-subtle space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">

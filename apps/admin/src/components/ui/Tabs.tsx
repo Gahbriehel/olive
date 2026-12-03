@@ -85,14 +85,14 @@ export const Tabs: React.FC<TabsProps> = ({
 
   const itemClass = (isActive: boolean) =>
     cn(
-      "flex min-h-[38px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+      "flex min-h-9 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
       isActive
         ? "bg-surface text-primary-text shadow-sm"
         : "text-fg-secondary hover:text-fg",
     );
 
   const listClass = cn(
-    "no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-xl bg-muted p-1",
+    "no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-lg bg-muted p-1",
     className,
   );
 

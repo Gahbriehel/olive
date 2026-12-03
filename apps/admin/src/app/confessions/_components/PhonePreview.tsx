@@ -39,7 +39,7 @@ export const PhonePreview: React.FC<Props> = ({
           </span>
         )}
 
-        <div className="flex items-center gap-3 rounded-xl bg-subtle p-3">
+        <div className="flex items-center gap-3 rounded-lg bg-subtle p-3">
           <span
             aria-hidden
             className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white"

@@ -103,9 +103,9 @@ export function PersonDetailPanel({
       {person && (
         <div className="space-y-6">
           {/* Header Profile Card */}
-          <div className="p-4 rounded-2xl bg-primary-soft border border-primary-border flex items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-primary-soft border border-primary-border flex items-center justify-between gap-3">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-11 h-11 rounded-xl bg-primary text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-11 h-11 rounded-lg bg-primary text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
                 {getInitials(person.name)}
               </div>
               <div className="min-w-0">

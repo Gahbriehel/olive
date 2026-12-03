@@ -193,7 +193,7 @@ export const CommandMenu: React.FC = () => {
       <div className="fixed inset-0 flex items-start justify-center px-4 pt-16 sm:pt-24">
         <DialogPanel
           transition
-          className="w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl transition duration-150 ease-out data-closed:scale-95 data-closed:opacity-0"
+          className="w-full max-w-xl overflow-hidden rounded-xl border border-border bg-surface shadow-2xl transition duration-150 ease-out data-closed:scale-95 data-closed:opacity-0"
         >
           <Combobox onChange={onSelect}>
             <div className="flex items-center border-b border-border-subtle px-4 py-3">
@@ -231,7 +231,7 @@ export const CommandMenu: React.FC = () => {
                         <ComboboxOption
                           key={command.id}
                           value={command}
-                          className="group flex cursor-pointer items-center justify-between rounded-xl p-2.5 font-medium text-fg-secondary data-focus:bg-muted data-focus:text-fg"
+                          className="group flex cursor-pointer items-center justify-between rounded-lg p-2.5 font-medium text-fg-secondary data-focus:bg-muted data-focus:text-fg"
                         >
                           <span className="flex items-center gap-2.5">
                             <command.icon className="h-4 w-4 text-primary-text" />

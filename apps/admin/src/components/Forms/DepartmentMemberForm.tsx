@@ -106,7 +106,7 @@ export const DepartmentMemberForm: React.FC<DepartmentMemberFormProps> = ({
               error={error?.message}
             >
               {selectedPerson ? (
-                <div className="p-3 rounded-xl bg-primary-soft border border-primary-border flex items-center justify-between">
+                <div className="p-3 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center shrink-0">
                       {getInitials(selectedPerson.name)}
@@ -140,11 +140,11 @@ export const DepartmentMemberForm: React.FC<DepartmentMemberFormProps> = ({
                       onChange={(e) => setSearchTerm(e.target.value)}
                       placeholder="Search congregation"
                       title="Search by name, email, or phone"
-                      className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-border-control bg-surface text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-1 focus:ring-primary"
+                      className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-border-control bg-surface text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-1 focus:ring-primary"
                     />
                   </div>
 
-                  <div className="max-h-48 overflow-y-auto space-y-1 rounded-xl border border-border-subtle p-1 bg-subtle">
+                  <div className="max-h-48 overflow-y-auto space-y-1 rounded-lg border border-border-subtle p-1 bg-subtle">
                     {isSearching ? (
                       <p className="p-3 text-2xs text-fg-muted text-center italic">
                         Searching directory...

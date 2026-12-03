@@ -25,7 +25,7 @@ export function CameraFeed({ camera }: { camera: CameraScanner }) {
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-video rounded-2xl bg-black overflow-hidden border-2 border-primary/40 shadow-inner flex flex-col items-center justify-center text-white">
+      <div className="relative aspect-video rounded-xl bg-black overflow-hidden border-2 border-primary/40 shadow-inner flex flex-col items-center justify-center text-white">
         {/* Hidden Canvas for Video Frame Capture */}
         <canvas ref={canvasRef} className="hidden" />
 
@@ -54,7 +54,7 @@ export function CameraFeed({ camera }: { camera: CameraScanner }) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/30" />
 
             {/* Target Crosshairs */}
-            <div className="relative w-48 h-48 border-2 border-success rounded-2xl shadow-[0_0_20px_rgba(52,211,153,0.3)] animate-pulse flex items-center justify-center">
+            <div className="relative w-48 h-48 border-2 border-success rounded-xl shadow-[0_0_20px_rgba(52,211,153,0.3)] animate-pulse flex items-center justify-center">
               {/* Corner Accent Brackets */}
               <div className="absolute -top-1 -left-1 w-4 h-4 border-t-4 border-l-4 border-success rounded-tl" />
               <div className="absolute -top-1 -right-1 w-4 h-4 border-t-4 border-r-4 border-success rounded-tr" />

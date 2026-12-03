@@ -16,8 +16,8 @@ export default function GlobalError({ error, reset }: ErrorProps) {
 
   return (
     <div className="min-h-[400px] w-full flex items-center justify-center p-6">
-      <div className="max-w-md w-full bg-surface border border-border rounded-3xl p-8 shadow-xl text-center space-y-5 animate-fade-in">
-        <div className="w-14 h-14 rounded-2xl bg-danger-soft text-danger-text flex items-center justify-center mx-auto border border-danger-border">
+      <div className="max-w-md w-full bg-surface border border-border rounded-xl p-8 shadow-xl text-center space-y-5 animate-fade-in">
+        <div className="w-14 h-14 rounded-xl bg-danger-soft text-danger-text flex items-center justify-center mx-auto border border-danger-border">
           <AlertTriangle className="w-7 h-7" />
         </div>
 
@@ -32,7 +32,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
         </div>
 
         {process.env.NODE_ENV === "development" && error.message && (
-          <div className="p-3 bg-subtle rounded-xl border border-border-control text-2xs font-mono text-danger-text text-left overflow-x-auto max-h-32">
+          <div className="p-3 bg-subtle rounded-lg border border-border-control text-2xs font-mono text-danger-text text-left overflow-x-auto max-h-32">
             {error.message}
           </div>
         )}

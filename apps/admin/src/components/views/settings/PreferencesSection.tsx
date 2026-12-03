@@ -38,7 +38,7 @@ export const PreferencesSection: React.FC<SettingsSectionProps> = ({
       </CardHeader>
       <CardContent className="space-y-4 text-xs">
         {/* WhatsApp Target Preference */}
-        <div className="p-3.5 rounded-xl bg-subtle border border-border space-y-2">
+        <div className="p-3.5 rounded-lg bg-subtle border border-border space-y-2">
           <div className="flex items-center gap-2">
             <WhatsAppIcon className="w-4 h-4 text-success-text" />
             <div>
@@ -65,7 +65,7 @@ export const PreferencesSection: React.FC<SettingsSectionProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-between p-3 rounded-xl bg-subtle">
+        <div className="flex items-center justify-between p-3 rounded-lg bg-subtle">
           <div>
             <p className="font-bold text-fg">
               Auto-Assign Teams on Registration
@@ -92,7 +92,7 @@ export const PreferencesSection: React.FC<SettingsSectionProps> = ({
           />
         </div>
 
-        <div className="flex items-center justify-between p-3 rounded-xl bg-subtle">
+        <div className="flex items-center justify-between p-3 rounded-lg bg-subtle">
           <div>
             <p className="font-bold text-fg">
               Enforce QR Code Ticket Requirement

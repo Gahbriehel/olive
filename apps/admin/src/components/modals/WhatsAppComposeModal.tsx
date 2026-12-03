@@ -304,7 +304,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
               handleOpenClick();
             }}
             className={clsx(
-              "relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-xl border font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-150 active:scale-[0.98] h-10 gap-2 px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+              "relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-lg border font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-150 active:scale-[0.98] h-10 gap-2 px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
               canOpen
                 ? "bg-primary border-transparent text-white hover:bg-primary-hover shadow-xs cursor-pointer"
                 : "bg-muted border-transparent text-fg-subtle cursor-not-allowed pointer-events-none",
@@ -347,7 +347,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
               <Skeleton className="h-12 w-full" />
             </div>
           ) : previewMutation.isError ? (
-            <div className="p-4 rounded-xl bg-danger-soft text-danger-text border border-danger-border text-sm flex items-start gap-2.5">
+            <div className="p-4 rounded-lg bg-danger-soft text-danger-text border border-danger-border text-sm flex items-start gap-2.5">
               <XCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-danger-text" />
               <div>
                 <p className="font-semibold">Failed to prepare preview</p>
@@ -381,7 +381,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
           ) : (
             <>
               {/* Recipient info & Last outreach */}
-              <div className="p-3 bg-subtle rounded-xl border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="p-3 bg-subtle rounded-lg border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <span className="text-2xs text-fg-muted uppercase tracking-wider font-bold">
                     Recipient
@@ -421,7 +421,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
                   return (
                     <div
                       key={w}
-                      className="p-3 rounded-xl bg-danger-soft text-danger-text border border-danger-border text-xs flex items-start gap-2.5"
+                      className="p-3 rounded-lg bg-danger-soft text-danger-text border border-danger-border text-xs flex items-start gap-2.5"
                     >
                       <XCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-danger-text" />
                       <div className="flex-1">
@@ -465,7 +465,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
                   return (
                     <div
                       key={w}
-                      className="p-3 rounded-xl bg-danger-soft text-danger-text border border-danger-border text-xs flex items-start gap-2.5"
+                      className="p-3 rounded-lg bg-danger-soft text-danger-text border border-danger-border text-xs flex items-start gap-2.5"
                     >
                       <XCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-danger-text" />
                       <div>
@@ -482,7 +482,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
                   return (
                     <div
                       key={w}
-                      className="p-3 rounded-xl bg-warning-soft text-warning-text border border-warning-border text-xs flex items-start gap-2.5"
+                      className="p-3 rounded-lg bg-warning-soft text-warning-text border border-warning-border text-xs flex items-start gap-2.5"
                     >
                       <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5 text-warning-text" />
                       <div className="flex-1">
@@ -506,7 +506,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
                   return (
                     <div
                       key={w}
-                      className="p-3 rounded-xl bg-warning-soft text-warning-text border border-warning-border text-xs flex items-start gap-2.5"
+                      className="p-3 rounded-lg bg-warning-soft text-warning-text border border-warning-border text-xs flex items-start gap-2.5"
                     >
                       <Info className="w-4 h-4 flex-shrink-0 mt-0.5 text-warning-text" />
                       <div>
@@ -523,7 +523,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
                   return (
                     <div
                       key={w}
-                      className="p-3 rounded-xl bg-info-soft text-info-text border border-info-border text-xs flex items-start gap-2.5"
+                      className="p-3 rounded-lg bg-info-soft text-info-text border border-info-border text-xs flex items-start gap-2.5"
                     >
                       <Info className="w-4 h-4 flex-shrink-0 mt-0.5 text-info-text" />
                       <div>
@@ -553,7 +553,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
                     id="template-select"
                     value={selectedTemplateId || preview?.template?.id || ""}
                     onChange={(e) => handleSelectTemplate(e.target.value)}
-                    className="w-full text-xs rounded-xl border border-border-control bg-surface px-3 py-2 text-fg focus:outline-none focus:ring-2 focus:ring-primary/50"
+                    className="w-full text-xs rounded-lg border border-border-control bg-surface px-3 py-2 text-fg focus:outline-none focus:ring-2 focus:ring-primary/50"
                   >
                     {preview?.template && (
                       <option value={preview.template.id}>
@@ -571,7 +571,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
 
               {/* Replace edits confirmation prompt */}
               {showReplaceEditsConfirm && (
-                <div className="p-3.5 rounded-xl bg-warning-soft border border-warning-border text-xs flex items-start justify-between gap-3">
+                <div className="p-3.5 rounded-lg bg-warning-soft border border-warning-border text-xs flex items-start justify-between gap-3">
                   <div>
                     <p className="font-semibold text-warning-text">
                       Replace your edits?
@@ -649,14 +649,14 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
                   onChange={(e) => setBody(e.target.value)}
                   placeholder="Type your message here..."
                   maxLength={1200}
-                  className="w-full text-xs font-sans rounded-xl border border-border-control bg-surface p-3 text-fg focus:outline-none focus:ring-2 focus:ring-primary/50 leading-relaxed resize-y"
+                  className="w-full text-xs font-sans rounded-lg border border-border-control bg-surface p-3 text-fg focus:outline-none focus:ring-2 focus:ring-primary/50 leading-relaxed resize-y"
                 />
               </div>
 
               {/* Sending As Note */}
               <div
                 className={clsx(
-                  "p-3 rounded-xl text-xs leading-normal",
+                  "p-3 rounded-lg text-xs leading-normal",
                   target === "universal"
                     ? "bg-warning-soft border border-warning-border text-warning-text"
                     : "bg-subtle border border-border text-fg-muted",
@@ -690,7 +690,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
       ) : (
         /* Step 2: Confirm */
         <div className="space-y-4 py-2">
-          <div className="p-6 rounded-2xl bg-subtle border border-border-subtle text-center space-y-2">
+          <div className="p-6 rounded-xl bg-subtle border border-border-subtle text-center space-y-2">
             <div className="w-12 h-12 rounded-full bg-success-soft text-success-text flex items-center justify-center mx-auto">
               <WhatsAppIcon className="w-6 h-6" />
             </div>
@@ -705,7 +705,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
           </div>
 
           {openMutation.isError && (
-            <div className="p-3 rounded-xl bg-warning-soft border border-warning-border text-xs text-warning-text flex items-center justify-between">
+            <div className="p-3 rounded-lg bg-warning-soft border border-warning-border text-xs text-warning-text flex items-center justify-between">
               <span>Could not record message open.</span>
               <Button
                 variant="outline"

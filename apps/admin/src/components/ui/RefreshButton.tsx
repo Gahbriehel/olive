@@ -53,7 +53,7 @@ export const RefreshButton: React.FC<RefreshButtonProps> = ({
       onClick={handleClick}
       disabled={isRefreshing}
       className={cn(
-        "inline-flex h-9 items-center justify-center rounded-xl border border-border-control bg-surface-raised/80 text-fg-secondary transition-all hover:bg-subtle hover:text-fg cursor-pointer shadow-xs disabled:opacity-50 disabled:cursor-not-allowed",
+        "inline-flex h-9 items-center justify-center rounded-lg border border-border-control bg-surface-raised/80 text-fg-secondary transition-all hover:bg-subtle hover:text-fg cursor-pointer shadow-xs disabled:opacity-50 disabled:cursor-not-allowed",
         showText ? "px-3 gap-1.5 text-xs font-semibold" : "w-9 p-0",
         className,
       )}

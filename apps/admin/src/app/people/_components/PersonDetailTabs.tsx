@@ -16,7 +16,7 @@ import { PersonFamilySection } from "./PersonFamilySection";
 function InfoTile({
   label,
   children,
-  className = "p-3 rounded-xl bg-subtle",
+  className = "p-3 rounded-lg bg-subtle",
 }: {
   label: string;
   children: React.ReactNode;
@@ -71,7 +71,7 @@ export function PersonInfoTab({ person }: { person: IPerson }) {
         {person.claimed !== true && person.phone && person.phone !== "N/A" && (
           <InfoTile
             label="Profile Access"
-            className="col-span-2 p-3 rounded-xl bg-subtle"
+            className="col-span-2 p-3 rounded-lg bg-subtle"
           >
             <div className="flex items-center justify-between gap-2 mt-1">
               <p className="text-fg-muted">
@@ -112,7 +112,7 @@ export function PersonInfoTab({ person }: { person: IPerson }) {
         {person.address && (
           <InfoTile
             label="Address"
-            className="col-span-2 p-3 rounded-xl bg-subtle"
+            className="col-span-2 p-3 rounded-lg bg-subtle"
           >
             <p className="font-semibold text-fg mt-1">{person.address}</p>
           </InfoTile>
@@ -121,7 +121,7 @@ export function PersonInfoTab({ person }: { person: IPerson }) {
 
       <PersonFamilySection person={person} />
 
-      <div className="p-3.5 rounded-xl border border-border space-y-2">
+      <div className="p-3.5 rounded-lg border border-border space-y-2">
         <p className="font-bold text-fg flex items-center gap-1.5">
           <History className="w-4 h-4 text-primary-text" />
           Registration History ({person.registrationHistoryCount || 0} Events)
@@ -153,7 +153,7 @@ export function PersonInfoTab({ person }: { person: IPerson }) {
   );
 }
 
-const emptyBox = "p-4 text-center text-fg-muted italic bg-subtle rounded-xl";
+const emptyBox = "p-4 text-center text-fg-muted italic bg-subtle rounded-lg";
 
 export function PersonDepartmentsTab({ person }: { person: IPerson }) {
   return (
@@ -165,7 +165,7 @@ export function PersonDepartmentsTab({ person }: { person: IPerson }) {
         person.departments.map((dept, idx) => (
           <div
             key={dept.id || idx}
-            className="p-3.5 rounded-xl bg-subtle border border-border space-y-1"
+            className="p-3.5 rounded-lg bg-subtle border border-border space-y-1"
           >
             <div className="flex items-center justify-between">
               <span className="font-bold text-fg">{dept.name}</span>
@@ -199,7 +199,7 @@ export function PersonAttendanceTab({ person }: { person: IPerson }) {
         person.attendanceHistory.map((hist) => (
           <div
             key={hist.id}
-            className="p-3 rounded-xl bg-subtle flex items-center justify-between"
+            className="p-3 rounded-lg bg-subtle flex items-center justify-between"
           >
             <div>
               <p className="font-bold text-fg">{hist.eventName}</p>
@@ -232,7 +232,7 @@ export function PersonNotesTab({ person }: { person: IPerson }) {
     <div className="space-y-4 text-xs">
       {/* Visitor Follow-up Section - STRICTLY FOR VISITORS */}
       {isVisitor && (
-        <div className="p-3.5 rounded-xl bg-subtle border border-border space-y-2.5">
+        <div className="p-3.5 rounded-lg bg-subtle border border-border space-y-2.5">
           <div className="flex items-center justify-between">
             <p className="text-2xs text-fg-muted uppercase font-bold tracking-wider">
               Visitor Outreach & Follow-up
@@ -291,7 +291,7 @@ export function PersonNotesTab({ person }: { person: IPerson }) {
           {isVisitor ? "General Notes" : "Member Notes"}
         </p>
         {person.notes ? (
-          <div className="p-3.5 rounded-xl bg-card border border-border text-fg font-medium whitespace-pre-wrap">
+          <div className="p-3.5 rounded-lg bg-card border border-border text-fg font-medium whitespace-pre-wrap">
             {person.notes}
           </div>
         ) : (
@@ -352,7 +352,7 @@ export function PersonMessagesTab({ person }: { person: IPerson }) {
 
   if (messages.length === 0) {
     return (
-      <div className="p-8 text-center text-xs text-fg-muted space-y-3 bg-subtle rounded-2xl border border-border-subtle">
+      <div className="p-8 text-center text-xs text-fg-muted space-y-3 bg-subtle rounded-xl border border-border-subtle">
         <MessageSquare className="w-8 h-8 text-fg-subtle mx-auto" />
         <div className="space-y-1">
           <p className="font-semibold text-fg">No message history</p>
@@ -409,7 +409,7 @@ export function PersonMessagesTab({ person }: { person: IPerson }) {
         return (
           <div
             key={msg.refId || idx}
-            className="p-3.5 rounded-xl border border-border bg-surface space-y-2 transition-all"
+            className="p-3.5 rounded-lg border border-border bg-surface space-y-2 transition-all"
           >
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
