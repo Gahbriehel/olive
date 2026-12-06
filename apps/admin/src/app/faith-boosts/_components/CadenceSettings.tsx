@@ -15,6 +15,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { useNotificationSettings } from "@/hooks/useNotifications";
 import {
   EncouragementSlot,
+  isRandomSlot,
   MAX_ENCOURAGEMENT_SLOTS,
   NotificationSettings,
 } from "@/models/notifications";
@@ -34,7 +35,23 @@ const Form: React.FC<{
   const [showErrors, setShowErrors] = useState(false);
 
   const timeBad = !TIME_RE.test(sendTime);
-  const slotBad = (s: EncouragementSlot) => !TIME_RE.test(s.time);
+  const slotBad = (s: EncouragementSlot) =>
+    isRandomSlot(s)
+      ? !TIME_RE.test(s.from ?? "") ||
+        !TIME_RE.test(s.to ?? "") ||
+        (s.from ?? "") >= (s.to ?? "")
+      : !TIME_RE.test(s.time ?? "");
+
+  const setMode = (i: number, random: boolean) =>
+    setSlots((l) =>
+      l.map((s, j) =>
+        j !== i
+          ? s
+          : random
+            ? { day: s.day, from: "09:00", to: "19:00" }
+            : { day: s.day, time: "12:30" },
+      ),
+    );
   const invalid = timeBad || slots.some(slotBad);
 
   const dirty =
@@ -85,6 +102,10 @@ const Form: React.FC<{
             Add slot
           </Button>
         </div>
+        <p className="text-xs text-fg-muted">
+          Random slots send once on that day at a time picked inside the window,
+          with a randomly chosen message.
+        </p>
         {slots.length === 0 && (
           <p className="rounded-lg border border-dashed border-border p-4 text-center text-xs text-fg-muted">
             No slots. Members won&apos;t receive encouragement pushes.
@@ -105,14 +126,49 @@ const Form: React.FC<{
                 </option>
               ))}
             </Select>
-            <Input
-              type="time"
-              aria-label={`Slot ${i + 1} time`}
-              value={s.time}
-              onChange={(e) => patch(i, { time: e.target.value })}
-              error={showErrors && slotBad(s) ? "Choose a time" : undefined}
-              containerClassName="w-40"
-            />
+            <Select
+              id={`slot-mode-${i}`}
+              aria-label={`Slot ${i + 1} mode`}
+              value={isRandomSlot(s) ? "random" : "fixed"}
+              onChange={(e) => setMode(i, e.target.value === "random")}
+              containerClassName="w-auto"
+            >
+              <option value="fixed">Fixed time</option>
+              <option value="random">Random in window</option>
+            </Select>
+            {isRandomSlot(s) ? (
+              <>
+                <Input
+                  type="time"
+                  aria-label={`Slot ${i + 1} window start`}
+                  value={s.from ?? ""}
+                  onChange={(e) => patch(i, { from: e.target.value })}
+                  error={
+                    showErrors && slotBad(s)
+                      ? "Choose a start before the end"
+                      : undefined
+                  }
+                  containerClassName="w-40"
+                />
+                <span className="pt-2.5 text-xs text-fg-muted">to</span>
+                <Input
+                  type="time"
+                  aria-label={`Slot ${i + 1} window end`}
+                  value={s.to ?? ""}
+                  onChange={(e) => patch(i, { to: e.target.value })}
+                  containerClassName="w-40"
+                />
+              </>
+            ) : (
+              <Input
+                type="time"
+                aria-label={`Slot ${i + 1} time`}
+                value={s.time ?? ""}
+                onChange={(e) => patch(i, { time: e.target.value })}
+                error={showErrors && slotBad(s) ? "Choose a time" : undefined}
+                containerClassName="w-40"
+              />
+            )}
             <Button
               variant="ghost"
               size="icon"

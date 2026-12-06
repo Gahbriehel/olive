@@ -38,3 +38,4 @@ export * from "./confession";
 export * from "./scripture";
 export * from "./night-prayer";
 export * from "./notifications";
+export * from "./social-link";

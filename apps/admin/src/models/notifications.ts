@@ -46,9 +46,15 @@ export interface EncouragementPayload {
 export interface EncouragementSlot {
   /** 0 = Sun .. 6 = Sat */
   day: number;
-  /** "HH:mm" in Africa/Lagos */
-  time: string;
+  /** Fixed slot: exact "HH:mm" in Africa/Lagos. Absent on random slots. */
+  time?: string;
+  /** Random slot: window start "HH:mm". A send time inside [from, to] is picked each day. */
+  from?: string;
+  /** Random slot: window end "HH:mm", later than `from`. */
+  to?: string;
 }
+
+export const isRandomSlot = (s: EncouragementSlot): boolean => !s.time;
 
 export interface NotificationSettings {
   /** "HH:mm" */

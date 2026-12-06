@@ -20,6 +20,7 @@ import {
   BookOpen,
   BookMarked,
   Moon,
+  Share2,
   Sparkles,
   BellRing,
   Smartphone,
@@ -154,6 +155,12 @@ export const mainNavItems: NavItem[] = [
         label: "Faith Boosts",
         icon: Sparkles,
         allowedRoles: [ROLES.SUPER_ADMIN],
+      },
+      {
+        href: "/social-links",
+        label: "Social Links",
+        icon: Share2,
+        allowedRoles: [ROLES.SUPER_ADMIN, ROLES.ADMIN],
       },
       {
         href: "/notifications",

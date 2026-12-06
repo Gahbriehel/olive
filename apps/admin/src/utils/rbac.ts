@@ -54,6 +54,7 @@ export const ROUTE_PERMISSIONS: Record<string, string[]> = {
   "/scriptures": [ROLES.SUPER_ADMIN, ROLES.ADMIN],
   "/night-prayer": [ROLES.SUPER_ADMIN],
   "/faith-boosts": [ROLES.SUPER_ADMIN],
+  "/social-links": [ROLES.SUPER_ADMIN, ROLES.ADMIN],
   "/notifications": [ROLES.SUPER_ADMIN],
 };
 
