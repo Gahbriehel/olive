@@ -42,12 +42,21 @@ const PURPOSES: Array<{ id: OutreachPurpose; label: string }> = [
   { id: "BIRTHDAY", label: "Birthday Greetings" },
   { id: "VISITOR_FOLLOW_UP", label: "Visitor Follow-up" },
   { id: "PASTORAL_CHECK_IN", label: "Pastoral Check-in" },
+  { id: "PROFILE_LINK", label: "Profile Link" },
 ];
+
+const PROFILE_LINK_TOKEN = "{{profileLink}}";
 
 const PLACEHOLDERS = [
   { token: "{{firstName}}", label: "Recipient First Name" },
   { token: "{{adminName}}", label: "Staff Display Name" },
   { token: "{{churchName}}", label: "Church Name" },
+  // Only meaningful for PROFILE_LINK; Dove swaps it for a single-use link on send.
+  {
+    token: PROFILE_LINK_TOKEN,
+    label: "Profile Link",
+    purpose: "PROFILE_LINK" as OutreachPurpose,
+  },
 ];
 
 export const MessageTemplatesSection: React.FC<
@@ -402,7 +411,9 @@ export const MessageTemplatesSection: React.FC<
                 Insert Personalized Field
               </label>
               <div className="flex items-center gap-1.5 flex-wrap">
-                {PLACEHOLDERS.map((chip) => (
+                {PLACEHOLDERS.filter(
+                  (chip) => !chip.purpose || chip.purpose === formPurpose,
+                ).map((chip) => (
                   <button
                     key={chip.token}
                     type="button"
@@ -444,6 +455,20 @@ export const MessageTemplatesSection: React.FC<
               />
             </div>
 
+            {/* A profile link template without the link can't be sent */}
+            {formPurpose === "PROFILE_LINK" &&
+              !/\{\{\s*profileLink\s*\}\}/i.test(formBody) && (
+                <div className="p-3 rounded-lg bg-warning-soft text-warning-text border border-warning-border text-xs flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <p>
+                    Include{" "}
+                    <span className="font-mono">{PROFILE_LINK_TOKEN}</span> so
+                    the member&apos;s personal link is added. Without it the
+                    message can&apos;t be sent from the profile page.
+                  </p>
+                </div>
+              )}
+
             {/* Validation / Unknown placeholders error */}
             {previewMutation.data?.unknownPlaceholders &&
               previewMutation.data.unknownPlaceholders.length > 0 && (
@@ -456,11 +481,9 @@ export const MessageTemplatesSection: React.FC<
                     <p className="mt-0.5 font-mono text-2xs">
                       {previewMutation.data.unknownPlaceholders.join(", ")}
                     </p>
-                    <p className="mt-1 text-2xs">
-                      Allowed placeholders are:
-                      &#123;&#123;firstName&#125;&#125;,
-                      &#123;&#123;adminName&#125;&#125;,
-                      &#123;&#123;churchName&#125;&#125;.
+                    <p className="mt-1 text-2xs font-mono">
+                      Allowed placeholders:{" "}
+                      {PLACEHOLDERS.map((chip) => chip.token).join(", ")}
                     </p>
                   </div>
                 </div>
