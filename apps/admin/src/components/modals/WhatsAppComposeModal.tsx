@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { clsx } from "clsx";
 import {
@@ -69,6 +69,7 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
   const [target, setTarget] = useState<WhatsAppTarget>("web");
   const [selectedTemplateId, setSelectedTemplateId] = useState<string>("");
   const [body, setBody] = useState<string>("");
+  const highlightRef = useRef<HTMLDivElement>(null);
   const [initialBody, setInitialBody] = useState<string>("");
   const [pendingTemplateId, setPendingTemplateId] = useState<string | null>(
     null,
@@ -635,15 +636,56 @@ export const WhatsAppComposeModal: React.FC<WhatsAppComposeModalProps> = ({
                   </div>
                 </div>
 
-                <textarea
-                  id="outreach-message-body"
-                  rows={5}
-                  value={body}
-                  onChange={(e) => setBody(e.target.value)}
-                  placeholder="Type your message here..."
-                  maxLength={1200}
-                  className="w-full text-xs font-sans rounded-lg border border-border-control bg-surface p-3 text-fg focus:outline-none focus:ring-2 focus:ring-primary/50 leading-relaxed resize-y"
-                />
+                <div className="relative">
+                  {isProfileLink && (
+                    <div
+                      ref={highlightRef}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 overflow-hidden whitespace-pre-wrap break-words rounded-lg border border-transparent p-3 text-xs font-sans leading-relaxed text-transparent"
+                    >
+                      {body
+                        .split(PROFILE_LINK_PLACEHOLDER)
+                        .map((part, i, parts) => (
+                          <React.Fragment key={i}>
+                            {part}
+                            {i < parts.length - 1 && (
+                              <mark className="rounded-sm bg-primary-soft text-transparent shadow-[0_0_0_2px_var(--color-primary-soft)]">
+                                {PROFILE_LINK_PLACEHOLDER}
+                              </mark>
+                            )}
+                          </React.Fragment>
+                        ))}
+                      {"\n"}
+                    </div>
+                  )}
+                  <textarea
+                    id="outreach-message-body"
+                    rows={5}
+                    value={body}
+                    onChange={(e) => setBody(e.target.value)}
+                    onScroll={(e) => {
+                      if (highlightRef.current) {
+                        highlightRef.current.scrollTop =
+                          e.currentTarget.scrollTop;
+                      }
+                    }}
+                    placeholder="Type your message here..."
+                    maxLength={1200}
+                    className={clsx(
+                      "relative w-full text-xs font-sans rounded-lg border border-border-control p-3 text-fg focus:outline-none focus:ring-2 focus:ring-primary/50 leading-relaxed resize-y",
+                      isProfileLink ? "bg-transparent" : "bg-surface",
+                    )}
+                  />
+                </div>
+                {isProfileLink && body.includes(PROFILE_LINK_PLACEHOLDER) && (
+                  <p className="mt-1.5 text-2xs text-fg-muted">
+                    The highlighted{" "}
+                    <span className="rounded-sm bg-primary-soft px-1 font-mono text-primary-text">
+                      {PROFILE_LINK_PLACEHOLDER}
+                    </span>{" "}
+                    becomes this person&apos;s link when you open WhatsApp.
+                  </p>
+                )}
               </div>
 
               {/* Sending As Note */}
