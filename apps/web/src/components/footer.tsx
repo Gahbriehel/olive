@@ -119,7 +119,7 @@ export function Footer() {
                   href="tel:+2348033926828"
                   className="hover:text-[#F7F5F0] transition-colors"
                 >
-                  +234 802 330 8877
+                  +234 916 5095 569
                 </a>
               </li>
               <li className="flex items-start space-x-3">

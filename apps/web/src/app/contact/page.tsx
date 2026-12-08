@@ -167,7 +167,7 @@ export default function ContactPage() {
                   <h3 className="font-medium text-[#F7F5F0] text-base font-serif">
                     Phone Contact
                   </h3>
-                  <p className="text-[#D4D0C7] font-light">+234 802 3308 877</p>
+                  <p className="text-[#D4D0C7] font-light">+234 916 5095 569</p>
                 </div>
               </div>
 
