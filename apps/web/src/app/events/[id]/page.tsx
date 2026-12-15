@@ -65,6 +65,8 @@ export default function EventDetailsPage({
 
   const hasStarted = isEventStarted(event?.startDate);
   const hasEnded = isEventEnded(event?.endDate);
+  // Standings only make sense for events with games (e.g. not a worship concert).
+  const hasStandings = hasStarted && (event?.games ?? 0) > 0;
 
   const handleShare = () => {
     if (typeof window !== "undefined") {
@@ -291,8 +293,8 @@ export default function EventDetailsPage({
                 <span>Get Attendee Flier</span>
               </button>
 
-              {/* View Standings (if event started) */}
-              {hasStarted && (
+              {/* View Standings (if event started and has games) */}
+              {hasStandings && (
                 <Link
                   href={`/leaderboard/${id}`}
                   className="px-8 py-4 rounded-sm bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-amber-600/20 border border-amber-500/50 hover:border-amber-400 text-amber-300 font-bold text-sm uppercase tracking-wider transition-all flex items-center space-x-2.5 group"
@@ -341,8 +343,8 @@ export default function EventDetailsPage({
               </p>
             </div>
 
-            {/* LIVE STANDINGS FEATURED CARD (WHEN EVENT HAS STARTED) */}
-            {hasStarted && (
+            {/* LIVE STANDINGS FEATURED CARD (WHEN EVENT HAS STARTED AND HAS GAMES) */}
+            {hasStandings && (
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -523,7 +525,7 @@ export default function EventDetailsPage({
                   <span>Get Attendee Flier</span>
                 </button>
 
-                {hasStarted && (
+                {hasStandings && (
                   <Link
                     href={`/leaderboard/${id}`}
                     className="w-full py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-400 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2"
