@@ -14,6 +14,7 @@ import { getInitials } from "@/utils/formatters";
 import {
   IPerson,
   IPersonPayload,
+  IUpdatePersonPayload,
   ApiGender,
   ApiMembershipStatus,
   reverseMembershipMap,
@@ -25,12 +26,23 @@ import {
 
 export type { PersonFormValues };
 
-export interface PersonFormProps {
-  initialValues?: IPerson | Partial<IPersonPayload & { id?: string }>;
-  onSubmit: (payload: IPersonPayload) => void | Promise<void>;
+interface PersonFormBaseProps {
   onCancel: () => void;
   isLoading?: boolean;
 }
+
+export interface CreatePersonFormProps extends PersonFormBaseProps {
+  initialValues?: undefined;
+  onSubmit: (payload: IPersonPayload) => void | Promise<void>;
+}
+
+export interface EditPersonFormProps extends PersonFormBaseProps {
+  initialValues: IPerson | Partial<IPersonPayload & { id?: string }>;
+  /** Cleared optional fields arrive as null so the server erases them. */
+  onSubmit: (payload: IUpdatePersonPayload) => void | Promise<void>;
+}
+
+export type PersonFormProps = CreatePersonFormProps | EditPersonFormProps;
 
 const GENDER_OPTIONS: ISelect[] = [
   { value: { _id: "MALE" }, label: "Male" },
@@ -174,20 +186,29 @@ export const PersonForm: React.FC<PersonFormProps> = ({
   }, [fullPerson, isEditing, initialValues, reset]);
 
   const onFormSubmit = async (data: PersonFormValues) => {
-    const payload: IPersonPayload = {
+    // An emptied field must reach the server on update: undefined is dropped
+    // from the JSON body (leaving the old value), so send null to clear it.
+    // Create has nothing to clear, so it just omits empty fields.
+    const empty = isEditing ? null : undefined;
+    const payload: IPersonPayload | IUpdatePersonPayload = {
       firstName: data.firstName.trim(),
       lastName: data.lastName.trim(),
-      email: data.email?.trim() || undefined,
-      phone: data.phone?.trim() || undefined,
+      email: data.email?.trim() || empty,
+      phone: data.phone?.trim() || empty,
       gender: data.gender,
       membershipStatus: data.membershipStatus,
-      dateOfBirth: data.dateOfBirth || undefined,
-      address: data.address?.trim() || undefined,
+      dateOfBirth: data.dateOfBirth || empty,
+      address: data.address?.trim() || empty,
       // Dove's create endpoint rejects whatsappOptOut; only update accepts it.
       ...(isEditing ? { whatsappOptOut: Boolean(data.whatsappOptOut) } : {}),
     };
     try {
-      await onSubmit(payload);
+      // Create mode never produces null, so the payload fits either handler.
+      await (
+        onSubmit as (
+          p: IPersonPayload | IUpdatePersonPayload,
+        ) => void | Promise<void>
+      )(payload);
     } catch (err: unknown) {
       const axiosErr = err as {
         response?: { data?: { message?: string | string[]; code?: string } };

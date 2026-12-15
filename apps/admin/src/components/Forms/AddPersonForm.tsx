@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { PersonForm, PersonFormProps } from "./PersonForm";
+import { PersonForm, CreatePersonFormProps } from "./PersonForm";
 
-export type AddPersonFormProps = Omit<PersonFormProps, "initialValues">;
+export type AddPersonFormProps = Omit<CreatePersonFormProps, "initialValues">;
 
 /**
  * @deprecated Use `PersonForm` directly instead.

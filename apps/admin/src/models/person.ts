@@ -209,7 +209,16 @@ export interface IPromotePersonPayload {
   membershipStatus: ApiMembershipStatus;
 }
 
-export type IUpdatePersonPayload = Partial<IPersonPayload> & {
+/** Optional fields an update can clear: send null to clear, omit to leave unchanged. */
+export type ClearablePersonField =
+  "email" | "phone" | "dateOfBirth" | "address";
+
+export type IUpdatePersonPayload = Omit<
+  Partial<IPersonPayload>,
+  ClearablePersonField
+> & {
+  [K in ClearablePersonField]?: string | null;
+} & {
   /** false re-subscribes the person to broadcast emails. The server owns emailOptOutAt. */
   emailOptOut?: boolean;
   /** false opts back in to WhatsApp messages. The server owns whatsappOptOutAt. */
