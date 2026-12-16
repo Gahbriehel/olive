@@ -27,6 +27,7 @@ const TOPIC_VARIANT: Record<string, BadgeVariant> = {
   confessions: "indigo",
   scriptures: "emerald",
   encouragement: "amber",
+  events: "blue",
 };
 
 const lagosTime = (iso: string) =>

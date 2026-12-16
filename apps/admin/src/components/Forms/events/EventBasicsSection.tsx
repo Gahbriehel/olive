@@ -1,7 +1,8 @@
 import React from "react";
 import { Controller, useWatch, type Control } from "react-hook-form";
-import { Calendar } from "lucide-react";
+import { BellRing, Calendar } from "lucide-react";
 import { Input } from "@/components/FormElements/Input";
+import { Switch } from "@/components/FormElements/Switch";
 import { TextArea } from "@/components/FormElements/TextArea";
 import { Select, type ISelect } from "@/components/ui/Select";
 import { Badge } from "@/components/ui/Badge";
@@ -30,14 +31,19 @@ interface EventBasicsSectionProps {
   control: Control<EventFormValues>;
   /** The schedule fields, rendered between status and location. */
   schedule: React.ReactNode;
+  /** The event was already published before this edit, so it was announced then. */
+  wasPublished?: boolean;
 }
 
 /** Title, category, status, location and description (plus the schedule slot). */
 export function EventBasicsSection({
   control,
   schedule,
+  wasPublished = false,
 }: EventBasicsSectionProps) {
   const categoryValue = useWatch({ control, name: "category" });
+  const statusValue = useWatch({ control, name: "status" });
+  const willPublish = statusValue === "PUBLISHED" && !wasPublished;
 
   return (
     <EventFormSection
@@ -115,6 +121,23 @@ export function EventBasicsSection({
           }}
         />
       </div>
+
+      {willPublish && (
+        <Controller
+          name="notify"
+          control={control}
+          render={({ field: { value, onChange, name } }) => (
+            <Switch
+              name={name}
+              label="Notify members"
+              description="Send a push notification about this event to everyone with notifications on in the app. Each event is announced only once."
+              icon={<BellRing className="h-4 w-4 text-primary" />}
+              checked={Boolean(value)}
+              onChange={onChange}
+            />
+          )}
+        />
+      )}
 
       {schedule}
 

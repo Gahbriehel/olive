@@ -48,6 +48,8 @@ export interface CreateOrUpdateEventPayload {
   capacity?: number | null;
   highlights?: string[];
   isFeatured?: boolean;
+  /** Push every app subscriber when this save publishes the event. */
+  notify?: boolean;
 }
 
 export interface IChurchEvent {

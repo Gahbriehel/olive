@@ -75,6 +75,7 @@ export const EventsForm: React.FC<EventsFormProps> = ({
         highlights: Array.isArray(initialValues?.highlights)
           ? [...initialValues.highlights]
           : [],
+        notify: true,
       },
     });
 
@@ -111,6 +112,7 @@ export const EventsForm: React.FC<EventsFormProps> = ({
           : null,
       highlights: cleanedHighlights.length > 0 ? cleanedHighlights : undefined,
       isFeatured: data.isFeatured,
+      notify: data.notify,
     };
 
     await onSubmit(payload);
@@ -134,6 +136,7 @@ export const EventsForm: React.FC<EventsFormProps> = ({
       <div className="space-y-6">
         <EventBasicsSection
           control={control}
+          wasPublished={initialValues?.status === "PUBLISHED"}
           schedule={
             <EventScheduleSection
               control={control}
