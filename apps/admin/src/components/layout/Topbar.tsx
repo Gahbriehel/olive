@@ -14,7 +14,7 @@ import {
 } from "@headlessui/react";
 import {
   Menu as MenuIcon,
-  Search,
+  // Search,
   Sun,
   Moon,
   ChevronDown,
@@ -30,6 +30,7 @@ import { ConfirmActionModal } from "@/components/modals/ConfirmActionModal";
 import { getUserRoles, hasAuthority, ROLES } from "@/utils/rbac";
 import { TruncatedTextWithCopy } from "@/helpers/TruncatedTextWithCopy";
 import { cn } from "@/helpers/cn";
+import { NotificationBell } from "@/components/layout/NotificationBell";
 
 const getInitials = (firstName?: string, lastName?: string, email?: string) => {
   if (firstName && lastName)
@@ -60,7 +61,7 @@ export const Topbar: React.FC = () => {
     darkMode,
     setDarkMode,
     setIsMobileOpen,
-    setIsSearchOpen,
+    // setIsSearchOpen,
   } = useDashboard();
   const [confirmSignOut, setConfirmSignOut] = useState(false);
 
@@ -138,7 +139,7 @@ export const Topbar: React.FC = () => {
           </Listbox>
         </div>
 
-        {/* Center: command palette trigger */}
+        {/* Center: command palette trigger — hidden for now; ⌘K still opens it.
         <div className="mx-6 hidden max-w-md flex-1 items-center md:flex">
           <button
             type="button"
@@ -154,9 +155,11 @@ export const Topbar: React.FC = () => {
             </kbd>
           </button>
         </div>
+        */}
 
-        {/* Right: search (mobile), theme, profile */}
+        {/* Right: notifications, theme, profile */}
         <div className="flex items-center gap-1 sm:gap-2">
+          {/* Mobile command palette trigger — hidden for now.
           <button
             type="button"
             onClick={() => setIsSearchOpen(true)}
@@ -165,6 +168,9 @@ export const Topbar: React.FC = () => {
           >
             <Search className="h-5 w-5" />
           </button>
+          */}
+
+          <NotificationBell />
 
           <button
             type="button"
