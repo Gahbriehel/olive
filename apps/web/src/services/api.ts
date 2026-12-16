@@ -182,6 +182,22 @@ webApiClient.interceptors.response.use(
   },
 );
 
+// Upcoming and ongoing events (not yet ended) first, soonest first;
+// then past events, most recent first.
+function sortEventsUpcomingFirst(events: IEventResponse[]): IEventResponse[] {
+  const now = Date.now();
+  const start = (e: IEventResponse) => new Date(e.startDate).getTime();
+  const end = (e: IEventResponse) =>
+    new Date(e.endDate || e.startDate).getTime();
+  const upcoming = events
+    .filter((e) => end(e) >= now)
+    .sort((a, b) => start(a) - start(b));
+  const past = events
+    .filter((e) => end(e) < now)
+    .sort((a, b) => start(b) - start(a));
+  return [...upcoming, ...past];
+}
+
 export const webService = {
   // Fetch Church Public Settings
   async getSettings(): Promise<IChurchSettings> {
@@ -261,6 +277,32 @@ export const webService = {
     } catch {
       return [];
     }
+  },
+
+  // Fetch every published event (paging past the API's 100-per-page cap),
+  // ordered for display: upcoming/ongoing first (soonest first), then past
+  // events (most recent first).
+  async getAllPublishedEvents(): Promise<IEventResponse[]> {
+    const PAGE_SIZE = 100; // backend max
+    const all: IEventResponse[] = [];
+    try {
+      for (let page = 1; ; page++) {
+        const res = await webApiClient.get<IBaseResponse<unknown>>("/events", {
+          params: { status: "PUBLISHED", page, limit: PAGE_SIZE },
+        });
+        const data = res.data?.data as
+          | { items?: IEventResponse[]; meta?: { totalPages?: number } }
+          | IEventResponse[]
+          | undefined;
+        const items = Array.isArray(data) ? data : (data?.items ?? []);
+        all.push(...items);
+        const totalPages = Array.isArray(data) ? 1 : (data?.meta?.totalPages ?? 1);
+        if (items.length < PAGE_SIZE || page >= totalPages) break;
+      }
+    } catch {
+      if (all.length === 0) return [];
+    }
+    return sortEventsUpcomingFirst(all);
   },
 
   // Fetch Featured Hero Event

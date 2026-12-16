@@ -22,7 +22,7 @@ import { EventCategory } from "@olive/types";
 export default function HomePage() {
   const { data: events = [] } = useQuery({
     queryKey: ["publishedEvents"],
-    queryFn: () => webService.getPublishedEvents(),
+    queryFn: () => webService.getAllPublishedEvents(),
   });
 
   const nextEvent = events.length > 0 ? events[0] : null;

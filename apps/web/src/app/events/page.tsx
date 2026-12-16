@@ -31,7 +31,7 @@ export default function EventsListPage() {
     isError,
   } = useQuery({
     queryKey: ["publishedEvents"],
-    queryFn: () => webService.getPublishedEvents(),
+    queryFn: () => webService.getAllPublishedEvents(),
   });
 
   // Only show tabs for categories that have at least one event
