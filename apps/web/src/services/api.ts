@@ -296,7 +296,9 @@ export const webService = {
           | undefined;
         const items = Array.isArray(data) ? data : (data?.items ?? []);
         all.push(...items);
-        const totalPages = Array.isArray(data) ? 1 : (data?.meta?.totalPages ?? 1);
+        const totalPages = Array.isArray(data)
+          ? 1
+          : (data?.meta?.totalPages ?? 1);
         if (items.length < PAGE_SIZE || page >= totalPages) break;
       }
     } catch {
