@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { UserPlus, LayoutGrid, List } from "lucide-react";
 import { downloadCsvExport } from "@/helpers/downloadCsvExport";
 import { ListToolbar } from "@/components/ui/ListToolbar";
@@ -50,8 +51,22 @@ import {
   FollowUpFormValues,
 } from "@/components/Forms/FollowUpForm";
 import { ApiMembershipStatus } from "@/models/person";
+import { LoadingState } from "@/components/ui/Spinner";
 
 export default function PeoplePage() {
+  return (
+    <Suspense
+      fallback={<LoadingState label="Loading people..." className="h-64" />}
+    >
+      <PeopleContent />
+    </Suspense>
+  );
+}
+
+function PeopleContent() {
+  const router = useRouter();
+  const linkedPersonId = useSearchParams().get("person");
+
   const {
     page,
     setPage,
@@ -281,6 +296,24 @@ export default function PeoplePage() {
       console.error("Failed to load person details:", err);
     }
   };
+
+  // Deep link (e.g. from a notification): /people?person=<id> opens that
+  // person's detail panel, then the param is dropped so closing sticks.
+  useEffect(() => {
+    if (!linkedPersonId) return;
+    peopleService
+      .getPersonById(linkedPersonId)
+      .then((fetched) => {
+        if (fetched) setSelectedPerson(adaptApiPersonToPerson(fetched));
+      })
+      .catch((err) => console.error("Failed to load linked person:", err))
+      .finally(() => {
+        const params = new URLSearchParams(window.location.search);
+        params.delete("person");
+        const qs = params.toString();
+        router.replace(qs ? `/people?${qs}` : "/people", { scroll: false });
+      });
+  }, [linkedPersonId, router]);
 
   const handleDeletePerson = async () => {
     if (!deletingPerson || !isSuperAdmin) return;

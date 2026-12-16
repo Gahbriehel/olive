@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { ChurchInfoSection } from "./settings/ChurchInfoSection";
 import { ProfileSection } from "./settings/ProfileSection";
 import { PasswordSection } from "./settings/PasswordSection";
+import { NotificationPreferencesSection } from "./settings/NotificationPreferencesSection";
 import { PasswordChangedDialog } from "./settings/PasswordChangedDialog";
 import { EmailConfigSection } from "./settings/EmailConfigSection";
 import { PreferencesSection } from "./settings/PreferencesSection";
@@ -219,6 +220,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             passwordChanged={passwordChanged}
             onPasswordChanged={() => setPasswordChanged(true)}
           />
+          <NotificationPreferencesSection />
         </ProfileSection>
       )}
 
