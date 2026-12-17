@@ -35,6 +35,7 @@ export function EditEventPanel({
           requiresRegistration: event.requiresRegistration,
           highlights: event.highlights || undefined,
           isFeatured: event.isFeatured,
+          attendeeFlierEnabled: event.attendeeFlierEnabled,
         }}
         onCancel={onClose}
         onSubmit={onSubmit}

@@ -72,6 +72,7 @@ export const EventsForm: React.FC<EventsFormProps> = ({
           initialValues?.isFeatured !== undefined
             ? Boolean(initialValues.isFeatured)
             : false,
+        attendeeFlierEnabled: Boolean(initialValues?.attendeeFlierEnabled),
         highlights: Array.isArray(initialValues?.highlights)
           ? [...initialValues.highlights]
           : [],
@@ -112,6 +113,7 @@ export const EventsForm: React.FC<EventsFormProps> = ({
           : null,
       highlights: cleanedHighlights.length > 0 ? cleanedHighlights : undefined,
       isFeatured: data.isFeatured,
+      attendeeFlierEnabled: data.attendeeFlierEnabled,
       notify: data.notify,
     };
 

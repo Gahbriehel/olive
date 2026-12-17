@@ -35,6 +35,7 @@ export const eventSchema = yup.object({
   imageUrl: url().default(""),
   googleCalendarSync: yup.boolean().required().default(false),
   isFeatured: yup.boolean().required().default(false),
+  attendeeFlierEnabled: yup.boolean().required().default(false),
   // Push all app subscribers when this save publishes the event.
   notify: yup.boolean().required().default(true),
   highlights: yup.array(yup.string().defined()).required().default([]),

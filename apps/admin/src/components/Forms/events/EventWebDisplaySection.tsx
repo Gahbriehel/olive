@@ -4,7 +4,7 @@ import {
   type Control,
   type UseFormSetValue,
 } from "react-hook-form";
-import { Plus, Sparkles, Star, Trash2 } from "lucide-react";
+import { ImageIcon, Plus, Sparkles, Star, Trash2 } from "lucide-react";
 import { Switch } from "@/components/FormElements/Switch";
 import { cn } from "@/helpers/cn";
 import { type EventFormValues } from "../schemas/eventSchema";
@@ -15,7 +15,7 @@ interface EventWebDisplaySectionProps {
   setValue: UseFormSetValue<EventFormValues>;
 }
 
-/** Featured toggle, calendar sync and the program highlights list. */
+/** Featured toggle, attendee flier, calendar sync and the program highlights list. */
 export function EventWebDisplaySection({
   control,
   setValue,
@@ -61,6 +61,22 @@ export function EventWebDisplaySection({
                 )}
               />
             }
+            checked={Boolean(value)}
+            onChange={onChange}
+          />
+        )}
+      />
+
+      <Controller
+        name="attendeeFlierEnabled"
+        control={control}
+        render={({ field: { value, onChange, name } }) => (
+          <Switch
+            name={name}
+            label="Attendee Flier"
+            description="Shows the “Get Attendee Flier” button on the public event page. Only turn on for events that have a flier planned."
+            color="amber"
+            icon={<ImageIcon className="h-4 w-4 text-fg-subtle" />}
             checked={Boolean(value)}
             onChange={onChange}
           />
