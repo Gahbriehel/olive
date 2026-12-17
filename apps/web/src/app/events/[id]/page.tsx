@@ -67,6 +67,7 @@ export default function EventDetailsPage({
   const hasEnded = isEventEnded(event?.endDate);
   // Standings only make sense for events with games (e.g. not a worship concert).
   const hasStandings = hasStarted && (event?.games ?? 0) > 0;
+  const flierEnabled = event?.attendeeFlierEnabled === true;
 
   const handleShare = () => {
     if (typeof window !== "undefined") {
@@ -281,17 +282,19 @@ export default function EventDetailsPage({
                 </>
               )}
 
-              {/* Get Attendee Flier */}
-              <button
-                onClick={() => {
-                  setFlierInitialName("");
-                  setIsFlierModalOpen(true);
-                }}
-                className="px-6 py-4 rounded-sm bg-white/5 hover:bg-white/10 border border-[#B18A4A]/30 hover:border-[#B18A4A] text-[#B18A4A] font-bold text-sm transition-all flex items-center space-x-2.5 cursor-pointer"
-              >
-                <Sparkles className="w-5 h-5 text-[#B18A4A]" />
-                <span>Get Attendee Flier</span>
-              </button>
+              {/* Get Attendee Flier (only for events that opted in) */}
+              {flierEnabled && (
+                <button
+                  onClick={() => {
+                    setFlierInitialName("");
+                    setIsFlierModalOpen(true);
+                  }}
+                  className="px-6 py-4 rounded-sm bg-white/5 hover:bg-white/10 border border-[#B18A4A]/30 hover:border-[#B18A4A] text-[#B18A4A] font-bold text-sm transition-all flex items-center space-x-2.5 cursor-pointer"
+                >
+                  <Sparkles className="w-5 h-5 text-[#B18A4A]" />
+                  <span>Get Attendee Flier</span>
+                </button>
+              )}
 
               {/* View Standings (if event started and has games) */}
               {hasStandings && (
@@ -514,16 +517,18 @@ export default function EventDetailsPage({
                   </div>
                 )}
 
-                <button
-                  onClick={() => {
-                    setFlierInitialName("");
-                    setIsFlierModalOpen(true);
-                  }}
-                  className="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-amber-500/30 hover:border-amber-400 text-amber-300 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4 text-amber-400" />
-                  <span>Get Attendee Flier</span>
-                </button>
+                {flierEnabled && (
+                  <button
+                    onClick={() => {
+                      setFlierInitialName("");
+                      setIsFlierModalOpen(true);
+                    }}
+                    className="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-amber-500/30 hover:border-amber-400 text-amber-300 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 cursor-pointer"
+                  >
+                    <Sparkles className="w-4 h-4 text-amber-400" />
+                    <span>Get Attendee Flier</span>
+                  </button>
+                )}
 
                 {hasStandings && (
                   <Link
@@ -548,18 +553,20 @@ export default function EventDetailsPage({
         eventTitle={event.title}
         eventStartDate={event.startDate}
         eventLocation={event.location ?? undefined}
-        onOpenFlier={handleOpenFlierWithName}
+        onOpenFlier={flierEnabled ? handleOpenFlierWithName : undefined}
       />
 
-      {/* TEMPORARY ATTENDEE FLIER MODAL */}
-      <AttendeeFlierModal
-        isOpen={isFlierModalOpen}
-        onClose={() => setIsFlierModalOpen(false)}
-        eventTitle={event.title}
-        eventStartDate={event.startDate}
-        eventLocation={event.location ?? undefined}
-        initialName={flierInitialName}
-      />
+      {/* ATTENDEE FLIER MODAL */}
+      {flierEnabled && (
+        <AttendeeFlierModal
+          isOpen={isFlierModalOpen}
+          onClose={() => setIsFlierModalOpen(false)}
+          eventTitle={event.title}
+          eventStartDate={event.startDate}
+          eventLocation={event.location ?? undefined}
+          initialName={flierInitialName}
+        />
+      )}
     </div>
   );
 }

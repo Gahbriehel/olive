@@ -63,6 +63,8 @@ export interface AdminEvent {
   requiresRegistration: boolean;
   highlights?: string[] | null;
   isFeatured: boolean;
+  /** Offer the personalised attendee flier on the public event page. */
+  attendeeFlierEnabled: boolean;
   registeredCount: number;
   checkedInCount: number;
   teams: number;
@@ -85,6 +87,8 @@ export interface CreateOrUpdateEventPayload {
   capacity?: number | null;
   highlights?: string[];
   isFeatured?: boolean;
+  /** Offer the personalised attendee flier on the public event page. */
+  attendeeFlierEnabled?: boolean;
 }
 
 export interface IChurchEvent {
@@ -110,6 +114,8 @@ export interface IChurchEvent {
   requiresRegistration: boolean;
   highlights?: string[] | null;
   isFeatured: boolean;
+  /** Offer the personalised attendee flier on the public event page. */
+  attendeeFlierEnabled: boolean;
   createdAt?: string;
   updatedAt?: string;
 }

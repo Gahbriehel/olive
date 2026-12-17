@@ -26,6 +26,8 @@ export interface AdminEvent {
   requiresRegistration: boolean;
   highlights?: string[] | null;
   isFeatured: boolean;
+  /** Offer the personalised attendee flier on the public event page. */
+  attendeeFlierEnabled: boolean;
   registeredCount: number;
   checkedInCount: number;
   teams: number;
@@ -48,6 +50,8 @@ export interface CreateOrUpdateEventPayload {
   capacity?: number | null;
   highlights?: string[];
   isFeatured?: boolean;
+  /** Offer the personalised attendee flier on the public event page. */
+  attendeeFlierEnabled?: boolean;
   /** Push every app subscriber when this save publishes the event. */
   notify?: boolean;
 }
@@ -75,6 +79,8 @@ export interface IChurchEvent {
   requiresRegistration: boolean;
   highlights?: string[] | null;
   isFeatured: boolean;
+  /** Offer the personalised attendee flier on the public event page. */
+  attendeeFlierEnabled: boolean;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -142,6 +148,7 @@ export function adaptApiEventToChurchEvent(
     requiresRegistration: apiEvent.requiresRegistration ?? true,
     highlights: apiEvent.highlights ? [...apiEvent.highlights] : [],
     isFeatured: apiEvent.isFeatured ?? false,
+    attendeeFlierEnabled: apiEvent.attendeeFlierEnabled ?? false,
     createdAt: apiEvent.createdAt,
     updatedAt: apiEvent.updatedAt,
   };
