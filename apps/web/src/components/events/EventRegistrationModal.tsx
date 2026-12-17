@@ -149,12 +149,12 @@ export function EventRegistrationModal({
                 {walkInNotice ? (
                   /* WALK-IN NOTICE STATE */
                   <div className="text-center space-y-6 py-2">
-                    <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto">
+                    <div className="w-16 h-16 rounded-2xl bg-[#B18A4A]/15 text-[#B18A4A] flex items-center justify-center mx-auto">
                       <CheckCircle2 className="w-10 h-10" />
                     </div>
 
                     <div className="space-y-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#B18A4A]">
                         No Registration Needed!
                       </span>
                       <DialogTitle className="text-2xl font-serif font-medium text-white">
@@ -167,7 +167,7 @@ export function EventRegistrationModal({
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-left space-y-2">
+                    <div className="p-4 rounded-xl bg-[#B18A4A]/10 border border-[#B18A4A]/25 text-left space-y-2">
                       <p className="text-sm font-bold text-white">
                         {eventTitle}
                       </p>
@@ -196,7 +196,7 @@ export function EventRegistrationModal({
 
                     <button
                       onClick={handleClose}
-                      className="px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                      className="px-8 py-3 rounded-xl bg-[#B18A4A] hover:bg-[#9C773B] text-white font-bold text-xs uppercase tracking-wider transition-colors"
                     >
                       Got It — See You There!
                     </button>

@@ -210,7 +210,7 @@ export default function EventsListPage() {
                       Registration Required
                     </span>
                   ) : (
-                    <span className="text-[11px] font-sans text-emerald-400">
+                    <span className="text-[11px] font-sans text-[#B18A4A]">
                       Open Event
                     </span>
                   )}

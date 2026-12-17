@@ -158,7 +158,7 @@ export default function HomePage() {
                   </span>
                 )}
                 {bannerEvent && !bannerEvent.requiresRegistration && (
-                  <span className="text-[10px] font-sans font-medium uppercase tracking-wider border px-2.5 py-0.5 rounded-sm border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                  <span className="text-[10px] font-sans font-medium uppercase tracking-wider border px-2.5 py-0.5 rounded-sm border-[#B18A4A]/40 bg-[#B18A4A]/10 text-[#B18A4A]">
                     Free Admission • Open to All
                   </span>
                 )}

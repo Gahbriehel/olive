@@ -173,8 +173,8 @@ export default function EventDetailsPage({
               </span>
 
               {hasStarted && !hasEnded && (
-                <span className="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-[#B18A4A]/15 text-[#B18A4A] border border-[#B18A4A]/40 text-xs font-bold uppercase tracking-wider">
+                  <span className="w-2 h-2 rounded-full bg-[#B18A4A] animate-pulse" />
                   <span>Event Is Live</span>
                 </span>
               )}
@@ -511,7 +511,7 @@ export default function EventDetailsPage({
                     </span>
                   </button>
                 ) : (
-                  <div className="w-full py-3.5 rounded-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2">
+                  <div className="w-full py-3.5 rounded-sm border border-[#B18A4A]/40 bg-[#B18A4A]/10 text-[#B18A4A] font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2">
                     <DoorOpen className="w-4 h-4" />
                     <span>No Registration Needed</span>
                   </div>
